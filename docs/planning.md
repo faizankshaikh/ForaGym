@@ -13,7 +13,7 @@
 - **Goal**: Standardize the Python development environment.
 - **Tasks**:
   - [ ] Set up Python `venv`.
-  - [ ] Create/update `requirements.txt` from the existing `setup.py` / codebase.
+  - [ ] Create/update `requirements.txt` from the existing `setup.py` / codebase. *(Note: `setup.py` is for package distribution dependencies, whereas `requirements.txt` is for pinning the exact local development environment)*
   - [ ] Verify local installation and import of `foragym`.
 - **Success Criteria**: A developer can clone the repo, activate `venv`, install dependencies, and run the code without errors.
 
