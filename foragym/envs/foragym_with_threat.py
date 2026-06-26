@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+from pathlib import Path
 
 from gymnasium import spaces, Env
 from itertools import product
@@ -46,8 +47,7 @@ class ForaGym_with_threat(Env):
         self.consequences_dict = dict(zip(np.arange(0, 7), consequences))
 
         if not items_path:
-            import os
-            self.items_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "items_with_threat.csv")
+            self.items_path = str(Path(__file__).resolve().parent.parent / "data" / "items_with_threat.csv")
         else:
             self.items_path = items_path
 
@@ -79,6 +79,14 @@ class ForaGym_with_threat(Env):
         self._init_episode()
 
     def _get_forests(self, items_path):
+        """Loads the forest configuration from a CSV file.
+        
+        Args:
+            items_path (str): The path to the items CSV file.
+            
+        Returns:
+            pd.DataFrame: The loaded DataFrame containing forest attributes.
+        """
         return pd.read_csv(items_path)
 
     def _get_consequences(self, payload):
@@ -216,32 +224,19 @@ class ForaGym_with_threat(Env):
                                 self.P[enc_state][action].append(payload["result"])
 
     def _init_episode(self):
-        """
-        Initializes state variables for a new episode: days left, life points, and random forest attributes.
-        """
+        """Initializes state variables for a new episode: days left, life points, and random forest attributes."""
         self.days_left = self.num_days - 1
 
         self.life_points_left = np.random.randint(4, 6)
         self.forest_type = np.random.randint(0, self.num_forests - 1)
 
-        self.forest_quality_left = self.forests.loc[
-            self.forests["forest_type"] == self.forest_type, "forest_quality_left"
-        ].values[0]
-        self.threat_encounter_left = self.forests.loc[
-            self.forests["forest_type"] == self.forest_type, "threat_encounter_left"
-        ].values[0]
-        self.nutritional_quality_left = self.forests.loc[
-            self.forests["forest_type"] == self.forest_type, "nutritional_quality_left"
-        ].values[0]
-        self.forest_quality_right = self.forests.loc[
-            self.forests["forest_type"] == self.forest_type, "forest_quality_right"
-        ].values[0]
-        self.threat_encounter_right = self.forests.loc[
-            self.forests["forest_type"] == self.forest_type, "threat_encounter_right"
-        ].values[0]
-        self.nutritional_quality_right = self.forests.loc[
-            self.forests["forest_type"] == self.forest_type, "nutritional_quality_right"
-        ].values[0]
+        row = self.forests.loc[self.forests["forest_type"] == self.forest_type].iloc[0]
+        self.forest_quality_left = row["forest_quality_left"]
+        self.threat_encounter_left = row["threat_encounter_left"]
+        self.nutritional_quality_left = row["nutritional_quality_left"]
+        self.forest_quality_right = row["forest_quality_right"]
+        self.threat_encounter_right = row["threat_encounter_right"]
+        self.nutritional_quality_right = row["nutritional_quality_right"]
 
     def encode(self, days_left, life_points_left, forest_type):
         """Encodes discrete components into a single integer state index.
@@ -285,6 +280,11 @@ class ForaGym_with_threat(Env):
         return list(reversed(out))
 
     def _get_obs(self):
+        """Constructs and returns the current observation dictionary.
+        
+        Returns:
+            dict: The observation containing days_left, life_points_left, and environment features.
+        """
         return {
             "days_left": int(self.days_left),
             "life_points_left": int(self.life_points_left),
@@ -328,6 +328,11 @@ class ForaGym_with_threat(Env):
             self.render_text()
 
     def render_text(self, is_start=False):
+        """Renders the current state and recent consequences as text to the terminal.
+        
+        Args:
+            is_start (bool, optional): If True, prints initial environment attributes. Defaults to False.
+        """
         if is_start:
             print(
                 f"--Forest Quality for the left environment: {self.forest_quality_left:.2f}"
@@ -361,6 +366,7 @@ class ForaGym_with_threat(Env):
         print(f"--Current Nutritional Quality: {self.nutritional_quality:.2f}")
 
     def close(self):
+        """Closes the environment and performs any necessary cleanup."""
         pass
 
     def step(self, action):

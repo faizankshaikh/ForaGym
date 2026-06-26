@@ -76,7 +76,12 @@ class ForaGym(gym.Env):
         self._get_transition_probs()
 
     def _get_new_day(self, with_days_left=False, with_life_points=True):
-        """Advances the environment to a new day, sampling new weather and field states."""
+        """Advances the environment to a new day, sampling new weather and field states.
+
+        Args:
+            with_days_left (bool, optional): If True, resets days_left to 5. Defaults to False.
+            with_life_points (bool, optional): If True, samples new life_points. Defaults to True.
+        """
         if with_days_left:
             self.days_left = 5
 
@@ -201,6 +206,11 @@ class ForaGym(gym.Env):
         return list(reversed(out))
 
     def _get_obs(self):
+        """Constructs and returns the current observation dictionary.
+        
+        Returns:
+            dict: The observation containing days_left, life_points, field_state, and weather_type.
+        """
         return {
             "days_left": self.days_left,
             "life_points": self.life_points,
@@ -209,9 +219,18 @@ class ForaGym(gym.Env):
         }
 
     def step(self, action):
-        """
-        Takes a step in the environment given an action.
-        Returns: observation, reward, is_dead (terminated/truncated), and info dict.
+        """Takes a step in the environment given an action.
+        
+        Args:
+            action (int): The action to take (0: Wait, 1: Forage).
+            
+        Returns:
+            tuple: A tuple containing:
+                - dict: The new observation.
+                - float: The reward for the step.
+                - bool: True if the episode has terminated.
+                - bool: True if the episode has truncated.
+                - dict: Additional information about the transition.
         """
         self._get_new_day(with_life_points=False)
 
@@ -243,7 +262,7 @@ class ForaGym(gym.Env):
         
         return self._get_obs(), {}
 
-    def render(self, mode="human", close=False):
+    def render(self):
         """Renders the current state to the terminal."""
         print(f"--Days left: {self.days_left}")
         print(f"--State of Field: {self.field_state}")
