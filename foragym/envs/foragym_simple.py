@@ -153,7 +153,17 @@ class ForaGym(gym.Env):
                                         self.P[enc_state][action].append([1.0 / len(new_states), new_enc_state, 0, False])
 
     def encode(self, days_left, life_point, field, weather):
-        """Encodes discrete components into a single integer state index."""
+        """Encodes discrete components into a single integer state index.
+
+        Args:
+            days_left (int): Remaining days.
+            life_point (int): Remaining life points.
+            field (int): Field state sum.
+            weather (int): Current weather type.
+
+        Returns:
+            int: The encoded state index.
+        """
         enc_state = days_left
 
         enc_state *= self.NUM_LIFE_POINTS
@@ -168,7 +178,14 @@ class ForaGym(gym.Env):
         return enc_state
 
     def decode(self, enc_state):
-        """Decodes an integer state index back into its components: [days_left, life_points, field, weather]."""
+        """Decodes an integer state index back into its components: [days_left, life_points, field, weather].
+
+        Args:
+            enc_state (int): The encoded state index.
+
+        Returns:
+            list: Decoded components [days_left, life_points, field, weather].
+        """
         out = []
         out.append(enc_state % self.NUM_WEATHER_TYPES)
         enc_state = enc_state // self.NUM_WEATHER_TYPES
@@ -217,13 +234,14 @@ class ForaGym(gym.Env):
         if self.days_left <= 0:
             self.is_dead = True
 
-        return self._get_obs(), reward, self.is_dead, {"chance": chance, "prob_transition": prob_transition}
+        return self._get_obs(), float(reward), self.is_dead, False, {"chance": chance, "prob_transition": prob_transition}
 
-    def reset(self, seed=42):
+    def reset(self, seed=None, options=None):
         """Resets the environment to the initial state (day 5) and returns the initial observation."""
+        super().reset(seed=seed)
         self._get_new_day(with_days_left=True)
         
-        return self._get_obs()
+        return self._get_obs(), {}
 
     def render(self, mode="human", close=False):
         """Renders the current state to the terminal."""

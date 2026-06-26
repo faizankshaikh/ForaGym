@@ -31,11 +31,11 @@
 ## Phase 4: Refactoring Execution
 - **Goal**: Execute atomic tasks derived from the Phase 2 research findings.
 - **Tasks**:
-  - [ ] **API Compliance**: Update `foragym_simple.py` `step()` to return `(obs, reward, terminated, truncated, info)` and `reset()` to return `(obs, info)` with the correct signature.
-  - [ ] **Performance**: Refactor `foragym_with_threat.py` `_get_transition_matrix()` to extract forest data into a local dictionary before the loops.
-  - [ ] **Portability**: Replace hardcoded `self.items_path = "foragym/data/items_with_threat.csv"` with `pathlib` relative to `__file__`.
-  - [ ] **Docstrings**: Add Google-style docstrings to `encode()` and `decode()` in both files.
-  - [ ] **Notebooks**: Update `examples/*.ipynb` to `import gymnasium as gym`.
+  - [x] **API Compliance**: Update `foragym_simple.py` `step()` to return `(obs, reward, terminated, truncated, info)` and `reset()` to return `(obs, info)` with the correct signature.
+  - [x] **Performance**: Refactor `foragym_with_threat.py` `_get_transition_matrix()` to extract forest data into a local dictionary before the loops.
+  - [x] **Portability**: Replace hardcoded `self.items_path = "foragym/data/items_with_threat.csv"` with `pathlib` relative to `__file__`.
+  - [x] **Docstrings**: Add Google-style docstrings to `encode()` and `decode()` in both files.
+  - [x] **Notebooks**: Update `examples/*.ipynb` to `import gymnasium as gym`.
 - **Success Criteria**: All atomic tasks are completed and code runs without deprecation warnings.
 
 ## Phase 5: Testing Setup

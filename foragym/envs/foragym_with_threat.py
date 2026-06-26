@@ -46,7 +46,8 @@ class ForaGym_with_threat(Env):
         self.consequences_dict = dict(zip(np.arange(0, 7), consequences))
 
         if not items_path:
-            self.items_path = "foragym/data/items_with_threat.csv"
+            import os
+            self.items_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "items_with_threat.csv")
         else:
             self.items_path = items_path
 
@@ -160,35 +161,35 @@ class ForaGym_with_threat(Env):
             state: {action: [] for action in range(self.nA)} for state in range(self.nS)
         }
 
-        for days_left in range(1, self.num_days):
-            for life_points_left in range(1, self.num_life_points):
-                for forest_type in range(self.num_forests):
-                    enc_state = self.encode(days_left, life_points_left, forest_type)
+        for forest_type in range(self.num_forests):
+            forest_quality_left = self.forests.loc[
+                self.forests["forest_type"] == forest_type,
+                "forest_quality_left",
+            ].values[0]
+            threat_encounter_left = self.forests.loc[
+                self.forests["forest_type"] == forest_type,
+                "threat_encounter_left",
+            ].values[0]
+            nutritional_quality_left = self.forests.loc[
+                self.forests["forest_type"] == forest_type,
+                "nutritional_quality_left",
+            ].values[0]
+            forest_quality_right = self.forests.loc[
+                self.forests["forest_type"] == forest_type,
+                "forest_quality_right",
+            ].values[0]
+            threat_encounter_right = self.forests.loc[
+                self.forests["forest_type"] == forest_type,
+                "threat_encounter_right",
+            ].values[0]
+            nutritional_quality_right = self.forests.loc[
+                self.forests["forest_type"] == forest_type,
+                "nutritional_quality_right",
+            ].values[0]
 
-                    forest_quality_left = self.forests.loc[
-                        self.forests["forest_type"] == forest_type,
-                        "forest_quality_left",
-                    ].values[0]
-                    threat_encounter_left = self.forests.loc[
-                        self.forests["forest_type"] == forest_type,
-                        "threat_encounter_left",
-                    ].values[0]
-                    nutritional_quality_left = self.forests.loc[
-                        self.forests["forest_type"] == forest_type,
-                        "nutritional_quality_left",
-                    ].values[0]
-                    forest_quality_right = self.forests.loc[
-                        self.forests["forest_type"] == forest_type,
-                        "forest_quality_right",
-                    ].values[0]
-                    threat_encounter_right = self.forests.loc[
-                        self.forests["forest_type"] == forest_type,
-                        "threat_encounter_right",
-                    ].values[0]
-                    nutritional_quality_right = self.forests.loc[
-                        self.forests["forest_type"] == forest_type,
-                        "nutritional_quality_right",
-                    ].values[0]
+            for days_left in range(1, self.num_days):
+                for life_points_left in range(1, self.num_life_points):
+                    enc_state = self.encode(days_left, life_points_left, forest_type)
 
                     for action in range(self.nA):
                         for consequence_id in range(0, len(self.consequences_dict)):
@@ -243,6 +244,16 @@ class ForaGym_with_threat(Env):
         ].values[0]
 
     def encode(self, days_left, life_points_left, forest_type):
+        """Encodes discrete components into a single integer state index.
+
+        Args:
+            days_left (int): Remaining days.
+            life_points_left (int): Remaining life points.
+            forest_type (int): The forest environment identifier.
+
+        Returns:
+            int: The encoded state index.
+        """
         enc_state = days_left
 
         enc_state *= self.num_life_points
@@ -254,6 +265,14 @@ class ForaGym_with_threat(Env):
         return enc_state
 
     def decode(self, enc_state):
+        """Decodes an integer state index back into its components.
+
+        Args:
+            enc_state (int): The encoded state index.
+
+        Returns:
+            list: Decoded components [days_left, life_points_left, forest_type].
+        """
         out = []
         out.append(enc_state % self.num_forests)
         enc_state = enc_state // self.num_forests
