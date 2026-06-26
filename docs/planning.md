@@ -41,19 +41,44 @@
 ## Phase 5: Testing Setup
 - **Goal**: Establish a comprehensive automated testing strategy covering core features.
 - **Tasks**:
-  - [ ] Add `pytest` to `requirements-dev.txt` and document usage in `README.md`.
-  - [ ] Add `pytest.ini` with `testpaths = tests`.
-  - [ ] Create `tests/conftest.py` with env fixtures for both environments.
-  - [ ] Test: `reset()` returns correct observation keys and types (both envs).
-  - [ ] Test: `step()` returns 5-tuple with correct types (both envs).
-  - [ ] Test: Wait action decrements `days_left` AND `life_points` by 1.
-  - [ ] Test: reward is -1.0 when `life_points` reaches 0.
-  - [ ] Test: `terminated=True` when `life_points` reaches 0.
-  - [ ] Test: `terminated=True` when `days_left` reaches 0.
-  - [ ] Test: `encode`/`decode` round-trip is lossless for both envs.
-  - [ ] Test: transition matrix probabilities sum to ≤ 1 per state-action pair.
-  - [ ] Test: `ForaGym_with_threat` consequence logic for at least forage success/failure/threat cases.
+  - [x] Add `pytest` to `requirements-dev.txt` and document usage in `README.md`.
+  - [x] Add `pytest.ini` with `testpaths = tests`.
+  - [x] Create `tests/conftest.py` with env fixtures for both environments.
+  - [x] Test: `reset()` returns correct observation keys and types (both envs).
+  - [x] Test: `step()` returns 5-tuple with correct types (both envs).
+  - [x] Test: Wait action decrements `days_left` AND `life_points` by 1.
+  - [x] Test: reward is -1.0 when `life_points` reaches 0.
+  - [x] Test: `terminated=True` when `life_points` reaches 0.
+  - [x] Test: `terminated=True` when `days_left` reaches 0.
+  - [x] Test: `encode`/`decode` round-trip is lossless for both envs.
+  - [x] Test: transition matrix probabilities sum to ≤ 1 per state-action pair.
+  - [x] Test: `ForaGym_with_threat` consequence logic for at least forage success/failure/threat cases.
 - **Success Criteria**: A `pytest` run covers: API contract compliance, reward correctness on death and survival, termination conditions, transition probability validity, and `encode`/`decode` round-trip integrity for both environments.
+
+## Phase 5.1: Scope Completion (Missed Items from Phase 2, 4, and 5)
+- **Goal**: Address all scope items missed in prior phases: folder structure, notebook verification, and test gaps.
+- **Findings from Phase 2 Audit Gaps**:
+  - `examples/` and `notebooks/` serve overlapping purposes with no documented distinction.
+  - `examples/trial1_foragymSimple.m` (MATLAB) exists undocumented with no clear relationship to notebooks.
+  - `foragym/data/data.npz` and `data_preproc.npz` have no README, no provenance, and are not actively used.
+  - Four notebooks exist but none were executed end-to-end to verify they still run.
+  - No `tests/__init__.py` (minor).
+- **Tasks**:
+  - **Folder Structure**:
+    - [ ] Define and document the distinction between `examples/` and `notebooks/` (in `README.md` or inline).
+    - [ ] Document or remove `trial1_foragymSimple.m` — clarify purpose or delete if obsolete.
+    - [ ] Add a `foragym/data/README.md` documenting each data file: schema, provenance, and whether actively used.
+  - **Notebook Verification**:
+    - [ ] Execute `notebooks/ExampleForagym.ipynb` end-to-end and fix any runtime errors.
+    - [ ] Execute `notebooks/DataAnalysis.ipynb` end-to-end and fix any runtime errors.
+    - [ ] Execute `examples/trial1_foragymSimple.ipynb` end-to-end and fix any runtime errors.
+    - [ ] Execute `examples/trial1_foragymWithThreat.ipynb` end-to-end and fix any runtime errors.
+  - **Test Gaps**:
+    - [ ] Test: death condition (`terminated=True`, `reward=-1.0`) for `ForaGym_with_threat`.
+    - [ ] Test: post-termination `step()` guard in `ForaGym_with_threat` (line 378 early-return path).
+    - [ ] Test: `items_with_threat.csv` loads correctly and has expected schema (columns, row count, value ranges).
+    - [ ] Test: `test_deterministic_reset` for `ForaGym_with_threat` verifies `forest_type` and `env_choice` determinism.
+- **Success Criteria**: All four notebooks execute end-to-end without errors, folder structure is documented, and `pytest` covers the three missing test paths.
 
 ## Phase 6: Sprint Merge
 - **Goal**: Merge Sprint 2 branch into `dev`.
