@@ -22,7 +22,7 @@ The project workflow is strictly hierarchical: **Sprints -> Phases -> Tasks**.
 - **Sprint Branches**: Created from `dev` at the beginning of each sprint (e.g., `sprint-1`).
 - **Phase Branches**: Created from the sprint branch for each phase (e.g., `sprint-1-phase-1`).
 - **Review & Merge**: 
-  - Phase branches are merged into the sprint branch only after completing success criteria and receiving a **green light (approval) from the reviewer** (i.e., the user/product owner reviewing the changes against the success criteria).
+  - Phase branches are merged into the sprint branch only after completing success criteria, conducting a **self-review** against the success criteria, and receiving a **final green light (approval)** from the user/product owner.
   - A dedicated phase at the end of the sprint handles the merge of the sprint branch into `dev`.
 
 ## Documentation & Archiving
