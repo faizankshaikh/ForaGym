@@ -89,14 +89,14 @@ class ForaGym(gym.Env):
         if with_life_points:
             self.life_points = 0
             while not self.life_points:
-                self.life_points = self.observation_space["life_points"].sample()
+                self.life_points = int(self.np_random.integers(0, self.NUM_LIFE_POINTS))
 
         field_state_sum = 0
         while not field_state_sum:
-            self.field_state = self.observation_space["field_state"].sample()
+            self.field_state = self.np_random.integers(0, 2, size=self.NUM_FIELDS, dtype=np.int8)
             field_state_sum = sum(self.field_state)
 
-        self.weather_type = self.observation_space["weather_type"].sample()
+        self.weather_type = int(self.np_random.integers(0, self.NUM_WEATHER_TYPES))
 
 
 
@@ -234,11 +234,11 @@ class ForaGym(gym.Env):
         """
         self._get_new_day(with_life_points=False)
 
-        enc_state = self.encode(self.days_left, self.life_points, sum(self.field_state), self.weather_type)
+        enc_state = self.encode(int(self.days_left), int(self.life_points), int(sum(self.field_state)), int(self.weather_type))
         P = self.P[enc_state][action]
         
         if action:
-            chance = np.random.sample()
+            chance = self.np_random.random()
             
             if chance >= P[0][0]*(self.NUM_INTERNAL_STATES):
                 prob_transition, new_state, reward, self.is_dead = P[self.NUM_INTERNAL_STATES]

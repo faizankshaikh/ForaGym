@@ -22,8 +22,17 @@ This project is built using Python (pinned to v3.13.14). To set up the local dev
 3. Install the environment dependencies (this will install Jupyter and Gymnasium):
    ```bash
    pip install -r requirements.txt
+   # For developers running tests:
+   pip install -r requirements-dev.txt
    ```
    *(Note: You can also use `pip install -e .` to install the package in editable mode)*
+
+## Running Tests
+
+The test suite verifies environment mechanics and API compliance.
+```bash
+pytest
+```
 
 ## Usage and Examples
 

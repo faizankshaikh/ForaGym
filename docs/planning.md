@@ -39,11 +39,21 @@
 - **Success Criteria**: All atomic tasks are completed and code runs without deprecation warnings.
 
 ## Phase 5: Testing Setup
-- **Goal**: Establish an automated testing strategy.
+- **Goal**: Establish a comprehensive automated testing strategy covering core features.
 - **Tasks**:
-  - [x] Integrate `pytest` into the development environment.
-  - [x] Write tests verifying core transition logic and Gymnasium API compliance.
-- **Success Criteria**: Running `pytest` validates the core environment features successfully.
+  - [ ] Add `pytest` to `requirements-dev.txt` and document usage in `README.md`.
+  - [ ] Add `pytest.ini` with `testpaths = tests`.
+  - [ ] Create `tests/conftest.py` with env fixtures for both environments.
+  - [ ] Test: `reset()` returns correct observation keys and types (both envs).
+  - [ ] Test: `step()` returns 5-tuple with correct types (both envs).
+  - [ ] Test: Wait action decrements `days_left` AND `life_points` by 1.
+  - [ ] Test: reward is -1.0 when `life_points` reaches 0.
+  - [ ] Test: `terminated=True` when `life_points` reaches 0.
+  - [ ] Test: `terminated=True` when `days_left` reaches 0.
+  - [ ] Test: `encode`/`decode` round-trip is lossless for both envs.
+  - [ ] Test: transition matrix probabilities sum to ≤ 1 per state-action pair.
+  - [ ] Test: `ForaGym_with_threat` consequence logic for at least forage success/failure/threat cases.
+- **Success Criteria**: A `pytest` run covers: API contract compliance, reward correctness on death and survival, termination conditions, transition probability validity, and `encode`/`decode` round-trip integrity for both environments.
 
 ## Phase 6: Sprint Merge
 - **Goal**: Merge Sprint 2 branch into `dev`.

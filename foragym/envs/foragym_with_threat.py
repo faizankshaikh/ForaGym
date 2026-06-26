@@ -227,8 +227,8 @@ class ForaGym_with_threat(Env):
         """Initializes state variables for a new episode: days left, life points, and random forest attributes."""
         self.days_left = self.num_days - 1
 
-        self.life_points_left = np.random.randint(4, 6)
-        self.forest_type = np.random.randint(0, self.num_forests - 1)
+        self.life_points_left = int(self.np_random.integers(4, 6))
+        self.forest_type = int(self.np_random.integers(0, self.num_forests))
 
         row = self.forests.loc[self.forests["forest_type"] == self.forest_type].iloc[0]
         self.forest_quality_left = row["forest_quality_left"]
@@ -299,7 +299,7 @@ class ForaGym_with_threat(Env):
 
         self._init_episode()
 
-        self.env_choice = np.random.choice([0, 1])
+        self.env_choice = int(self.np_random.choice([0, 1]))
 
         if self.env_choice:
             self.forest_quality = self.forest_quality_left
@@ -394,7 +394,7 @@ class ForaGym_with_threat(Env):
                 probs = [i * 2 for i in probs[::2]]
             else:
                 probs = [i * 2 for i in probs[1::2]]
-            self.consequence_id = np.random.choice(np.arange(0, 3), p=probs)
+            self.consequence_id = int(self.np_random.choice(np.arange(0, 3), p=probs))
             if self.env_choice:
                 self.consequence_id *= 2
             else:
@@ -404,7 +404,7 @@ class ForaGym_with_threat(Env):
             self.consequence_id = 6
             prob, new_enc_state, self.reward, self.done = P[0]
 
-        self.env_choice = np.random.choice([0, 1])
+        self.env_choice = int(self.np_random.choice([0, 1]))
         if self.env_choice:
             self.forest_quality = self.forest_quality_left
             self.threat_encounter = self.threat_encounter_left
