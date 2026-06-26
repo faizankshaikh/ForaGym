@@ -17,16 +17,26 @@ The project workflow is strictly hierarchical: **Sprints -> Phases -> Tasks**.
 - **Phase**: A logical grouping of work within a sprint. Each phase has specific **Success Criteria**.
 - **Task**: An individual, actionable item within a phase.
 
-## Version Control Strategy
-- **Base Branch**: `dev`
-- **Sprint Branches**: Created from `dev` at the beginning of each sprint (e.g., `sprint-1`).
-- **Phase Branches**: Created from the sprint branch for each phase (e.g., `sprint-1-phase-1`).
-- **Review & Merge**: 
-  - Phase branches are merged into the sprint branch only after completing success criteria, conducting a **self-review** against the success criteria, and receiving a **final green light (approval)** from the user/product owner.
-  - A dedicated phase at the end of the sprint handles the merge of the sprint branch into `dev`.
+## Branching Strategy
+- Base development occurs off the `dev` branch.
+- Each sprint has its own branch (e.g., `sprint-1`), branched from `dev`.
+- Every phase within a sprint is a new branch off the sprint branch (e.g., `sprint-1-phase-1`).
+- **Review Reworks**: We formally support decimal "fix" branches (e.g., `sprint-1-phase-1.1`) to isolate and incorporate review feedback or immediate reworks prior to merging a phase.
+- Phases are merged back into the sprint branch only after a successful review against success criteria.
+- At the end of the sprint, the sprint branch is merged into `dev`.
 
 ## Documentation & Archiving
 - This `spec.md` is a living document and will be updated over time as requirements evolve.
 - The `planning.md` document tracks the current sprint's phases and tasks.
 - Completed sprint planning documents will be archived to `docs/archive/`.
 - **Retrospective**: The final phase of every sprint is a retrospective. Findings (what went well, what went wrong, and learnings) will be documented in a separate document and applied to the subsequent sprint.
+
+## Sprint Structure Rules
+- **Phase 1: Planning and Document Setup** - Define tasks and update the spec.
+- **Phase 2: Environment Setup / Dependency Audits** - Ensure virtual environments and dependencies are clean. **Rule:** Always manually curate top-level dependencies in `requirements.txt` and cross-reference with `setup.py` to avoid brittle, polluted configurations.
+- **Phase 3+: Execution** - Code development, documentation, and specific sprint goals.
+
+## Coding Standards & UX
+- **Docstrings**: We standardize on **Google Style** docstrings for all Python methods and classes.
+- **Testing**: Automated tests (using `pytest`) will be introduced to validate environment dynamics and logic.
+- **UI/UX Target**: The final deliverable will feature a modern, interactive dashboard (e.g., Streamlit, Dash, or Next.js) that visualizes the agent's foraging patterns and life point trajectories in real time for researchers.
