@@ -25,7 +25,7 @@
 ## Phase 3: Dependency Audit
 - **Goal**: Ensure the virtual environment configuration is minimal and robust.
 - **Tasks**:
-  - [ ] Review `requirements.txt` against `setup.py` to ensure parity.
+  - [x] Review `requirements.txt` against `setup.py` to ensure parity.
 - **Success Criteria**: Dependencies are verified and manually curated.
 
 ## Phase 4: Refactoring Execution
