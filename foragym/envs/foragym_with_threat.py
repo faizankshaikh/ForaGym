@@ -81,6 +81,10 @@ class ForaGym_with_threat(Env):
         return pd.read_csv(items_path)
 
     def _get_consequences(self, payload):
+        """
+        Calculates the transition probabilities and new states based on the action and forest quality parameters.
+        Returns a list [transition_prob, new_enc_state, reward, done] or an empty list if invalid.
+        """
         if payload["consequence_id"] == 0 and payload["action"] == 1:
             transition_prob = (1 - payload["forest_quality_left"]) * (
                 1 - payload["threat_encounter_left"]
@@ -148,6 +152,10 @@ class ForaGym_with_threat(Env):
         return [transition_prob, new_enc_state, reward, done]
 
     def _get_transition_matrix(self):
+        """
+        Precomputes the transition probability matrix (self.P) for all states and actions,
+        factoring in forest quality, threat encounters, and nutritional quality.
+        """
         self.P = {
             state: {action: [] for action in range(self.nA)} for state in range(self.nS)
         }
@@ -207,6 +215,9 @@ class ForaGym_with_threat(Env):
                                 self.P[enc_state][action].append(payload["result"])
 
     def _init_episode(self):
+        """
+        Initializes state variables for a new episode: days left, life points, and random forest attributes.
+        """
         self.days_left = self.num_days - 1
 
         self.life_points_left = np.random.randint(4, 6)
@@ -334,6 +345,11 @@ class ForaGym_with_threat(Env):
         pass
 
     def step(self, action):
+        """
+        Takes a step in the environment given an action.
+        Uses consequence probabilities (scaled for the chosen environment side) to determine the outcome.
+        Returns: observation, reward, done, truncated, info dict.
+        """
         if self.days_left <= 0:
             self.done = True
             return (

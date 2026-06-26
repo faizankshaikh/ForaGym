@@ -1,3 +1,7 @@
+"""
+ForaGym Package Initialization.
+Registers the environments with Gymnasium.
+"""
 from gymnasium.envs.registration import register
 
 register(
