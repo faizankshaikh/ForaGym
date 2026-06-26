@@ -3,5 +3,6 @@ from setuptools import setup
 setup(
     name='ForaGym',
     version='0.0.1',
-    install_requires=['gymnasium==0.26.0']
+    packages=['foragym'],
+    install_requires=['gymnasium>=0.26.3']
 )
