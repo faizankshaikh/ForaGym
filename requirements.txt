@@ -1,3 +1,4 @@
+-e .
 gymnasium>=0.26.3
 jupyter
 numpy
