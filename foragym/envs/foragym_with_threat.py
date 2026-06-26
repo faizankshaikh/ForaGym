@@ -6,7 +6,27 @@ from itertools import product
 
 
 class ForaGym_with_threat(Env):
-    """ """
+    """
+    ForaGym with Threat Environment.
+
+    ### Description
+    An advanced foraging environment where an agent explores different forest types
+    to survive. The agent faces threats and must balance nutritional gains with the risk
+    of encountering a threat.
+
+    ### Actions
+    0: "Wait" - Stay and do nothing, costs life points.
+    1: "Forage" - Forage in the current environment, gaining or losing life points based on forest quality and threats.
+
+    ### Observations
+    - days_left: remaining days to survive (discrete).
+    - life_points_left: remaining life points (discrete).
+    - environment: continuous vector representing forest quality, threat encounter probability, and nutritional quality.
+
+    ### Reward
+    - -1 if the agent dies.
+    - 0 otherwise.
+    """
 
     metadata = {"render_modes": ["human"]}
 

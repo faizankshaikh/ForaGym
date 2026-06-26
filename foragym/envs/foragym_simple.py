@@ -7,13 +7,31 @@ from gym import spaces
 
 
 class ForaGym(gym.Env):
-    """Explanation of Foragym
+    """
+    ForaGym Simple Environment.
 
     ### Description
+    A simple foraging environment where an agent has to survive for a given number of days
+    by choosing to forage or wait, while managing life points and weather conditions.
+
     ### Actions
+    The action space is discrete with 2 actions:
+    0: "Wait" - Stay and do nothing, costs 1 life point.
+    1: "Forage" - Attempt to find food, outcome depends on field state and weather.
+
     ### Observations
+    The observation space is a dictionary containing:
+    - days_left: discrete value (0 to 5)
+    - life_points: discrete value (0 to 4)
+    - field_state: multi-binary array indicating field states
+    - weather_type: discrete value (0: Clear, 1: Rainy)
+
     ### Reward
+    - -1 if the agent runs out of life points (dies).
+    - 0 otherwise.
+
     ### Arguments
+    - render_mode: "human" or "text" for output rendering.
     """
     metadata = {"render_modes": ["human", "text"]}
 
