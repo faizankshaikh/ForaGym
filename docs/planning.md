@@ -41,8 +41,8 @@
 ## Phase 5: Testing Setup
 - **Goal**: Establish an automated testing strategy.
 - **Tasks**:
-  - [ ] Integrate `pytest` into the development environment.
-  - [ ] Write tests verifying core transition logic and Gymnasium API compliance.
+  - [x] Integrate `pytest` into the development environment.
+  - [x] Write tests verifying core transition logic and Gymnasium API compliance.
 - **Success Criteria**: Running `pytest` validates the core environment features successfully.
 
 ## Phase 6: Sprint Merge
