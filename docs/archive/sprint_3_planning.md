@@ -70,10 +70,10 @@
 ## Phase 6: Sprint Merge
 - **Goal**: Merge Sprint 3 branch into `dev`.
 - **Tasks**:
-  - [ ] Ensure all code changes pass tests and docstring linting.
-  - [ ] Support decimal "fix" branches (e.g., `sprint-3-phase-Y.1`) if immediate rework is needed before merging (Sprint 1 Retro learning).
-  - [ ] Request final user review.
-  - [ ] Merge `sprint-3` into `dev`.
+  - [x] Ensure all code changes pass tests and docstring linting.
+  - [x] Support decimal "fix" branches (e.g., `sprint-3-phase-Y.1`) if immediate rework is needed before merging (Sprint 1 Retro learning).
+  - [x] Request final user review.
+  - [x] Merge `sprint-3` into `dev`.
 - **Success Criteria**: Code is successfully merged into the `dev` branch.
 
 ## Phase 7: Retrospective
