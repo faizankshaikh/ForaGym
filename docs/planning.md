@@ -55,15 +55,10 @@
   - [x] Test: `ForaGym_with_threat` consequence logic for at least forage success/failure/threat cases.
 - **Success Criteria**: A `pytest` run covers: API contract compliance, reward correctness on death and survival, termination conditions, transition probability validity, and `encode`/`decode` round-trip integrity for both environments.
 
-## Phase 5.1: Scope Completion (Missed Items from Phase 2, 4, and 5)
+## Phase 5.1: Scope Completion (Missed Items from Phase 2, 4, and 5) - **[DEFERRED TO SPRINT 3]**
 - **Goal**: Address all scope items missed in prior phases: folder structure, notebook verification, and test gaps.
-- **Findings from Phase 2 Audit Gaps**:
-  - `examples/` and `notebooks/` serve overlapping purposes with no documented distinction.
-  - `examples/trial1_foragymSimple.m` (MATLAB) exists undocumented with no clear relationship to notebooks.
-  - `foragym/data/data.npz` and `data_preproc.npz` have no README, no provenance, and are not actively used.
-  - Four notebooks exist but none were executed end-to-end to verify they still run.
-  - No `tests/__init__.py` (minor).
-- **Tasks**:
+- **Decision**: Due to unexpected complexity and time constraints in Sprint 2, this phase is entirely deferred to Sprint 3. 
+- **Tasks to take up in Sprint 3**:
   - **Folder Structure**:
     - [ ] Define and document the distinction between `examples/` and `notebooks/` (in `README.md` or inline).
     - [ ] Document or remove `trial1_foragymSimple.m` — clarify purpose or delete if obsolete.
@@ -78,7 +73,7 @@
     - [ ] Test: post-termination `step()` guard in `ForaGym_with_threat` (line 378 early-return path).
     - [ ] Test: `items_with_threat.csv` loads correctly and has expected schema (columns, row count, value ranges).
     - [ ] Test: `test_deterministic_reset` for `ForaGym_with_threat` verifies `forest_type` and `env_choice` determinism.
-- **Success Criteria**: All four notebooks execute end-to-end without errors, folder structure is documented, and `pytest` covers the three missing test paths.
+- **Success Criteria**: Phase 5.1 is deferred to the next sprint.
 
 ## Phase 6: Sprint Merge
 - **Goal**: Merge Sprint 2 branch into `dev`.
