@@ -7,7 +7,7 @@
 - **Tasks**:
   - [x] Create `sprint-3` branch.
   - [x] Create `docs/planning.md` using the 7-phase structure.
-  - [ ] Get user approval on the Sprint 3 planning document.
+  - [x] Get user approval on the Sprint 3 planning document.
 - **Success Criteria**: `docs/planning.md` is approved by the user, with no ambiguity in subsequent phases.
 
 ## Phase 2: Codebase Research & Audit
