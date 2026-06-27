@@ -13,9 +13,9 @@
 ## Phase 2: Codebase Research & Audit
 - **Goal**: Deep dive into the `examples/` folder to map out exactly what logic exists, what data is used, and how it should be refactored.
 - **Tasks**:
-  - [ ] Audit `examples/trial1_foragymSimple.ipynb` and `examples/trial1_foragymWithThreat.ipynb`.
-  - [ ] Identify hardcoded data paths in the notebooks and map them to the canonical `foragym/data/` files.
-  - [ ] Identify complex logic (e.g., training loops, custom RL policies, plotting functions) that must be extracted into reusable Python scripts (e.g., in an `examples/scripts/` directory).
+  - [x] Audit `examples/trial1_foragymSimple.ipynb` and `examples/trial1_foragymWithThreat.ipynb`.
+  - [x] Identify hardcoded data paths in the notebooks and map them to the canonical `foragym/data/` files.
+  - [x] Identify complex logic (e.g., training loops, custom RL policies, plotting functions) that must be extracted into reusable Python scripts (e.g., in an `examples/scripts/` directory).
 - **Success Criteria**: A comprehensive list of specific Python scripts to extract is generated and added as tasks to Phase 4. Clear data-mapping strategies are defined.
 
 ## Phase 3: Dependency Audit
@@ -29,7 +29,10 @@
 ## Phase 4: Script Extraction & Verification
 - **Goal**: Extract heavy procedural logic into reusable Python scripts and write automated tests for them *simultaneously* to ensure tight feedback loops.
 - **Tasks**:
-  - [ ] *(To be populated by Phase 2 Audit findings)*
+  - [ ] Create `examples/scripts/value_iteration.py` for Dynamic Programming optimal policy calculation.
+  - [ ] Create `examples/scripts/heuristics.py` to evaluate simple heuristic baselines (always wait, always forage, hail mary, random).
+  - [ ] Create `examples/scripts/imitation_learning.py` for BC/GAIL and supervised learning models (Decision Trees).
+  - [ ] Archive/Delete the unused `examples/trial1_foragymSimple.m` file.
   - [ ] Add `pytest` test cases for all newly extracted reusable scripts immediately upon extraction.
 - **Success Criteria**: All heavy procedural logic is isolated in Python scripts and these scripts achieve > 90% test coverage.
 
