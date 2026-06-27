@@ -3,3 +3,9 @@ gymnasium>=0.26.3
 jupyter
 numpy
 pandas
+stable-baselines3
+imitation
+shap
+scikit-learn
+seaborn
+matplotlib
