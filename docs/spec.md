@@ -22,6 +22,10 @@ The project workflow is strictly hierarchical: **Sprints -> Phases -> Tasks**.
 - Each sprint has its own branch (e.g., `sprint-1`), branched from `dev`.
 - Every phase within a sprint is a new branch off the sprint branch (e.g., `sprint-1-phase-1`).
 - **Review Reworks**: We formally support decimal "fix" branches (e.g., `sprint-1-phase-1.1`) to isolate and incorporate review feedback or immediate reworks prior to merging a phase.
+- **Review Gates**: Before a phase branch can be merged, it must pass **TWO** review gates:
+  1. A self-check by the agent against the phase's Success Criteria.
+  2. A formal review and explicit approval by the user.
+  *Never merge the phase branch before both reviews are successfully completed.*
 - Phases are merged back into the sprint branch only after a successful review against success criteria.
 - At the end of the sprint, the sprint branch is merged into `dev`.
 

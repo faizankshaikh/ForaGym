@@ -1,6 +1,8 @@
-# Sprint 3: Examples Folder Refactor and Testing
+# Sprint 3: Examples Refactoring & Testing
 
-**Goal**: Refactor and thoroughly test the contents of the `examples/` folder. Extract complex logic from notebooks into reusable Python scripts, ensure data reuse from the main `foragym/data` folder, and establish strict automated testing for all scripts and notebooks.
+## Workflow Rules (Sprint 3 & Beyond)
+- **Review Gates**: Every phase requires a self-check against Success Criteria AND an explicit user review. Do NOT merge a phase branch until both are complete.
+- **Dependencies**: Examples are part of the core pipeline. Maintain a **single** `requirements.txt` file (no separate `requirements-examples.txt`).
 
 ## Phase 1: Planning and Document Setup
 - **Goal**: Scaffold Sprint 3 and define rigorous success criteria.
@@ -19,30 +21,31 @@
 - **Success Criteria**: A comprehensive list of specific Python scripts to extract is generated and added as tasks to Phase 4. Clear data-mapping strategies are defined.
 
 ## Phase 3: Dependency Audit
-- **Goal**: Ensure any dependencies required by the examples (e.g., `matplotlib`, `stable-baselines3`, `imitation`, `jupyter`) are properly documented and segregated, adhering to Sprint 1 learnings.
+- **Goal**: Ensure the dependencies required by the example notebooks and new scripts are properly captured without brittle version pinning.
 - **Tasks**:
-  - [ ] Audit imports across all notebooks in the examples folder.
-  - [ ] Update `requirements-dev.txt` (or create a specific `requirements-examples.txt`) to support running the notebooks without bloating the core package requirements.
+  - [ ] Audit imports across all notebooks and newly planned scripts in the `examples/` folder (e.g., `stable-baselines3`, `imitation`, `shap`, `sklearn`).
+  - [ ] Add the identified dependencies to the single top-level `requirements.txt` file (or `requirements-dev.txt` if currently unified there), ensuring examples remain part of the core pipeline.
   - [ ] Ensure manual curation without brittle version pinning (Sprint 1 Retro learning).
-- **Success Criteria**: Dependencies are explicitly documented, manually curated, and the virtual environment can run all examples without `ModuleNotFoundError`.
+- **Success Criteria**: All required packages for running the examples are documented in the main requirements file without strict versions.
 
 ## Phase 4: Script Extraction & Verification
 - **Goal**: Extract heavy procedural logic into reusable Python scripts and write automated tests for them *simultaneously* to ensure tight feedback loops.
 - **Tasks**:
-  - [ ] Create `examples/scripts/value_iteration.py` for Dynamic Programming optimal policy calculation.
-  - [ ] Create `examples/scripts/heuristics.py` to evaluate simple heuristic baselines (always wait, always forage, hail mary, random).
-  - [ ] Create `examples/scripts/imitation_learning.py` for BC/GAIL and supervised learning models (Decision Trees).
+  - [ ] Create `examples/scripts/value_iteration.py`: Implement the Bellman equation solver to compute optimal policy and state values. Must take an `env` object as input and handle state decoding.
+  - [ ] Create `examples/scripts/heuristics.py`: Implement an `evaluate_policy` function and baselines (always wait, always forage, hail mary, random).
+  - [ ] Create `examples/scripts/imitation_learning.py`: Implement Behavior Cloning (BC), GAIL (from `imitation` library), and supervised Decision Trees (from `sklearn`).
   - [ ] Archive/Delete the unused `examples/trial1_foragymSimple.m` file.
-  - [ ] Add `pytest` test cases for all newly extracted reusable scripts immediately upon extraction.
+  - [ ] Add `pytest` test cases for all newly extracted reusable scripts immediately upon extraction, ensuring > 90% test coverage.
 - **Success Criteria**: All heavy procedural logic is isolated in Python scripts and these scripts achieve > 90% test coverage.
 
-## Phase 5: Notebook Refactoring & End-to-End Verification
-- **Goal**: Clean up the notebooks to use the newly extracted scripts and ensure they run successfully top-to-bottom.
+## Phase 5: Notebook Refactoring & Verification
+- **Goal**: Clean up the original Jupyter notebooks so they only contain high-level orchestration, visual outputs, and explanatory text.
 - **Tasks**:
-  - [ ] Refactor notebooks to import and use the extracted reusable scripts, keeping the notebook cells clean and presentation-focused.
-  - [ ] Update all data loading in the notebooks to use the canonical `foragym/data/` files, removing duplicate datasets.
-  - [ ] Setup a mechanism (e.g., `nbmake` or custom script) to automatically test that the example notebooks execute end-to-end without crashing.
-- **Success Criteria**: Notebooks consist primarily of markdown and high-level API calls, and automated tests verify that they execute from top to bottom without errors.
+  - [ ] Refactor `examples/trial1_foragymSimple.ipynb`: Replace raw loops with imports from `value_iteration.py` and `heuristics.py`.
+  - [ ] Refactor `examples/trial1_foragymWithThreat.ipynb`: Remove the hardcoded `items_path` parameter from `gym.make()`, relying on the environment's default canonical path.
+  - [ ] Refactor `examples/trial1_foragymWithThreat.ipynb`: Replace internal logic with imports from `value_iteration.py`, `heuristics.py`, and `imitation_learning.py`.
+  - [ ] Verify both notebooks execute end-to-end (Cell -> Run All) without any errors.
+- **Success Criteria**: Notebooks are vastly simplified, using imported scripts for heavy lifting, and execute end-to-end flawlessly.
 
 ## Phase 6: Sprint Merge
 - **Goal**: Merge Sprint 3 branch into `dev`.
