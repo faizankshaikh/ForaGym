@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn import tree
-from .style import PALETTE, FIGURE_SIZES
+from .style import PALETTE, HEALTH_PALETTE, FIGURE_SIZES
 
 def _add_bar_labels(ax):
     for container in ax.containers:
@@ -36,7 +36,7 @@ def plot_life_points_frequency(df: pd.DataFrame, save_path: str = None):
     custom_counts = counts.reindex(list(range(1, 7)), fill_value=0)
     
     plt.figure(figsize=FIGURE_SIZES["single"])
-    ax = custom_counts.plot(kind="bar", color=PALETTE[3], width=0.6, edgecolor="#333333", linewidth=0.5)
+    ax = custom_counts.plot(kind="bar", color=HEALTH_PALETTE, width=0.6, edgecolor="#333333", linewidth=0.5)
     ax.set_ylabel("Count")
     ax.set_xlabel("Life Points Remaining")
     ax.set_title("Distribution of Life Points Remaining", loc="left")
@@ -57,7 +57,7 @@ def plot_days_and_life_points(df: pd.DataFrame, save_path: str = None):
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=FIGURE_SIZES["dual"], sharex=True, gridspec_kw={'height_ratios': [1, 5]})
 
-    colors = PALETTE[:6]
+    colors = HEALTH_PALETTE
     custom_counts.plot(kind="bar", ax=ax1, legend=False, color=colors, edgecolor="#333333", linewidth=0.5)
     ax1.set_ylim(970, 1000)
     ax1.tick_params(axis='x', bottom=False)
@@ -66,7 +66,7 @@ def plot_days_and_life_points(df: pd.DataFrame, save_path: str = None):
     custom_counts.plot(kind="bar", ax=ax2, legend=True, color=colors, edgecolor="#333333", linewidth=0.5)
     ax2.set_ylim(0, 650)
     ax2.set_ylabel("Count")
-    ax2.legend(title="Life points left", loc="upper right")
+    ax2.legend(title="Life Points Remaining", loc="upper right")
 
     plt.xlabel("Days Remaining")
     plt.subplots_adjust(hspace=0.05)
@@ -96,7 +96,7 @@ def plot_days_left_action(df: pd.DataFrame, save_path: str = None):
     custom_counts.columns = ["wait", "forage"]
 
     plt.figure(figsize=FIGURE_SIZES["single"])
-    ax = custom_counts.plot(kind="bar", color=[PALETTE[3], PALETTE[5]], edgecolor="#333333", linewidth=0.5)
+    ax = custom_counts.plot(kind="bar", color=[PALETTE[2], PALETTE[4]], edgecolor="#333333", linewidth=0.5)
     ax.set_title("Action Choices by Days Remaining", loc="left")
     ax.set_xlabel("Days Remaining")
     ax.set_ylabel("Count")
@@ -117,7 +117,7 @@ def plot_life_points_action(df: pd.DataFrame, save_path: str = None):
     custom_counts.columns = ["wait", "forage"]
 
     plt.figure(figsize=FIGURE_SIZES["single"])
-    ax = custom_counts.plot(kind="bar", color=[PALETTE[3], PALETTE[5]], edgecolor="#333333", linewidth=0.5)
+    ax = custom_counts.plot(kind="bar", color=[PALETTE[2], PALETTE[4]], edgecolor="#333333", linewidth=0.5)
     ax.set_title("Action Choices by Life Points Remaining", loc="left")
     ax.set_xlabel("Life Points Remaining")
     ax.set_ylabel("Count")
@@ -134,8 +134,8 @@ def plot_life_points_action(df: pd.DataFrame, save_path: str = None):
 
 def plot_prob_success_action(df: pd.DataFrame, save_path: str = None):
     plt.figure(figsize=FIGURE_SIZES["single"])
-    sns.violinplot(x="action", y="probability_success", data=df, palette=[PALETTE[3], PALETTE[5]], inner="quartile")
-    plt.title("Probability of Success Distribution by Action", loc="left")
+    sns.violinplot(x="action", y="probability_success", data=df, palette=[PALETTE[2], PALETTE[4]], inner="quartile")
+    plt.title("Probability of Success by Action Choice", loc="left")
     plt.xlabel("")
     plt.ylabel("Probability of Success")
     plt.xticks(ticks=[0, 1], labels=["Wait", "Forage"])
@@ -149,8 +149,8 @@ def plot_prob_success_action(df: pd.DataFrame, save_path: str = None):
 
 def plot_prob_threat_action(df: pd.DataFrame, save_path: str = None):
     plt.figure(figsize=FIGURE_SIZES["single"])
-    sns.violinplot(x="action", y="probability_threat", data=df, palette=[PALETTE[3], PALETTE[5]], inner="quartile")
-    plt.title("Probability of Threat Distribution by Action", loc="left")
+    sns.violinplot(x="action", y="probability_threat", data=df, palette=[PALETTE[2], PALETTE[4]], inner="quartile")
+    plt.title("Probability of Threat by Action Choice", loc="left")
     plt.xlabel("")
     plt.ylabel("Probability of Threat")
     plt.xticks(ticks=[0, 1], labels=["Wait", "Forage"])

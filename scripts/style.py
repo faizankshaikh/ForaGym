@@ -7,8 +7,18 @@ ensuring consistent colors, figure sizes, and typography across notebooks.
 
 import matplotlib.pyplot as plt
 
-#: Unified ForaGym Color Palette (Option A: Health Gradient)
+#: Unified ForaGym Color Palette (Ocean Blue - Global)
 PALETTE: list[str] = [
+    "#CAF0F8",  # 0: Very Light Blue
+    "#90E0EF",  # 1: Light Blue
+    "#00B4D8",  # 2: Vibrant Blue
+    "#0077B6",  # 3: Medium Blue
+    "#023E8A",  # 4: Dark Blue
+    "#03045E",  # 5: Navy
+]
+
+#: Health Gradient Palette for Life Points
+HEALTH_PALETTE: list[str] = [
     "#D62828",  # 1 LP: Deep Red
     "#F77F00",  # 2 LP: Bright Orange
     "#FCBF49",  # 3 LP: Golden Yellow
