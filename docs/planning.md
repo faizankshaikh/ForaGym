@@ -1,0 +1,224 @@
+# Sprint 6 Planning Document: Project Quality & Coherence
+
+## Goal
+Elevate the scientific rigour of evaluation, establish a coherent agent architecture, standardise all visual and written communication, and make the project immediately understandable to a new developer or researcher — without altering any environment logic.
+
+## Strict Workflow Rules
+Every Phase must rigidly follow this sequence:
+1. **Branch**: Create `sprint-6-phase-Y` off the `sprint-6` branch.
+2. **Execute**: Complete every task listed in the phase. No partial completions.
+3. **Self-Check Gate**: The agent verifies *every* success criterion is met before declaring done.
+4. **User-Check Gate**: The user explicitly approves the phase.
+5. **Merge**: Merge the phase branch back into `sprint-6`.
+
+*(Decimal fix branches, e.g., `sprint-6-phase-3.1`, are supported for reworks during review gates.)*
+
+> **Critical Rule**: Vague tasks and easy success criteria produce shallow output. Every task below names a specific file and a specific, verifiable change. Every success criterion can be checked without subjective judgment.
+
+---
+
+## Phases & Tasks
+
+---
+
+### Phase 1: Planning and Document Setup
+- **Goal**: Initialise Sprint 6 and update living documents to reflect new standards.
+- **Tasks**:
+  - [x] Create `sprint-6` branch off `dev` and `sprint-6-phase-1` branch off `sprint-6`.
+  - [x] Create this `docs/planning.md` for Sprint 6.
+  - [x] Update `docs/spec.md` to add the following four new sections:
+    - **Evaluation Standards**: defines minimum episode count, required stability check, and approved output format for all policy evaluations.
+    - **Agent Interface Standard**: defines the `predict(obs: dict) -> int` contract all agent policies must implement.
+    - **Visualization Style Standard**: names the approved matplotlib style, color palette, and figure dimensions.
+    - **Documentation Structure**: formalises the `docs/retrospectives/` subfolder and the required sections for each doc type (planning, retrospective).
+- **Success Criteria**:
+  - `docs/planning.md` exists and contains all Sprint 5 phases with atomic tasks and specific success criteria.
+  - `docs/spec.md` contains all four new sections listed above, each with enough specificity that a new contributor could follow them without asking questions.
+
+---
+
+### Phase 2: Environment Setup / Dependency Audits
+- **Goal**: Ensure the dependency configuration is clean before any new work begins.
+- **Tasks**:
+  - [ ] Cross-check `requirements.txt` against `setup.py`. Confirm that `pytest` is **not** in `requirements.txt` (it was found there in the Sprint 4 Phase 5 review — verify it was removed).
+  - [ ] Confirm `requirements-dev.txt` contains all dev-only tools (`pytest`, `pytest-cov`, `nbconvert`).
+  - [ ] Confirm `gymnasium`, `numpy`, `pandas` are declared in `setup.py install_requires` and are not duplicated in `requirements.txt`.
+- **Success Criteria**:
+  - `requirements.txt` contains only runtime dependencies required by `agents/` scripts (e.g., `stable-baselines3`, `imitation`, `scikit-learn`, `seaborn`, `matplotlib`).
+  - `grep "pytest" requirements.txt` returns zero matches.
+  - No dependency appears in both `requirements.txt` and `setup.py install_requires` simultaneously.
+
+---
+
+### Phase 3: Research & Audit
+- **Goal**: Before writing any code, produce a written findings document that drives all execution phases. This phase produces decisions and proposals — not implementations.
+- **Tasks**:
+
+  **3A — Evaluation Metric Research**
+  - [ ] Run `evaluate_always_wait` against `ForaGym-v0` five times with `num_episodes=1000` and record the five `mean_reward` values. Compute the range (max − min). Document the result in the findings file.
+  - [ ] Repeat with `num_episodes=5000`. Compare range to the 1000-episode run and document.
+  - [ ] Research and document in the findings file: (a) bootstrap confidence intervals as an alternative, (b) rolling-window convergence as an alternative, (c) median + IQR as a replacement for mean ± std. For each, note implementation complexity and interpretability for a researcher audience.
+  - [ ] Make a written **decision** in the findings file: which metric and episode strategy will be adopted for Sprint 5, and why. This decision must receive explicit user approval before Phase 4 begins.
+
+  **3B — Agent Interface Audit**
+  - [ ] List every public function in `agents/heuristics.py`, `agents/value_iteration.py`, and `agents/imitation_learning.py` in the findings file. For each, note: (a) does it follow a `predict(obs) -> action` interface? (b) what does it actually return? (c) could it be called uniformly by a single evaluation loop?
+  - [ ] Identify the minimal interface that would allow `evaluate_policy` to work with a value-iteration policy, a BC model, and a heuristic policy interchangeably — without branching on policy type.
+  - [ ] Document the proposed interface in the findings file with a concrete Python signature including type hints.
+
+  **3C — Visualization Style Audit**
+  - [ ] List every `plt.style`, colormap string, and `sns` palette currently used across `agents/visualization.py`. Record each function name and its current style choices in the findings file.
+  - [ ] Identify all inconsistencies (e.g., mixed `fivethirtyeight` + seaborn defaults, `Paired` vs `Set1` colormap, inconsistent figure sizes, missing axis labels or titles).
+  - [ ] Propose a unified style guide in the findings file: one matplotlib style, one categorical color palette with at least 6 named colors, standard figure sizes for single-axis / dual-axis / heatmap plots, and standard font sizes for axis labels and titles.
+
+  **3D — Documentation & README Audit**
+  - [ ] Read every file in `docs/` (including `archive/`). Record in the findings file: which sections each document has, which are missing compared to a consistent template, and any inconsistent terminology across docs.
+  - [ ] Read `README.md` and list every question a new researcher would have that it does not answer (e.g., "what is a foraging task?", "what does an episode look like?", "what is the scientific motivation?").
+  - [ ] Propose a README outline in the findings file, with named sections and a one-sentence description of what each section must contain.
+
+- **Success Criteria**:
+  - `docs/sprint_5_research_findings.md` exists and contains all four audit sections (3A–3D), each with explicit written decisions or proposals.
+  - The evaluation metric decision (3A) has received explicit user approval before Phase 4 begins.
+  - No code has been changed in this phase.
+
+---
+
+### Phase 4: Evaluation Metric Overhaul
+- **Goal**: Replace the brittle per-run evaluation with a stable, reproducible metric as decided in Phase 3.
+- **Tasks**:
+  - [ ] Update `evaluate_policy` in `agents/heuristics.py` to implement the Phase 3 approved strategy. The implementation must:
+    - Accept a `seed` parameter that seeds the environment's PRNG before evaluation begins, ensuring reproducibility.
+    - Run episodes in batches and stop when results are stable (convergence criterion decided in Phase 3).
+    - Return a result object (namedtuple or dataclass) containing at minimum: `mean_reward`, `std_reward`, `survival_rate`, `num_episodes_run`, `converged: bool`.
+  - [ ] Update all callers of `evaluate_policy` in `agents/heuristics.py` (`evaluate_always_wait`, `evaluate_always_forage`, `evaluate_hail_mary`, `evaluate_random`) to return the result object, not a bare tuple.
+  - [ ] Update `notebooks/2_threat_environment.ipynb` to unpack and print the new result object, displaying: mean reward, survival rate, number of episodes run, and whether convergence was reached.
+  - [ ] Update `tests/test_heuristics.py` to:
+    - Unpack the result object correctly (fixing the known broken 2-tuple unpack).
+    - Add a test asserting `result.survival_rate` is between 0.0 and 100.0 for all four heuristics on `ForaGym-v0`.
+    - Add equivalent tests for `ForaGym-v1`.
+    - Add a test asserting `result.converged` is of type `bool`.
+  - [ ] Add Google-style docstrings to all functions in `agents/heuristics.py`, including `evaluate_policy`, documenting the convergence logic and all fields of the return object.
+- **Success Criteria**:
+  - Running `evaluate_always_wait` five times with the same `seed` produces identical `survival_rate` values across all five runs (deterministic output confirmed manually or by test).
+  - `pytest tests/test_heuristics.py` passes with 0 failures.
+  - The result object is printed in `2_threat_environment.ipynb` showing all required fields.
+  - All functions in `agents/heuristics.py` have Google-style docstrings with Args and Returns sections.
+
+---
+
+### Phase 5: Agent Architecture
+- **Goal**: Define and implement a common policy interface so all agents can be evaluated and compared uniformly — preparing a stable, typed foundation for the dashboard sprint.
+- **Tasks**:
+  - [ ] Create `agents/base.py` containing a `Policy` Protocol class (using `typing.Protocol`) with a single required method: `predict(obs: dict) -> int`. Add Google-style docstrings to the Protocol and the method.
+  - [ ] Create `agents/policies.py` containing concrete, named policy wrappers that implement the `Policy` protocol:
+    - `AlwaysWaitPolicy` — always returns 0.
+    - `AlwaysForagePolicy` — always returns 1.
+    - `HailMaryPolicy` — replicates the hail mary logic currently in `heuristics.py`, works for both v0 and v1 observation dicts.
+    - `RandomPolicy` — takes `env` in `__init__`, calls `env.action_space.sample()` in `predict`.
+    - `ValueIterationPolicy` — takes a pre-computed policy table and `env` in `__init__`, decodes `obs` to an encoded state in `predict`, and returns the optimal action.
+    - Each class must have a `name: str` class attribute and a Google-style docstring.
+  - [ ] Refactor `evaluate_policy` in `agents/heuristics.py` to accept a `Policy` instance instead of a bare callable. Remove all internal `isinstance` checks or policy-type branching.
+  - [ ] Update `agents/__init__.py` to export: `Policy`, all five concrete policy classes, and `evaluate_policy`.
+  - [ ] Update `tests/test_heuristics.py` to instantiate policies via the new named classes, not lambdas.
+  - [ ] Update `notebooks/2_threat_environment.ipynb` to import and use the named policy classes from `agents`.
+  - [ ] Add Google-style docstrings to all classes and methods in `agents/policies.py` and `agents/base.py`.
+- **Success Criteria**:
+  - `from agents import Policy, AlwaysWaitPolicy, ValueIterationPolicy, evaluate_policy` executes without error.
+  - `isinstance(AlwaysWaitPolicy(), Policy)` returns `True` (Protocol structural check).
+  - `pytest tests/test_heuristics.py` passes with 0 failures using the new policy class interface.
+  - `grep "isinstance" agents/heuristics.py` returns zero matches (no type-branching in the evaluation loop).
+  - All public classes and methods in `agents/base.py` and `agents/policies.py` have Google-style docstrings.
+
+---
+
+### Phase 6: Visualization Standardisation
+- **Goal**: Apply the unified style guide from Phase 3 to all plotting functions so every figure in every notebook shares a consistent visual language.
+- **Tasks**:
+  - [ ] Create `agents/style.py` containing:
+    - `PALETTE: list[str]` — an ordered list of at least 6 hex color codes forming the project's canonical palette.
+    - `FIGURE_SIZES: dict` — keys `"single"`, `"dual"`, `"heatmap"`, `"wide"` mapping to `(width, height)` tuples.
+    - `FONT_SIZES: dict` — keys `"title"`, `"axis_label"`, `"tick"` mapping to integer point sizes.
+    - `apply_style()` — calls `plt.style.use(...)` and sets `rcParams` for font sizes. To be called once at the top of any notebook or script that produces figures.
+    - Google-style docstrings on all constants and the function.
+  - [ ] Refactor every function in `agents/visualization.py` to:
+    - Remove all inline `plt.style.use(...)` calls.
+    - Replace all hardcoded colormap strings (`'Paired'`, `'Set1'`, etc.) with references to `PALETTE` from `agents/style.py`.
+    - Use `FIGURE_SIZES` for all `plt.figure(figsize=...)` and `plt.subplots(figsize=...)` calls.
+    - Ensure every function sets an explicit title via `ax.set_title(...)` or `plt.title(...)`.
+    - Add Google-style docstrings (with Args and Returns) to every function that does not already have one.
+  - [ ] Update `notebooks/DataAnalysis.ipynb` to call `apply_style()` in its first code cell and remove any remaining inline style overrides.
+  - [ ] Create `tests/test_visualization.py` with smoke tests for all public functions in `agents/visualization.py`:
+    - Use `matplotlib.use('Agg')` backend to suppress display.
+    - Create a minimal synthetic `pd.DataFrame` matching the schema expected by each function.
+    - Assert each function runs without raising an exception.
+- **Success Criteria**:
+  - `python -c "from agents.style import apply_style, PALETTE, FIGURE_SIZES, FONT_SIZES; apply_style()"` executes without error.
+  - `grep "plt.style.use" agents/visualization.py` returns zero matches.
+  - `grep -E "'Paired'|'Set1'|colormap=" agents/visualization.py` returns zero matches.
+  - `pytest tests/test_visualization.py` passes with 0 failures, with one test per public plotting function.
+  - All 8 functions in `agents/visualization.py` have Google-style docstrings with Args and Returns sections.
+
+---
+
+### Phase 7: Documentation & Communication
+- **Goal**: Make the project immediately understandable to a new researcher, standardise all written documents, and reorganise the docs folder.
+- **Tasks**:
+
+  **7A — Docs Folder Reorganisation**
+  - [ ] Create `docs/retrospectives/` directory.
+  - [ ] Move all files matching `docs/retrospective_sprint_*.md` into `docs/retrospectives/`.
+  - [ ] Update all internal links in `docs/archive/*.md` and `docs/spec.md` that reference retrospective files to use the new paths.
+  - [ ] Confirm `docs/` top-level contains only: `spec.md`, `planning.md`, `sprint_5_research_findings.md`, `archive/`, `retrospectives/`, and `templates/`. No loose retrospective files at the top level.
+
+  **7B — Document Template Standardisation**
+  - [ ] Create `docs/templates/planning_template.md` containing the required section structure for all future sprint planning docs: Goal, Strict Workflow Rules, and per-phase blocks each containing Goal, Tasks (checkbox format), and Success Criteria.
+  - [ ] Create `docs/templates/retrospective_template.md` containing required sections: Goal, What Went Well (with specific examples, not platitudes), What Went Wrong (with root cause analysis, not just symptoms), Deferred Items (explicit backlog items with rationale), Action Items for Next Sprint (checkbox format, specific and verifiable — not attitudes like "be more careful").
+  - [ ] Review every file in `docs/archive/` and `docs/retrospectives/`. For each file missing a required section, add it as an empty stub with a `<!-- MISSING: added by Sprint 5 standardisation -->` marker, without removing any existing content.
+
+  **7C — README Rewrite**
+  - [ ] Rewrite `README.md` to contain the following seven sections in order, each non-empty:
+    1. **What is ForaGym?** — 2–3 sentences in plain English: what a foraging task is and why it is scientifically interesting (decision-making under uncertainty, survival tradeoffs).
+    2. **The Environments** — Prose description of `ForaGym-v0` and `ForaGym-v1`. Must explain: what an agent is, what a "day" represents, what life points mean, and what the two actions (wait vs. forage) represent in plain language. No code.
+    3. **A Sample Episode** — A short human-readable walkthrough of one complete `ForaGym-v0` episode (5 days). Shows day-by-day: current state, chosen action, outcome, and life point change. Written as narrative text, not code or pseudocode.
+    4. **Setup and Installation** — Existing installation instructions, preserved.
+    5. **Running Tests** — Existing test instructions, preserved.
+    6. **Project Structure** — A markdown table listing each top-level directory (`foragym/`, `agents/`, `notebooks/`, `data/`, `docs/`, `tests/`) with a one-sentence description of its purpose.
+    7. **Development Workflow** — Existing workflow description, preserved.
+  - [ ] `grep -E "TODO|placeholder|FIXME" README.md` must return zero matches.
+
+  **7D — Human-Readable Gameplay Notebooks**
+  - [ ] Add a section titled **"Step-by-Step Episode Walkthrough"** to `notebooks/1_simple_environment.ipynb`, placed before any policy evaluation cells. This section must:
+    - Reset the environment with a fixed seed.
+    - Run one complete episode using `AlwaysForagePolicy`.
+    - Print each step in human-readable format, e.g.: `"Day 4 | Life: 3/4 | Weather: Rainy | Field richness: 3/5 → Action: Forage → Outcome: Failed | Life: 1/4"`.
+    - Print a final summary line indicating whether the agent survived or died, and on which day.
+  - [ ] Add an equivalent section to `notebooks/2_threat_environment.ipynb` using `ForaGym-v1`, printing per step: days left, life points, forest quality, threat probability, chosen environment side (left/right), consequence label, and resulting life points.
+
+- **Success Criteria**:
+  - `docs/` top-level contains exactly: `spec.md`, `planning.md`, `sprint_5_research_findings.md`, `archive/`, `retrospectives/`, `templates/`. Confirmed by `Get-ChildItem docs/ -Name`.
+  - `docs/templates/planning_template.md` and `docs/templates/retrospective_template.md` both exist with all required sections.
+  - `README.md` contains all 7 named section headings. Sections 1–3 contain zero code blocks.
+  - `grep -E "TODO|placeholder|FIXME" README.md` returns zero matches.
+  - Both notebooks contain a "Step-by-Step Episode Walkthrough" section that produces human-readable per-step output when executed.
+  - All internal document links resolve to existing files (verified by checking each manually).
+
+---
+
+### Phase 8: Sprint Merge
+- **Goal**: Merge `sprint-5` into `dev` after all phases pass both review gates.
+- **Tasks**:
+  - [ ] Run `pytest` and confirm 0 failures across all test files.
+  - [ ] Confirm `grep "plt.style.use" agents/visualization.py` returns zero matches.
+  - [ ] Confirm `grep "pytest" requirements.txt` returns zero matches.
+  - [ ] Confirm `docs/` top-level structure matches Phase 7A success criteria exactly.
+  - [ ] Merge `sprint-5` into `dev`.
+- **Success Criteria**: Fast-forward merge into `dev` succeeds with a clean `pytest` run showing 0 failures.
+
+---
+
+### Phase 9: Retrospective
+- **Goal**: Reflect on Sprint 5 using the new retrospective template created in Phase 7.
+- **Tasks**:
+  - [ ] Create `docs/retrospectives/retrospective_sprint_5.md` using `docs/templates/retrospective_template.md` as the base. All sections must be filled — no stubs or `<!-- TODO -->` markers.
+  - [ ] Archive this `docs/planning.md` to `docs/archive/sprint_5_planning.md`.
+  - [ ] Archive `docs/sprint_5_research_findings.md` to `docs/archive/sprint_5_research_findings.md`.
+- **Success Criteria**: `docs/retrospectives/retrospective_sprint_5.md` exists, follows the template structure, and contains no empty sections.
