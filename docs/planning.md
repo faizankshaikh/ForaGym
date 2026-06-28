@@ -226,25 +226,23 @@ Every Phase must rigidly follow this sequence:
   - Data annotations use commas for numbers > 999.
   - No redundant axes labels.
 
----
-
 ### Phase 7: Documentation & Communication
 - **Goal**: Make the project immediately understandable to a new researcher, standardise all written documents, and reorganise the docs folder.
 - **Tasks**:
 
   **7A — Docs Folder Reorganisation**
-  - [ ] Create `docs/retrospectives/` directory.
-  - [ ] Move all files matching `docs/retrospective_sprint_*.md` into `docs/retrospectives/`.
-  - [ ] Update all internal links in `docs/archive/*.md` and `docs/spec.md` that reference retrospective files to use the new paths.
-  - [ ] Confirm `docs/` top-level contains only: `spec.md`, `planning.md`, `sprint_5_research_findings.md`, `archive/`, `retrospectives/`, and `templates/`. No loose retrospective files at the top level.
+  - [x] Create `docs/retrospectives/` directory.
+  - [x] Move all files matching `docs/retrospective_sprint_*.md` into `docs/retrospectives/`.
+  - [x] Update all internal links in `docs/archive/*.md` and `docs/spec.md` that reference retrospective files to use the new paths.
+  - [x] Confirm `docs/` top-level contains only: `spec.md`, `planning.md`, `sprint_5_research_findings.md`, `archive/`, `retrospectives/`, and `templates/`. No loose retrospective files at the top level.
 
   **7B — Document Template Standardisation**
-  - [ ] Create `docs/templates/planning_template.md` containing the required section structure for all future sprint planning docs: Goal, Strict Workflow Rules, and per-phase blocks each containing Goal, Tasks (checkbox format), and Success Criteria.
-  - [ ] Create `docs/templates/retrospective_template.md` containing required sections: Goal, What Went Well (with specific examples, not platitudes), What Went Wrong (with root cause analysis, not just symptoms), Deferred Items (explicit backlog items with rationale), Action Items for Next Sprint (checkbox format, specific and verifiable — not attitudes like "be more careful").
-  - [ ] Review every file in `docs/archive/` and `docs/retrospectives/`. For each file missing a required section, add it as an empty stub with a `<!-- MISSING: added by Sprint 5 standardisation -->` marker, without removing any existing content.
+  - [x] Create `docs/templates/planning_template.md` containing the required section structure for all future sprint planning docs: Goal, Strict Workflow Rules, and per-phase blocks each containing Goal, Tasks (checkbox format), and Success Criteria.
+  - [x] Create `docs/templates/retrospective_template.md` containing required sections: Goal, What Went Well (with specific examples, not platitudes), What Went Wrong (with root cause analysis, not just symptoms), Deferred Items (explicit backlog items with rationale), Action Items for Next Sprint (checkbox format, specific and verifiable — not attitudes like "be more careful").
+  - [x] Review every file in `docs/archive/` and `docs/retrospectives/`. For each file missing a required section, add it as an empty stub with a `<!-- MISSING: added by Sprint 5 standardisation -->` marker, without removing any existing content.
 
   **7C — README Rewrite**
-  - [ ] Rewrite `README.md` to contain the following seven sections in order, each non-empty:
+  - [x] Rewrite `README.md` to contain the following seven sections in order, each non-empty:
     1. **What is ForaGym?** — 2–3 sentences in plain English: what a foraging task is and why it is scientifically interesting (decision-making under uncertainty, survival tradeoffs).
     2. **The Environments** — Prose description of `ForaGym-v0` and `ForaGym-v1`. Must explain: what an agent is, what a "day" represents, what life points mean, and what the two actions (wait vs. forage) represent in plain language. No code.
     3. **A Sample Episode** — A short human-readable walkthrough of one complete `ForaGym-v0` episode (5 days). Shows day-by-day: current state, chosen action, outcome, and life point change. Written as narrative text, not code or pseudocode.
@@ -252,15 +250,15 @@ Every Phase must rigidly follow this sequence:
     5. **Running Tests** — Existing test instructions, preserved.
     6. **Project Structure** — A markdown table listing each top-level directory (`foragym/`, `agents/`, `notebooks/`, `data/`, `docs/`, `tests/`) with a one-sentence description of its purpose.
     7. **Development Workflow** — Existing workflow description, preserved.
-  - [ ] `grep -E "TODO|placeholder|FIXME" README.md` must return zero matches.
+  - [x] `grep -E "TODO|placeholder|FIXME" README.md` must return zero matches.
 
   **7D — Human-Readable Gameplay Notebooks**
-  - [ ] Add a section titled **"Step-by-Step Episode Walkthrough"** to `notebooks/1_simple_environment.ipynb`, placed before any policy evaluation cells. This section must:
+  - [x] Add a section titled **"Step-by-Step Episode Walkthrough"** to `notebooks/1_simple_environment.ipynb`, placed before any policy evaluation cells. This section must:
     - Reset the environment with a fixed seed.
     - Run one complete episode using `AlwaysForagePolicy`.
     - Print each step in human-readable format, e.g.: `"Day 4 | Life: 3/4 | Weather: Rainy | Field richness: 3/5 → Action: Forage → Outcome: Failed | Life: 1/4"`.
     - Print a final summary line indicating whether the agent survived or died, and on which day.
-  - [ ] Add an equivalent section to `notebooks/2_threat_environment.ipynb` using `ForaGym-v1`, printing per step: days left, life points, forest quality, threat probability, chosen environment side (left/right), consequence label, and resulting life points.
+  - [x] Add an equivalent section to `notebooks/2_threat_environment.ipynb` using `ForaGym-v1`, printing per step: days left, life points, forest quality, threat probability, chosen environment side (left/right), consequence label, and resulting life points.
 
 - **Success Criteria**:
   - `docs/` top-level contains exactly: `spec.md`, `planning.md`, `sprint_5_research_findings.md`, `archive/`, `retrospectives/`, `templates/`. Confirmed by `Get-ChildItem docs/ -Name`.

@@ -23,3 +23,9 @@
 - Begin implementing UI/UX components now that the project data flow is secured and algorithmic modules are cleanly architected.
 - Consider introducing `tox` or continuous integration (CI) workflows to enforce the 100% test pass rate implicitly on every pull request.
 - Audit and resolve remaining `Gymnasium` deprecation warnings to clean up the test logs.
+
+## Goal
+<!-- MISSING: added by Sprint 5 standardisation -->
+
+## Deferred Items
+<!-- MISSING: added by Sprint 5 standardisation -->

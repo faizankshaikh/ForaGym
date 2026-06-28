@@ -25,3 +25,6 @@ The following topics were identified during the sprint but explicitly deferred t
 
 ---
 *Reference: The original Sprint 1 planning document has been archived to [docs/archive/sprint_1_planning.md](file:///c:/Users/faiza/workspace/testForaGym/docs/archive/sprint_1_planning.md).*
+
+## Action Items for Next Sprint
+<!-- MISSING: added by Sprint 5 standardisation -->
