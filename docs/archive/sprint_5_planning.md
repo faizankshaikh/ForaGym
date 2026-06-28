@@ -146,7 +146,7 @@ Sprint 2 explicitly listed these four items and marked them as deferred:
 - **Tasks**:
   - [x] Run `pytest -q` one final time and confirm: total passing tests >= 32, total warnings from project source = 0.
   - [x] Request final user review with the test output as evidence.
-  - [ ] Merge `sprint-5` into `dev`.
+  - [x] Merge `sprint-5` into `dev`.
 - **Success Criteria**:
   - Final `pytest -q` output is attached to the review and shows tests passing, 0 failures, and 0 warnings from project-owned files.
   - User has given explicit written approval.
