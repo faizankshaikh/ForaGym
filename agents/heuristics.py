@@ -1,5 +1,6 @@
 import numpy as np
 from dataclasses import dataclass
+from agents.base import Policy
 
 @dataclass
 class EvaluationResult:
@@ -19,13 +20,13 @@ class EvaluationResult:
     num_episodes_run: int
     converged: bool
 
-def evaluate_policy(env, policy_func, num_episodes=10000, seed=42):
+def evaluate_policy(env, policy: Policy, num_episodes=10000, seed=42):
     """
     Generic evaluation loop for a policy function using Rolling-Window Convergence.
     
     Args:
         env (gym.Env): The gymnasium environment to evaluate on.
-        policy_func (callable): A function that takes an observation dictionary and returns an integer action.
+        policy (Policy): A Policy instance that implements predict(obs).
         num_episodes (int, optional): The maximum number of episodes to run. Defaults to 10000.
         seed (int, optional): An optional seed for environment reset. Defaults to 42.
         
@@ -52,7 +53,7 @@ def evaluate_policy(env, policy_func, num_episodes=10000, seed=42):
             
         total_reward = 0
         while not done:
-            action = policy_func(obs)
+            action = policy.predict(obs)
             step_result = env.step(action)
             
             if len(step_result) == 5:
@@ -84,62 +85,4 @@ def evaluate_policy(env, policy_func, num_episodes=10000, seed=42):
         num_episodes_run=len(episode_rewards),
         converged=converged
     )
-
-def evaluate_always_wait(env, num_episodes=10000):
-    """
-    Evaluates a policy that always selects the 'wait' action (0).
-    
-    Args:
-        env (gym.Env): The gymnasium environment to evaluate on.
-        num_episodes (int, optional): The maximum number of episodes to run. Defaults to 10000.
-        
-    Returns:
-        EvaluationResult: The results of the evaluation.
-    """
-    return evaluate_policy(env, lambda obs: 0, num_episodes)
-
-def evaluate_always_forage(env, num_episodes=10000):
-    """
-    Evaluates a policy that always selects the 'forage' action (1).
-    
-    Args:
-        env (gym.Env): The gymnasium environment to evaluate on.
-        num_episodes (int, optional): The maximum number of episodes to run. Defaults to 10000.
-        
-    Returns:
-        EvaluationResult: The results of the evaluation.
-    """
-    return evaluate_policy(env, lambda obs: 1, num_episodes)
-
-def evaluate_hail_mary(env, num_episodes=10000):
-    """
-    Evaluates a policy that waits unless life points are exactly 1, in which case it forages.
-    
-    Args:
-        env (gym.Env): The gymnasium environment to evaluate on.
-        num_episodes (int, optional): The maximum number of episodes to run. Defaults to 10000.
-        
-    Returns:
-        EvaluationResult: The results of the evaluation.
-    """
-    def hail_mary_policy(obs):
-        if "life_points" in obs:
-            return 1 if obs["life_points"] == 1 else 0
-        elif "life_points_left" in obs:
-            return 1 if obs["life_points_left"] == 1 else 0
-        return 0
-    return evaluate_policy(env, hail_mary_policy, num_episodes)
-
-def evaluate_random(env, num_episodes=10000):
-    """
-    Evaluates a policy that selects random actions from the environment's action space.
-    
-    Args:
-        env (gym.Env): The gymnasium environment to evaluate on.
-        num_episodes (int, optional): The maximum number of episodes to run. Defaults to 10000.
-        
-    Returns:
-        EvaluationResult: The results of the evaluation.
-    """
-    return evaluate_policy(env, lambda obs: env.action_space.sample(), num_episodes)
 

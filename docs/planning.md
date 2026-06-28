@@ -109,19 +109,19 @@ Every Phase must rigidly follow this sequence:
 ### Phase 5: Agent Architecture
 - **Goal**: Define and implement a common policy interface so all agents can be evaluated and compared uniformly — preparing a stable, typed foundation for the dashboard sprint.
 - **Tasks**:
-  - [ ] Create `agents/base.py` containing a `Policy` Protocol class (using `typing.Protocol`) with a single required method: `predict(obs: dict) -> int`. Add Google-style docstrings to the Protocol and the method.
-  - [ ] Create `agents/policies.py` containing concrete, named policy wrappers that implement the `Policy` protocol:
+  - [x] Create `agents/base.py` containing a `Policy` Protocol class (using `typing.Protocol`) with a single required method: `predict(obs: dict) -> int`. Add Google-style docstrings to the Protocol and the method.
+  - [x] Create `agents/policies.py` containing concrete, named policy wrappers that implement the `Policy` protocol:
     - `AlwaysWaitPolicy` — always returns 0.
     - `AlwaysForagePolicy` — always returns 1.
     - `HailMaryPolicy` — replicates the hail mary logic currently in `heuristics.py`, works for both v0 and v1 observation dicts.
     - `RandomPolicy` — takes `env` in `__init__`, calls `env.action_space.sample()` in `predict`.
     - `ValueIterationPolicy` — takes a pre-computed policy table and `env` in `__init__`, decodes `obs` to an encoded state in `predict`, and returns the optimal action.
     - Each class must have a `name: str` class attribute and a Google-style docstring.
-  - [ ] Refactor `evaluate_policy` in `agents/heuristics.py` to accept a `Policy` instance instead of a bare callable. Remove all internal `isinstance` checks or policy-type branching.
-  - [ ] Update `agents/__init__.py` to export: `Policy`, all five concrete policy classes, and `evaluate_policy`.
-  - [ ] Update `tests/test_heuristics.py` to instantiate policies via the new named classes, not lambdas.
-  - [ ] Update `notebooks/2_threat_environment.ipynb` to import and use the named policy classes from `agents`.
-  - [ ] Add Google-style docstrings to all classes and methods in `agents/policies.py` and `agents/base.py`.
+  - [x] Refactor `evaluate_policy` in `agents/heuristics.py` to accept a `Policy` instance instead of a bare callable. Remove all internal `isinstance` checks or policy-type branching.
+  - [x] Update `agents/__init__.py` to export: `Policy`, all five concrete policy classes, and `evaluate_policy`.
+  - [x] Update `tests/test_heuristics.py` to instantiate policies via the new named classes, not lambdas.
+  - [x] Update `notebooks/2_threat_environment.ipynb` to import and use the named policy classes from `agents`.
+  - [x] Add Google-style docstrings to all classes and methods in `agents/policies.py` and `agents/base.py`.
 - **Success Criteria**:
   - `from agents import Policy, AlwaysWaitPolicy, ValueIterationPolicy, evaluate_policy` executes without error.
   - `isinstance(AlwaysWaitPolicy(), Policy)` returns `True` (Protocol structural check).
