@@ -31,7 +31,13 @@ def evaluate_policy(env, policy_func, num_episodes=1000, seed=None):
             
         episode_rewards.append(total_reward)
         
-    return np.mean(episode_rewards), np.std(episode_rewards)
+    mean_reward = np.mean(episode_rewards)
+    std_reward = np.std(episode_rewards)
+    
+    # Calculate survival rate: since survival = 0 and death = -1, (1 + mean_reward) * 100 gives survival %
+    survival_rate = (1 + mean_reward) * 100
+    
+    return mean_reward, std_reward, survival_rate
 
 def evaluate_always_wait(env, num_episodes=1000):
     return evaluate_policy(env, lambda obs: 0, num_episodes)

@@ -49,11 +49,13 @@ To prevent skipping critical steps, every Phase must rigidly follow this sequenc
 
 ### Phase 5: Data/Viz Pipeline Extraction
 - **Tasks**:
-  - [ ] Create `sprint-4-phase-5` branch.
-  - [ ] Create `agents/human_data_parser.py` and extract Google Drive unzip and pandas CSV processing logic from `notebooks/DataAnalysis.ipynb`.
-  - [ ] Create `agents/visualization.py` and extract all matplotlib plotting logic from the legacy notebooks into reusable functions.
-  - [ ] Strip out heavy procedural code from `DataAnalysis.ipynb` and `ExampleForagym.ipynb` so they simply orchestrate functions.
-- **Success Criteria**: Legacy notebooks are lean and `human_data_parser.py` successfully parses the private human data locally.
+  - [x] Create `sprint-4-phase-5` branch.
+  - [x] Update `agents/heuristics.py` to calculate and return survival rate `(1 + mean_reward) * 100`, and update `2_threat_environment.ipynb` to print it.
+  - [x] Create `notebooks/archive/` and move `ExampleForagym.ipynb` into it instead of deleting it.
+  - [x] Create `agents/human_data_parser.py` to handle local unzipping and pandas parsing of `DATA.zip` (bypassing Google Colab logic).
+  - [x] Create `agents/visualization.py` to centralize all matplotlib/seaborn logic extracted from the notebooks.
+  - [x] Refactor `DataAnalysis.ipynb` to use the new local parser and visualization agents, stripping out raw procedural loops.
+- **Success Criteria**: Legacy notebooks are lean, human data is parsed locally without Google Colab mounts, and survival rate is actively evaluated.
 
 ### Phase 6: Sprint Merge
 - **Tasks**:
