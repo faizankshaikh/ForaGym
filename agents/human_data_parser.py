@@ -1,24 +1,7 @@
 import pandas as pd
 import numpy as np
 from glob import glob
-import zipfile
 import os
-
-def extract_human_data(zip_path: str, extract_dir: str):
-    """
-    Extracts the private human data zip file into the target directory locally.
-    
-    Args:
-        zip_path (str): The path to the zip file containing the data.
-        extract_dir (str): The directory where the data should be extracted.
-        
-    Returns:
-        None
-    """
-    os.makedirs(extract_dir, exist_ok=True)
-    with zipfile.ZipFile(zip_path, 'r') as zip_ref:
-        zip_ref.extractall(extract_dir)
-    print(f"Extracted {zip_path} to {extract_dir}")
 
 def load_and_preprocess_human_data(data_dir: str):
     """
