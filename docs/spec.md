@@ -8,7 +8,12 @@ Make the current codebase production-ready with a proper UI/UX. This is a long-t
 - **Environment**: Virtual Environment (`venv`)
 - **Analysis/Prototyping**: Jupyter Notebooks
 - **Version Control**: Git
-- **Architecture Principle**: Most of the code will reside in Python scripts to keep Jupyter notebooks lean.
+## Project Architecture
+To maintain a clean and secure repository, we enforce the following folder structure:
+- **`data/`**: Top-level directory for raw experimental data (e.g., human trials) and logged agent trajectories. This folder must be strictly git-ignored to prevent data privacy leaks.
+- **`agents/`**: Core directory for all reusable Python logic (e.g., RL algorithms, DP solvers, parsing scripts). This ensures notebooks remain lean and logic is reusable.
+- **`notebooks/`**: The single consolidated location for all Jupyter notebooks.
+- **`foragym/`**: The core, installable Gymnasium environment package.
 
 ## Workflow Structure
 The project workflow is strictly hierarchical: **Sprints -> Phases -> Tasks**.
