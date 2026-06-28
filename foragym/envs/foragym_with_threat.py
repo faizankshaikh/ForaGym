@@ -4,6 +4,7 @@ from pathlib import Path
 
 from gymnasium import spaces, Env
 from itertools import product
+import importlib.resources
 
 
 class ForaGym_with_threat(Env):
@@ -47,7 +48,7 @@ class ForaGym_with_threat(Env):
         self.consequences_dict = dict(zip(np.arange(0, 7), consequences))
 
         if not items_path:
-            self.items_path = str(Path(__file__).resolve().parent.parent / "data" / "items_with_threat.csv")
+            self.items_path = str(importlib.resources.files("foragym.data").joinpath("items_with_threat.csv"))
         else:
             self.items_path = items_path
 

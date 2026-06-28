@@ -40,11 +40,11 @@ To prevent skipping critical steps, every Phase must rigidly follow this sequenc
 
 ### Phase 4: Data Architecture
 - **Tasks**:
-  - [ ] Create `sprint-4-phase-4` branch.
-  - [ ] Create a top-level `data/` directory.
-  - [ ] Move `foragym/data/data.npz` and `foragym/data/data_preproc.npz` to the top-level `data/` folder.
-  - [ ] Update `.gitignore` to strictly ignore `data/DATA.zip`, `data/raw_human/`, and any other local experimental data folders to protect privacy.
-  - [ ] Refactor `foragym/envs/threat_environment.py` to load `items_with_threat.csv` dynamically using `importlib.resources`.
+  - [x] Create `sprint-4-phase-4` branch.
+  - [x] Create a top-level `data/` directory.
+  - [x] Move `foragym/data/data.npz` and `foragym/data/data_preproc.npz` to the top-level `data/` folder.
+  - [x] Update `.gitignore` to strictly ignore `data/DATA.zip`, `data/raw_human/`, and any other local experimental data folders to protect privacy.
+  - [x] Refactor `foragym/envs/threat_environment.py` to load `items_with_threat.csv` dynamically using `importlib.resources`.
 - **Success Criteria**: Data files are secured via `.gitignore` and the Gym environment loads assets flawlessly via `importlib.resources`.
 
 ### Phase 5: Data/Viz Pipeline Extraction
