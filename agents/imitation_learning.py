@@ -81,10 +81,6 @@ def train_sklearn_rf(X, y, n_estimators=1000):
         max_val = X_train[:, i].max()
         if max_val > 0:
             X_train[:, i] = X_train[:, i] / max_val
-            
-    for i in range(X_test.shape[1]):
-        max_val = X_test[:, i].max()
-        if max_val > 0:
             X_test[:, i] = X_test[:, i] / max_val
             
     rf = RandomForestClassifier(n_estimators=n_estimators, random_state=42)

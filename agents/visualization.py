@@ -24,7 +24,7 @@ def plot_days_left_frequency(df: pd.DataFrame, save_path: str = None):
     
     if save_path:
         plt.savefig(save_path)
-    plt.show()
+    plt.close()
 
 def plot_life_points_frequency(df: pd.DataFrame, save_path: str = None):
     """
@@ -46,7 +46,7 @@ def plot_life_points_frequency(df: pd.DataFrame, save_path: str = None):
     
     if save_path:
         plt.savefig(save_path)
-    plt.show()
+    plt.close()
 
 def plot_days_and_life_points(df: pd.DataFrame, save_path: str = None):
     """
@@ -87,7 +87,7 @@ def plot_days_and_life_points(df: pd.DataFrame, save_path: str = None):
 
     if save_path:
         plt.savefig(save_path)
-    plt.show()
+    plt.close()
 
 def plot_days_left_action(df: pd.DataFrame, save_path: str = None):
     """
@@ -111,7 +111,7 @@ def plot_days_left_action(df: pd.DataFrame, save_path: str = None):
 
     if save_path:
         plt.savefig(save_path)
-    plt.show()
+    plt.close()
 
 def plot_life_points_action(df: pd.DataFrame, save_path: str = None):
     """
@@ -135,7 +135,7 @@ def plot_life_points_action(df: pd.DataFrame, save_path: str = None):
 
     if save_path:
         plt.savefig(save_path)
-    plt.show()
+    plt.close()
 
 def plot_prob_success_action(df: pd.DataFrame, save_path: str = None):
     """
@@ -153,7 +153,7 @@ def plot_prob_success_action(df: pd.DataFrame, save_path: str = None):
 
     if save_path:
         plt.savefig(save_path)
-    plt.show()
+    plt.close()
 
 def plot_prob_threat_action(df: pd.DataFrame, save_path: str = None):
     """
@@ -171,7 +171,7 @@ def plot_prob_threat_action(df: pd.DataFrame, save_path: str = None):
 
     if save_path:
         plt.savefig(save_path)
-    plt.show()
+    plt.close()
 
 def plot_correlation_heatmap(df: pd.DataFrame, names: list, save_path: str = None):
     """
@@ -183,8 +183,8 @@ def plot_correlation_heatmap(df: pd.DataFrame, names: list, save_path: str = Non
         save_path (str, optional): The path to save the plot. Defaults to None.
     """
     corr = df.drop("action", axis=1).corr()
-    corr = corr.set_axis(names, axis='columns', copy=False)
-    corr = corr.set_axis(names, axis='index', copy=False)
+    corr = corr.set_axis(names, axis='columns')
+    corr = corr.set_axis(names, axis='index')
 
     plt.figure(figsize=(15,10))
     sns.heatmap(
@@ -198,7 +198,7 @@ def plot_correlation_heatmap(df: pd.DataFrame, names: list, save_path: str = Non
 
     if save_path:
         plt.savefig(save_path)
-    plt.show()
+    plt.close()
 
 def plot_decision_tree(clf, feature_names: list, target_names: list, save_path: str = None):
     """
@@ -228,4 +228,4 @@ def plot_decision_tree(clf, feature_names: list, target_names: list, save_path: 
 
     if save_path:
         plt.savefig(save_path)
-    plt.show()
+    plt.close()

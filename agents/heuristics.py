@@ -3,7 +3,18 @@ import numpy as np
 def evaluate_policy(env, policy_func, num_episodes=1000, seed=None):
     """
     Generic evaluation loop for a policy function.
-    `policy_func` takes an observation and returns an action.
+    
+    Args:
+        env (gym.Env): The gymnasium environment to evaluate on.
+        policy_func (callable): A function that takes an observation dictionary and returns an integer action.
+        num_episodes (int, optional): The number of episodes to run. Defaults to 1000.
+        seed (int, optional): An optional seed. Defaults to None.
+        
+    Returns:
+        tuple: A 3-tuple containing:
+            - mean_reward (float): The average reward across all episodes.
+            - std_reward (float): The standard deviation of the reward.
+            - survival_rate (float): The survival percentage (0.0 to 100.0).
     """
     episode_rewards = []
     
@@ -40,14 +51,42 @@ def evaluate_policy(env, policy_func, num_episodes=1000, seed=None):
     return mean_reward, std_reward, survival_rate
 
 def evaluate_always_wait(env, num_episodes=1000):
+    """
+    Evaluates a policy that always selects the 'wait' action (0).
+    
+    Args:
+        env (gym.Env): The gymnasium environment to evaluate on.
+        num_episodes (int, optional): The number of episodes to run. Defaults to 1000.
+        
+    Returns:
+        tuple: (mean_reward, std_reward, survival_rate)
+    """
     return evaluate_policy(env, lambda obs: 0, num_episodes)
 
 def evaluate_always_forage(env, num_episodes=1000):
+    """
+    Evaluates a policy that always selects the 'forage' action (1).
+    
+    Args:
+        env (gym.Env): The gymnasium environment to evaluate on.
+        num_episodes (int, optional): The number of episodes to run. Defaults to 1000.
+        
+    Returns:
+        tuple: (mean_reward, std_reward, survival_rate)
+    """
     return evaluate_policy(env, lambda obs: 1, num_episodes)
 
 def evaluate_hail_mary(env, num_episodes=1000):
-    # Hail mary: action 1 if life_points == 1 else 0
-    # Works for both v0 and v1 assuming life_points or life_points_left is in the dict
+    """
+    Evaluates a policy that waits unless life points are exactly 1, in which case it forages.
+    
+    Args:
+        env (gym.Env): The gymnasium environment to evaluate on.
+        num_episodes (int, optional): The number of episodes to run. Defaults to 1000.
+        
+    Returns:
+        tuple: (mean_reward, std_reward, survival_rate)
+    """
     def hail_mary_policy(obs):
         if "life_points" in obs:
             return 1 if obs["life_points"] == 1 else 0
@@ -57,4 +96,14 @@ def evaluate_hail_mary(env, num_episodes=1000):
     return evaluate_policy(env, hail_mary_policy, num_episodes)
 
 def evaluate_random(env, num_episodes=1000):
+    """
+    Evaluates a policy that selects random actions from the environment's action space.
+    
+    Args:
+        env (gym.Env): The gymnasium environment to evaluate on.
+        num_episodes (int, optional): The number of episodes to run. Defaults to 1000.
+        
+    Returns:
+        tuple: (mean_reward, std_reward, survival_rate)
+    """
     return evaluate_policy(env, lambda obs: env.action_space.sample(), num_episodes)
