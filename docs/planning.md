@@ -85,13 +85,13 @@ Every Phase must rigidly follow this sequence:
 ### Phase 4: Evaluation Metric Overhaul
 - **Goal**: Replace the brittle per-run evaluation with a stable, reproducible metric as decided in Phase 3.
 - **Tasks**:
-  - [ ] Update `evaluate_policy` in `agents/heuristics.py` to implement the Phase 3 approved strategy. The implementation must:
+  - [x] Update `evaluate_policy` in `agents/heuristics.py` to implement the Phase 3 approved strategy. The implementation must:
     - Accept a `seed` parameter that seeds the environment's PRNG before evaluation begins, ensuring reproducibility.
     - Run episodes in batches and stop when results are stable (convergence criterion decided in Phase 3).
     - Return a result object (namedtuple or dataclass) containing at minimum: `mean_reward`, `std_reward`, `survival_rate`, `num_episodes_run`, `converged: bool`.
-  - [ ] Update all callers of `evaluate_policy` in `agents/heuristics.py` (`evaluate_always_wait`, `evaluate_always_forage`, `evaluate_hail_mary`, `evaluate_random`) to return the result object, not a bare tuple.
-  - [ ] Update `notebooks/2_threat_environment.ipynb` to unpack and print the new result object, displaying: mean reward, survival rate, number of episodes run, and whether convergence was reached.
-  - [ ] Update `tests/test_heuristics.py` to:
+  - [x] Update all callers of `evaluate_policy` in `agents/heuristics.py` (`evaluate_always_wait`, `evaluate_always_forage`, `evaluate_hail_mary`, `evaluate_random`) to return the result object, not a bare tuple.
+  - [x] Update `notebooks/2_threat_environment.ipynb` to unpack and print the new result object, displaying: mean reward, survival rate, number of episodes run, and whether convergence was reached.
+  - [x] Update `tests/test_heuristics.py` to:
     - Unpack the result object correctly (fixing the known broken 2-tuple unpack).
     - Add a test asserting `result.survival_rate` is between 0.0 and 100.0 for all four heuristics on `ForaGym-v0`.
     - Add equivalent tests for `ForaGym-v1`.
