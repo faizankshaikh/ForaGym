@@ -7,14 +7,14 @@ ensuring consistent colors, figure sizes, and typography across notebooks.
 
 import matplotlib.pyplot as plt
 
-#: Canonical color palette for the project (6 hex colors)
+#: Unified ForaGym Color Palette (Option A: Health Gradient)
 PALETTE: list[str] = [
-    "#E63946",  # Red
-    "#F1FAEE",  # Off-white / light cyan
-    "#A8DADC",  # Light blue
-    "#457B9D",  # Medium blue
-    "#1D3557",  # Dark blue
-    "#2A9D8F"   # Teal
+    "#D62828",  # 1 LP: Deep Red
+    "#F77F00",  # 2 LP: Bright Orange
+    "#FCBF49",  # 3 LP: Golden Yellow
+    "#90BE6D",  # 4 LP: Light Green
+    "#43AA8B",  # 5 LP: Emerald Green
+    "#1B4332",  # 6 LP: Deep Forest Green
 ]
 
 #: Standard figure sizes for various types of plots
