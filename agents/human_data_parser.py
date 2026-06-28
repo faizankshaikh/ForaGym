@@ -81,7 +81,7 @@ def load_and_preprocess_human_data(data_dir: str):
         y.append(y_arr)
 
     if len(X) == 0:
-        return np.array([]), np.array([]), np.array([]), feature_names, target_names
+        return np.empty((0, len(feature_names))), np.empty((0, 1)), np.empty((0,)), feature_names, target_names
 
     X = np.concatenate(X)
     X_OP = np.concatenate(X_OP)

@@ -57,6 +57,16 @@ To prevent skipping critical steps, every Phase must rigidly follow this sequenc
   - [x] Refactor `DataAnalysis.ipynb` to use the new local parser and visualization agents, stripping out raw procedural loops.
 - **Success Criteria**: Legacy notebooks are lean, human data is parsed locally without Google Colab mounts, and survival rate is actively evaluated.
 
+### Phase 5.1: Phase 5 Review Fixes
+- **Tasks**:
+  - [x] Fix tuple unpacking in `test_heuristics.py` and add `ForaGym-v1` testing.
+  - [x] Remove hardcoded paths from `test_value_iteration.py`.
+  - [x] Move `pytest` and `jupyter` to `requirements-dev.txt`.
+  - [x] Verify `data/DATA.zip` is git-ignored.
+  - [x] Add Google-style docstrings and unit tests (using Agg backend) for `visualization.py`.
+  - [x] Add edge-case (empty directory) tests for `human_data_parser.py`.
+- **Success Criteria**: All fixes pass `pytest` with 100% success rate.
+
 ### Phase 6: Sprint Merge
 - **Tasks**:
   - [ ] Conduct final user review.

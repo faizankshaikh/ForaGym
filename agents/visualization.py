@@ -5,8 +5,15 @@ import seaborn as sns
 from sklearn import tree
 
 def plot_days_left_frequency(df: pd.DataFrame, save_path: str = None):
-    counts = df["days_left"].value_counts(sort=False).sort_index(ascending=False)
-    custom_counts = pd.Series(counts.values, index=list(range(8, 0, -1)))
+    """
+    Plots a bar chart showing the frequency of the number of days left.
+
+    Args:
+        df (pd.DataFrame): The DataFrame containing the human data with a 'days_left' column.
+        save_path (str, optional): The path to save the SVG/PNG plot. Defaults to None.
+    """
+    counts = df["days_left"].value_counts(sort=False)
+    custom_counts = counts.reindex(list(range(8, 0, -1)), fill_value=0)
     
     plt.figure()
     ax = custom_counts.plot(kind="bar", colormap='Paired')
@@ -20,8 +27,15 @@ def plot_days_left_frequency(df: pd.DataFrame, save_path: str = None):
     plt.show()
 
 def plot_life_points_frequency(df: pd.DataFrame, save_path: str = None):
-    counts = df["life_points_left"].value_counts(sort=False).sort_index(ascending=False)
-    custom_counts = pd.Series(counts.values, index=list(range(6, 0, -1)))
+    """
+    Plots a bar chart showing the frequency of the number of life points left.
+
+    Args:
+        df (pd.DataFrame): The DataFrame containing the human data with a 'life_points_left' column.
+        save_path (str, optional): The path to save the plot. Defaults to None.
+    """
+    counts = df["life_points_left"].value_counts(sort=False)
+    custom_counts = counts.reindex(list(range(6, 0, -1)), fill_value=0)
     
     plt.figure()
     ax = custom_counts.plot(kind="bar", colormap='Paired')
@@ -35,8 +49,15 @@ def plot_life_points_frequency(df: pd.DataFrame, save_path: str = None):
     plt.show()
 
 def plot_days_and_life_points(df: pd.DataFrame, save_path: str = None):
-    counts = df.value_counts(["days_left", "life_points_left"], sort=False).unstack().sort_index(ascending=False)
-    custom_counts = pd.DataFrame(counts.values, index=list(range(8, 0, -1)), columns=list(range(6, 0, -1)))
+    """
+    Plots a stacked bar chart displaying the joint frequency of days left and life points left.
+
+    Args:
+        df (pd.DataFrame): The DataFrame containing 'days_left' and 'life_points_left' columns.
+        save_path (str, optional): The path to save the plot. Defaults to None.
+    """
+    counts = df.value_counts(["days_left", "life_points_left"], sort=False).unstack(fill_value=0)
+    custom_counts = counts.reindex(index=list(range(8, 0, -1)), columns=list(range(6, 0, -1)), fill_value=0)
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8, 6), sharex=True, gridspec_kw={'height_ratios': [1, 5]})
 
@@ -69,8 +90,16 @@ def plot_days_and_life_points(df: pd.DataFrame, save_path: str = None):
     plt.show()
 
 def plot_days_left_action(df: pd.DataFrame, save_path: str = None):
-    counts = df.value_counts(["days_left", "action"], sort=False).unstack().sort_index(ascending=False)
-    custom_counts = pd.DataFrame(counts.values, index=list(range(8, 0, -1)), columns=["wait", "forage"])
+    """
+    Plots the frequency of actions taken depending on the number of days left.
+
+    Args:
+        df (pd.DataFrame): The DataFrame containing 'days_left' and 'action' columns.
+        save_path (str, optional): The path to save the plot. Defaults to None.
+    """
+    counts = df.value_counts(["days_left", "action"], sort=False).unstack(fill_value=0)
+    custom_counts = counts.reindex(index=list(range(8, 0, -1)), columns=[0, 1], fill_value=0)
+    custom_counts.columns = ["wait", "forage"]
 
     plt.figure()
     color = plt.get_cmap("Set1").colors[:2][::-1]
@@ -85,8 +114,16 @@ def plot_days_left_action(df: pd.DataFrame, save_path: str = None):
     plt.show()
 
 def plot_life_points_action(df: pd.DataFrame, save_path: str = None):
-    counts = df.value_counts(["life_points_left", "action"], sort=False).unstack().sort_index(ascending=False)
-    custom_counts = pd.DataFrame(counts.values, index=list(range(6, 0, -1)), columns=["wait", "forage"])
+    """
+    Plots the frequency of actions taken depending on the number of life points left.
+
+    Args:
+        df (pd.DataFrame): The DataFrame containing 'life_points_left' and 'action' columns.
+        save_path (str, optional): The path to save the plot. Defaults to None.
+    """
+    counts = df.value_counts(["life_points_left", "action"], sort=False).unstack(fill_value=0)
+    custom_counts = counts.reindex(index=list(range(6, 0, -1)), columns=[0, 1], fill_value=0)
+    custom_counts.columns = ["wait", "forage"]
 
     plt.figure()
     color = plt.get_cmap("Set1").colors[:2][::-1]
@@ -101,6 +138,13 @@ def plot_life_points_action(df: pd.DataFrame, save_path: str = None):
     plt.show()
 
 def plot_prob_success_action(df: pd.DataFrame, save_path: str = None):
+    """
+    Plots a violin plot of the probability of success for each action.
+
+    Args:
+        df (pd.DataFrame): The DataFrame containing 'probability_success' and 'action' columns.
+        save_path (str, optional): The path to save the plot. Defaults to None.
+    """
     plt.figure()
     sns.violinplot(x="action", y="probability_success", data=df)
     plt.xlabel("Action")
@@ -112,6 +156,13 @@ def plot_prob_success_action(df: pd.DataFrame, save_path: str = None):
     plt.show()
 
 def plot_prob_threat_action(df: pd.DataFrame, save_path: str = None):
+    """
+    Plots a violin plot of the probability of encountering a threat for each action.
+
+    Args:
+        df (pd.DataFrame): The DataFrame containing 'probability_threat' and 'action' columns.
+        save_path (str, optional): The path to save the plot. Defaults to None.
+    """
     plt.figure()
     sns.violinplot(x="action", y="probability_threat", data=df)
     plt.xlabel("Action")
@@ -123,6 +174,14 @@ def plot_prob_threat_action(df: pd.DataFrame, save_path: str = None):
     plt.show()
 
 def plot_correlation_heatmap(df: pd.DataFrame, names: list, save_path: str = None):
+    """
+    Plots a correlation heatmap for the specified features.
+
+    Args:
+        df (pd.DataFrame): The DataFrame containing the features.
+        names (list): A list of names to label the axes (must match the number of non-action features).
+        save_path (str, optional): The path to save the plot. Defaults to None.
+    """
     corr = df.drop("action", axis=1).corr()
     corr = corr.set_axis(names, axis='columns', copy=False)
     corr = corr.set_axis(names, axis='index', copy=False)
@@ -142,6 +201,15 @@ def plot_correlation_heatmap(df: pd.DataFrame, names: list, save_path: str = Non
     plt.show()
 
 def plot_decision_tree(clf, feature_names: list, target_names: list, save_path: str = None):
+    """
+    Plots the structure of a trained Decision Tree Classifier.
+
+    Args:
+        clf (DecisionTreeClassifier): The scikit-learn DecisionTreeClassifier instance to visualize.
+        feature_names (list): A list of feature names used for training.
+        target_names (list): A list of target class names.
+        save_path (str, optional): The path to save the plot. Defaults to None.
+    """
     fig = plt.figure(figsize=(10, 10))
     _ = tree.plot_tree(
         clf,

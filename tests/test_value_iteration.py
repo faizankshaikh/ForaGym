@@ -22,12 +22,7 @@ def test_solve_value_iteration_v0():
     assert np.sum(policy) == pytest.approx(200.0)
     
 def test_solve_value_iteration_v1():
-    # Construct path to data relative to this test file's workspace root
-    items_path = os.path.join("foragym", "data", "items_with_threat.csv")
-    if not os.path.exists(items_path):
-        pytest.skip(f"Data file not found at {items_path}")
-        
-    env = gym.make("foragym:foragym/ForaGym-v1", items_path=items_path)
+    env = gym.make("foragym:foragym/ForaGym-v1", render_mode=None)
     V_list, policy_list = solve_value_iteration_v1(env)
     
     assert len(V_list) == env.num_forests

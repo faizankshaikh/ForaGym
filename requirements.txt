@@ -1,6 +1,4 @@
 -e .
-pytest
-jupyter
 stable-baselines3
 imitation
 shap

@@ -1,0 +1,23 @@
+import pytest
+import os
+import numpy as np
+from agents.human_data_parser import load_and_preprocess_human_data
+
+def test_load_and_preprocess_empty_dir(tmp_path):
+    """
+    Test that the parser gracefully handles an empty directory
+    by returning empty numpy arrays.
+    """
+    empty_dir = str(tmp_path)
+    X, X_OP, y, feature_names, target_names = load_and_preprocess_human_data(empty_dir)
+    
+    assert isinstance(X, np.ndarray)
+    assert isinstance(X_OP, np.ndarray)
+    assert isinstance(y, np.ndarray)
+    
+    assert X.shape == (0, 6)
+    assert X_OP.shape == (0, 1)
+    assert y.shape == (0,)
+    
+    assert feature_names != []
+    assert target_names != []
