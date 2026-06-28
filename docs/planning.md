@@ -20,6 +20,7 @@ To prevent skipping critical steps, every Phase must rigidly follow this sequenc
 - **Tasks**:
   - [x] Create `sprint-4` and `sprint-4-phase-1` branches.
   - [x] Create this `docs/planning.md` document with strict phases and success criteria.
+  - [x] Update `docs/spec.md` to formally reflect the new Project Architecture.
 - **Success Criteria**: The `docs/planning.md` is initialized and tracks all upcoming sprint tasks.
 
 ### Phase 2: Environment Setup / Dependency Audits
