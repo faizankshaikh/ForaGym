@@ -31,11 +31,11 @@ To prevent skipping critical steps, every Phase must rigidly follow this sequenc
 
 ### Phase 3: Folder Restructuring
 - **Tasks**:
-  - [ ] Create `sprint-4-phase-3` branch.
-  - [ ] Move `examples/1_simple_environment.ipynb` and `examples/2_threat_environment.ipynb` into `notebooks/`.
-  - [ ] Delete `examples/` directory.
-  - [ ] Rename `scripts/` to `agents/`.
-  - [ ] Update all Python imports across the `tests/` and `notebooks/` to reflect the new `agents/` path.
+  - [x] Create `sprint-4-phase-3` branch.
+  - [x] Move `examples/1_simple_environment.ipynb` and `examples/2_threat_environment.ipynb` into `notebooks/`.
+  - [x] Delete `examples/` directory.
+  - [x] Rename `scripts/` to `agents/`.
+  - [x] Update all Python imports across the `tests/` and `notebooks/` to reflect the new `agents/` path.
 - **Success Criteria**: Folder structure is simplified (no `examples/` or `scripts/`) and all `pytest` tests pass.
 
 ### Phase 4: Data Architecture

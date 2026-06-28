@@ -2,7 +2,7 @@ import pytest
 import gymnasium as gym
 import foragym
 
-from scripts.heuristics import (
+from agents.heuristics import (
     evaluate_always_wait, 
     evaluate_always_forage, 
     evaluate_hail_mary, 
