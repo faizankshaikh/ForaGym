@@ -19,7 +19,7 @@ class EvaluationResult:
     num_episodes_run: int
     converged: bool
 
-def evaluate_policy(env, policy_func, num_episodes=10000, seed=None):
+def evaluate_policy(env, policy_func, num_episodes=10000, seed=42):
     """
     Generic evaluation loop for a policy function using Rolling-Window Convergence.
     
@@ -27,11 +27,14 @@ def evaluate_policy(env, policy_func, num_episodes=10000, seed=None):
         env (gym.Env): The gymnasium environment to evaluate on.
         policy_func (callable): A function that takes an observation dictionary and returns an integer action.
         num_episodes (int, optional): The maximum number of episodes to run. Defaults to 10000.
-        seed (int, optional): An optional seed for environment reset. Defaults to None.
+        seed (int, optional): An optional seed for environment reset. Defaults to 42.
         
     Returns:
         EvaluationResult: An object containing mean_reward, std_reward, survival_rate, num_episodes_run, and converged.
     """
+    if seed is not None:
+        np.random.seed(seed)
+        
     episode_rewards = []
     window_size = 500
     tolerance = 0.001
