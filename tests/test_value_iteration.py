@@ -4,7 +4,7 @@ import numpy as np
 import foragym
 import os
 
-from agents.value_iteration import solve_value_iteration_v0, solve_value_iteration_v1
+from scripts.policies.value_iteration import solve_value_iteration_v0, solve_value_iteration_v1
 
 def test_solve_value_iteration_v0():
     env = gym.make("foragym:foragym/ForaGym-v0")

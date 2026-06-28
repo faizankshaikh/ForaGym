@@ -7,7 +7,7 @@ from stable_baselines3.common.vec_env import DummyVecEnv
 from imitation.data.types import Trajectory
 from imitation.data.wrappers import RolloutInfoWrapper
 
-from agents.imitation_learning import (
+from scripts.policies.imitation_learning import (
     train_bc_model,
     train_gail_model,
     train_sklearn_tree,

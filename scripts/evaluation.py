@@ -1,6 +1,6 @@
 import numpy as np
 from dataclasses import dataclass
-from agents.base import Policy
+from scripts.policies.base import Policy
 
 @dataclass
 class EvaluationResult:

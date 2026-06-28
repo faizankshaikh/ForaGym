@@ -7,7 +7,7 @@ import os
 # Use Agg backend for testing to prevent window popups
 matplotlib.use('Agg')
 
-from agents.visualization import (
+from scripts.visualization import (
     plot_days_left_frequency,
     plot_life_points_frequency,
     plot_days_and_life_points,

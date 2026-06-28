@@ -1,12 +1,12 @@
-from .base import Policy
 from .policies import (
+    Policy,
     AlwaysWaitPolicy,
     AlwaysForagePolicy,
     HailMaryPolicy,
     RandomPolicy,
     ValueIterationPolicy,
 )
-from .heuristics import evaluate_policy
+from .evaluation import evaluate_policy
 
 __all__ = [
     "Policy",

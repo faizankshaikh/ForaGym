@@ -1,7 +1,7 @@
 import pytest
 import os
 import numpy as np
-from agents.human_data_parser import load_and_preprocess_human_data
+from scripts.human_data_parser import load_and_preprocess_human_data
 
 def test_load_and_preprocess_empty_dir(tmp_path):
     """

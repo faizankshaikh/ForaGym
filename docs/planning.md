@@ -131,6 +131,28 @@ Every Phase must rigidly follow this sequence:
 
 ---
 
+
+---
+
+### Phase 5.1: Codebase Restructuring (Rework)
+- **Goal**: Clean up the `agents` directory by renaming it to `scripts`, splitting policies into individual files, and ensuring no dead files remain.
+- **Tasks**:
+  - [x] Rename `scripts/heuristics.py` to `scripts/evaluation.py`.
+  - [x] Move `imitation_learning.py` and `value_iteration.py` to `scripts/policies/`.
+  - [x] Update imports accordingly.
+  - [ ] Rename the `agents/` directory to `scripts/`.
+  - [ ] Create `scripts/policies/` and split all policies from `policies.py` into individual files (`always_wait.py`, `always_forage.py`, `hail_mary.py`, `random.py`, `value_iteration.py`, `base.py`).
+  - [ ] Create `scripts/policies/__init__.py` to export the policies.
+  - [ ] Ensure there are no useless files in the new `scripts/` folder.
+  - [ ] Update all import references across tests and notebooks from `agents` to `scripts` and `scripts.policies`.
+  - [ ] Run all tests and make sure none fail.
+  - [ ] Execute all notebooks to verify every cell runs without error.
+- **Success Criteria**:
+  - `agents/` folder no longer exists; `scripts/` exists instead.
+  - `scripts/policies/` contains individual files for each policy.
+  - `pytest tests/` runs with 0 failures.
+  - All notebooks execute without errors.
+
 ### Phase 6: Visualization Standardisation
 - **Goal**: Apply the unified style guide from Phase 3 to all plotting functions so every figure in every notebook shares a consistent visual language.
 - **Tasks**:

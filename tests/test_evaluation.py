@@ -2,7 +2,7 @@ import pytest
 import gymnasium as gym
 import foragym
 
-from agents import (
+from scripts import (
     evaluate_policy,
     AlwaysWaitPolicy,
     AlwaysForagePolicy,
