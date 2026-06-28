@@ -56,6 +56,9 @@ class ForaGym_with_threat(Env):
         self.num_life_points = 7
         self.done = False
         self.env_choice = 0
+        self.forest_quality = 0.0
+        self.threat_encounter = 0.0
+        self.nutritional_quality = 0.0
 
         self.forests = self._get_forests(self.items_path)
         self.num_forests = len(self.forests)
@@ -227,6 +230,7 @@ class ForaGym_with_threat(Env):
     def _init_episode(self):
         """Initializes state variables for a new episode: days left, life points, and random forest attributes."""
         self.days_left = self.num_days - 1
+        self.reward = 0.0
 
         self.life_points_left = int(self.np_random.integers(4, 6))
         self.forest_type = int(self.np_random.integers(0, self.num_forests))

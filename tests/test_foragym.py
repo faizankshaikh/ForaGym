@@ -159,8 +159,44 @@ def test_deterministic_reset(simple_env, threat_env):
     np.testing.assert_array_equal(obs1["field_state"], obs2["field_state"])
     
     obs1, _ = threat_env.reset(seed=42)
+    forest_type1 = threat_env.forest_type
     obs2, _ = threat_env.reset(seed=42)
+    forest_type2 = threat_env.forest_type
     
     assert obs1["days_left"] == obs2["days_left"]
     assert obs1["life_points_left"] == obs2["life_points_left"]
     np.testing.assert_array_equal(obs1["environment"], obs2["environment"])
+    assert forest_type1 == forest_type2
+
+def test_death_condition_threat_env(threat_env):
+    threat_env.reset()
+    threat_env.life_points_left = 1
+    _, reward, terminated, _, _ = threat_env.step(0)
+    assert terminated is True
+    assert reward == -1.0
+
+def test_post_termination_step_guard_threat_env(threat_env):
+    threat_env.days_left = 0
+    # Before the fix, step(0) would raise AttributeError because self.reward was not initialized
+    obs, reward, terminated, truncated, info = threat_env.step(0)
+    assert terminated is True
+    assert isinstance(obs, dict)
+    assert isinstance(reward, float)
+    assert isinstance(info, dict)
+
+def test_items_csv_schema(threat_env):
+    import importlib.resources
+    import pandas as pd
+    items_path = str(importlib.resources.files("foragym.data").joinpath("items_with_threat.csv"))
+    df = pd.read_csv(items_path)
+    expected_columns = [
+        "forest_type", "forest_quality_left", "nutritional_quality_left", 
+        "threat_encounter_left", "forest_quality_right", 
+        "nutritional_quality_right", "threat_encounter_right"
+    ]
+    assert list(df.columns) == expected_columns
+    assert len(df) == threat_env.num_forests
+    for col in expected_columns:
+        if "forest_quality" in col or "threat_encounter" in col:
+            assert df[col].min() >= 0.0
+            assert df[col].max() <= 1.0
