@@ -3,6 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn import tree
+from .style import PALETTE, FIGURE_SIZES
 
 def plot_days_left_frequency(df: pd.DataFrame, save_path: str = None):
     """
@@ -15,12 +16,12 @@ def plot_days_left_frequency(df: pd.DataFrame, save_path: str = None):
     counts = df["days_left"].value_counts(sort=False)
     custom_counts = counts.reindex(list(range(8, 0, -1)), fill_value=0)
     
-    plt.figure()
-    ax = custom_counts.plot(kind="bar", colormap='Paired')
+    plt.figure(figsize=FIGURE_SIZES["single"])
+    ax = custom_counts.plot(kind="bar", color=PALETTE[0])
     ax.set_ylabel("Frequency")
     ax.set_xlabel("Number of days left")
+    ax.set_title("Frequency of Days Left")
     ax.tick_params(axis='x', rotation=0)
-    plt.style.use("fivethirtyeight")
     
     if save_path:
         plt.savefig(save_path)
@@ -39,12 +40,12 @@ def plot_life_points_frequency(df: pd.DataFrame, save_path: str = None):
     counts = df["life_points_left"].value_counts(sort=False)
     custom_counts = counts.reindex(list(range(6, 0, -1)), fill_value=0)
     
-    plt.figure()
-    ax = custom_counts.plot(kind="bar", colormap='Paired')
+    plt.figure(figsize=FIGURE_SIZES["single"])
+    ax = custom_counts.plot(kind="bar", color=PALETTE[1])
     ax.set_ylabel("Frequency")
     ax.set_xlabel("Number of life points left")
+    ax.set_title("Frequency of Life Points Left")
     ax.tick_params(axis='x', rotation=0)
-    plt.style.use("fivethirtyeight")
     
     if save_path:
         plt.savefig(save_path)
@@ -63,19 +64,20 @@ def plot_days_and_life_points(df: pd.DataFrame, save_path: str = None):
     counts = df.value_counts(["days_left", "life_points_left"], sort=False).unstack(fill_value=0)
     custom_counts = counts.reindex(index=list(range(8, 0, -1)), columns=list(range(6, 0, -1)), fill_value=0)
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8, 6), sharex=True, gridspec_kw={'height_ratios': [1, 5]})
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=FIGURE_SIZES["dual"], sharex=True, gridspec_kw={'height_ratios': [1, 5]})
 
-    custom_counts.plot(kind="bar", ax=ax1, legend=False, colormap='Paired')
+    colors = PALETTE[:6]
+    custom_counts.plot(kind="bar", ax=ax1, legend=False, color=colors)
     ax1.set_ylim(970, 1000)
     ax1.tick_params(axis='x', bottom=False)
+    ax1.set_title("Joint Frequency of Days Left and Life Points")
 
-    custom_counts.plot(kind="bar", ax=ax2, legend=True, colormap='Paired')
+    custom_counts.plot(kind="bar", ax=ax2, legend=True, color=colors)
     ax2.set_ylim(0, 650)
     ax2.set_ylabel("Frequency")
     ax2.legend(title="Number of life points left", loc="upper right")
 
     plt.xlabel("Number of days left")
-    plt.style.use("fivethirtyeight")
     plt.subplots_adjust(hspace=0.05)
 
     d = .008  
@@ -107,9 +109,9 @@ def plot_days_left_action(df: pd.DataFrame, save_path: str = None):
     custom_counts = counts.reindex(index=list(range(8, 0, -1)), columns=[0, 1], fill_value=0)
     custom_counts.columns = ["wait", "forage"]
 
-    plt.figure()
-    color = plt.get_cmap("Set1").colors[:2][::-1]
-    ax = custom_counts.plot(kind="bar", color=color)
+    plt.figure(figsize=FIGURE_SIZES["single"])
+    ax = custom_counts.plot(kind="bar", color=PALETTE[:2])
+    ax.set_title("Action Frequency by Days Left")
     ax.set_xlabel("Number of days left")
     ax.set_ylabel("Frequency")
     ax.legend(title="Action", loc="upper right")
@@ -133,9 +135,9 @@ def plot_life_points_action(df: pd.DataFrame, save_path: str = None):
     custom_counts = counts.reindex(index=list(range(6, 0, -1)), columns=[0, 1], fill_value=0)
     custom_counts.columns = ["wait", "forage"]
 
-    plt.figure()
-    color = plt.get_cmap("Set1").colors[:2][::-1]
-    ax = custom_counts.plot(kind="bar", color=color)
+    plt.figure(figsize=FIGURE_SIZES["single"])
+    ax = custom_counts.plot(kind="bar", color=PALETTE[:2])
+    ax.set_title("Action Frequency by Life Points Left")
     ax.set_xlabel("Number of life points left")
     ax.set_ylabel("Frequency")
     ax.legend(title="Action", loc="upper left")
@@ -155,8 +157,9 @@ def plot_prob_success_action(df: pd.DataFrame, save_path: str = None):
         df (pd.DataFrame): The DataFrame containing 'probability_success' and 'action' columns.
         save_path (str, optional): The path to save the plot. Defaults to None.
     """
-    plt.figure()
-    sns.violinplot(x="action", y="probability_success", data=df)
+    plt.figure(figsize=FIGURE_SIZES["single"])
+    sns.violinplot(x="action", y="probability_success", data=df, palette=PALETTE[:2])
+    plt.title("Action by Probability of Success")
     plt.xlabel("Action")
     plt.ylabel("Probability of Success")
     plt.xticks(ticks=[0, 1], labels=["wait", "forage"])
@@ -175,8 +178,9 @@ def plot_prob_threat_action(df: pd.DataFrame, save_path: str = None):
         df (pd.DataFrame): The DataFrame containing 'probability_threat' and 'action' columns.
         save_path (str, optional): The path to save the plot. Defaults to None.
     """
-    plt.figure()
-    sns.violinplot(x="action", y="probability_threat", data=df)
+    plt.figure(figsize=FIGURE_SIZES["single"])
+    sns.violinplot(x="action", y="probability_threat", data=df, palette=PALETTE[:2])
+    plt.title("Action by Probability of Threat")
     plt.xlabel("Action")
     plt.ylabel("Probability of Threat")
     plt.xticks(ticks=[0, 1], labels=["wait", "forage"])
@@ -200,7 +204,8 @@ def plot_correlation_heatmap(df: pd.DataFrame, names: list, save_path: str = Non
     corr = corr.set_axis(names, axis='columns')
     corr = corr.set_axis(names, axis='index')
 
-    plt.figure(figsize=(15,10))
+    plt.figure(figsize=FIGURE_SIZES["heatmap"])
+    plt.title("Feature Correlation Heatmap")
     sns.heatmap(
         corr,
         annot=True,
@@ -226,7 +231,8 @@ def plot_decision_tree(clf, feature_names: list, target_names: list, save_path: 
         target_names (list): A list of target class names.
         save_path (str, optional): The path to save the plot. Defaults to None.
     """
-    fig = plt.figure(figsize=(10, 10))
+    fig = plt.figure(figsize=FIGURE_SIZES["heatmap"])
+    plt.title("Decision Tree Structure")
     _ = tree.plot_tree(
         clf,
         feature_names=feature_names,

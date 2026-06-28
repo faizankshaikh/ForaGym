@@ -156,20 +156,20 @@ Every Phase must rigidly follow this sequence:
 ### Phase 6: Visualization Standardisation
 - **Goal**: Apply the unified style guide from Phase 3 to all plotting functions so every figure in every notebook shares a consistent visual language.
 - **Tasks**:
-  - [ ] Create `agents/style.py` containing:
+  - [x] Create `scripts/style.py` containing:
     - `PALETTE: list[str]` — an ordered list of at least 6 hex color codes forming the project's canonical palette.
     - `FIGURE_SIZES: dict` — keys `"single"`, `"dual"`, `"heatmap"`, `"wide"` mapping to `(width, height)` tuples.
     - `FONT_SIZES: dict` — keys `"title"`, `"axis_label"`, `"tick"` mapping to integer point sizes.
     - `apply_style()` — calls `plt.style.use(...)` and sets `rcParams` for font sizes. To be called once at the top of any notebook or script that produces figures.
     - Google-style docstrings on all constants and the function.
-  - [ ] Refactor every function in `agents/visualization.py` to:
+  - [x] Refactor every function in `scripts/visualization.py` to:
     - Remove all inline `plt.style.use(...)` calls.
-    - Replace all hardcoded colormap strings (`'Paired'`, `'Set1'`, etc.) with references to `PALETTE` from `agents/style.py`.
+    - Replace all hardcoded colormap strings (`'Paired'`, `'Set1'`, etc.) with references to `PALETTE` from `scripts/style.py`.
     - Use `FIGURE_SIZES` for all `plt.figure(figsize=...)` and `plt.subplots(figsize=...)` calls.
     - Ensure every function sets an explicit title via `ax.set_title(...)` or `plt.title(...)`.
     - Add Google-style docstrings (with Args and Returns) to every function that does not already have one.
-  - [ ] Update `notebooks/DataAnalysis.ipynb` to call `apply_style()` in its first code cell and remove any remaining inline style overrides.
-  - [ ] Create `tests/test_visualization.py` with smoke tests for all public functions in `agents/visualization.py`:
+  - [x] Update `notebooks/DataAnalysis.ipynb` to call `apply_style()` in its first code cell and remove any remaining inline style overrides.
+  - [x] Create `tests/test_visualization.py` with smoke tests for all public functions in `scripts/visualization.py`:
     - Use `matplotlib.use('Agg')` backend to suppress display.
     - Create a minimal synthetic `pd.DataFrame` matching the schema expected by each function.
     - Assert each function runs without raising an exception.
