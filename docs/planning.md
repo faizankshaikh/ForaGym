@@ -69,8 +69,8 @@ To prevent skipping critical steps, every Phase must rigidly follow this sequenc
 
 ### Phase 6: Sprint Merge
 - **Tasks**:
-  - [ ] Conduct final user review.
-  - [ ] Merge `sprint-4` into `dev`.
+  - [x] Conduct final user review.
+  - [x] Merge `sprint-4` into `dev`.
 - **Success Criteria**: Clean fast-forward merge into `dev`.
 
 ### Phase 7: Retrospective
