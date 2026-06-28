@@ -36,9 +36,19 @@ pytest
 
 ## Usage and Examples
 
-The repository contains two main directories for exploration:
-- **`notebooks/`**: Jupyter notebooks demonstrating data analysis and example usage of the ForaGym environments. Start with `ExampleForagym.ipynb` to see the environment in action.
-- **`examples/`**: Contains scripts and additional notebook examples (`trial1_foragymSimple.ipynb` and `trial1_foragymWithThreat.ipynb`) exploring agent behaviors in the environments.
+The repository is structured into the following main directories:
+
+- **`notebooks/`**: Jupyter notebooks demonstrating environment usage, algorithm training, and data analysis.
+  - `1_simple_environment.ipynb`: Basic tutorial for `ForaGym-v0`.
+  - `2_threat_environment.ipynb`: Advanced tutorial exploring `ForaGym-v1` and imitation learning.
+  - `DataAnalysis.ipynb`: Explores the human data dataset (requires private data to run).
+- **`agents/`**: Core algorithmic logic and utilities.
+  - `heuristics.py`: Hardcoded baseline agent policies.
+  - `value_iteration.py`: Optimal MDP solvers.
+  - `imitation_learning.py`: Behavioral Cloning and GAIL model training wrappers.
+  - `human_data_parser.py`: Preprocessing for human experimental data.
+  - `visualization.py`: Centralized matplotlib/seaborn visualization functions.
+- **`data/`**: Top-level directory containing static assets and datasets. Note that `raw_human/` and `DATA.zip` are ignored by version control to protect privacy.
 
 ## Development Workflow
 

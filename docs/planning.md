@@ -76,10 +76,10 @@ Sprint 2 explicitly listed these four items and marked them as deferred:
 ### Phase 2: Documentation and Packaging Hygiene
 - **Goal**: Bring `README.md`, `foragym/data/README.md`, and `setup.py` into agreement with the current repository structure. No code logic changes in this phase.
 - **Tasks**:
-  - [ ] **README.md — remove obsolete references**: Delete every mention of the `examples/` directory and `ExampleForagym.ipynb`. Update the Usage section to reference the three current notebooks: `1_simple_environment.ipynb`, `2_threat_environment.ipynb`, and `DataAnalysis.ipynb` (the latter marked as requiring private data).
-  - [ ] **README.md — add missing components**: Add a description of the `agents/` package and its four modules. Add a description of the top-level `data/` directory, noting that `raw_human/` and `DATA.zip` are git-ignored.
-  - [ ] **foragym/data/README.md — fix inaccurate paths**: Update the entry for `data.npz` and `data_preproc.npz` to state that those files live in the top-level `data/` folder, not in `foragym/data/`.
-  - [ ] **setup.py — add minimal metadata**: Add `description`, `author`, `url`, and `python_requires=">=3.13"` to the `setup()` call.
+  - [x] **README.md — remove obsolete references**: Delete every mention of the `examples/` directory and `ExampleForagym.ipynb`. Update the Usage section to reference the three current notebooks: `1_simple_environment.ipynb`, `2_threat_environment.ipynb`, and `DataAnalysis.ipynb` (the latter marked as requiring private data).
+  - [x] **README.md — add missing components**: Add a description of the `agents/` package and its four modules. Add a description of the top-level `data/` directory, noting that `raw_human/` and `DATA.zip` are git-ignored.
+  - [x] **foragym/data/README.md — fix inaccurate paths**: Update the entry for `data.npz` and `data_preproc.npz` to state that those files live in the top-level `data/` folder, not in `foragym/data/`.
+  - [x] **setup.py — add minimal metadata**: Add `description`, `author`, `url`, and `python_requires=">=3.13"` to the `setup()` call.
 - **Success Criteria**:
   - `README.md` contains no references to `examples/`, `ExampleForagym.ipynb`, `trial1_foragymSimple.ipynb`, or `trial1_foragymWithThreat.ipynb`. Verified by a `grep -r "examples/" README.md` returning zero matches.
   - `foragym/data/README.md` accurately describes only the files that actually exist in that directory (`items_with_threat.csv`). The two `.npz` files are described with their correct top-level `data/` location.
