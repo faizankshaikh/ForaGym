@@ -25,8 +25,8 @@ To prevent skipping critical steps, every Phase must rigidly follow this sequenc
 
 ### Phase 2: Environment Setup / Dependency Audits
 - **Tasks**:
-  - [ ] Create `sprint-4-phase-2` branch.
-  - [ ] Cross-check `requirements.txt` against `setup.py` to ensure minimal, curated dependencies.
+  - [x] Create `sprint-4-phase-2` branch.
+  - [x] Cross-check `requirements.txt` against `setup.py` to ensure minimal, curated dependencies.
 - **Success Criteria**: `requirements.txt` is verified clean and the local environment is stable.
 
 ### Phase 3: Folder Restructuring

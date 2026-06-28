@@ -1,8 +1,6 @@
 -e .
-gymnasium>=0.26.3
+pytest
 jupyter
-numpy
-pandas
 stable-baselines3
 imitation
 shap
