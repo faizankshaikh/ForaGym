@@ -3,6 +3,15 @@
 ## Goal
 Clean up technical debt, establish a secure data architecture pipeline, and restructure the repository's folders to prepare for the upcoming UI/UX dashboard. We will focus purely on file management, securing private data, and consolidating legacy notebooks without altering complex algorithmic logic.
 
+## Strict Workflow Rules
+To prevent skipping critical steps, every Phase must rigidly follow this sequence:
+1. **Branch**: Create `sprint-X-phase-Y` off the sprint branch.
+2. **Execute**: Complete the tasks listed in the phase.
+3. **Self-Check Gate**: The agent verifies the phase's Success Criteria are met.
+4. **User-Check Gate**: The user explicitly approves the phase.
+5. **Merge**: Merge the phase branch back into the sprint branch.
+*(Note: We formally support decimal fix branches, e.g., `sprint-4-phase-2.1`, for reworks during the review gates).*
+
 ---
 
 ## Phases & Tasks
