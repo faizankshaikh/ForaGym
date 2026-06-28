@@ -40,9 +40,9 @@ Every Phase must rigidly follow this sequence:
 ### Phase 2: Environment Setup / Dependency Audits
 - **Goal**: Ensure the dependency configuration is clean before any new work begins.
 - **Tasks**:
-  - [ ] Cross-check `requirements.txt` against `setup.py`. Confirm that `pytest` is **not** in `requirements.txt` (it was found there in the Sprint 4 Phase 5 review — verify it was removed).
-  - [ ] Confirm `requirements-dev.txt` contains all dev-only tools (`pytest`, `pytest-cov`, `nbconvert`).
-  - [ ] Confirm `gymnasium`, `numpy`, `pandas` are declared in `setup.py install_requires` and are not duplicated in `requirements.txt`.
+  - [x] Cross-check `requirements.txt` against `setup.py`. Confirm that `pytest` is **not** in `requirements.txt` (it was found there in the Sprint 4 Phase 5 review — verify it was removed).
+  - [x] Confirm `requirements-dev.txt` contains all dev-only tools (`pytest`, `pytest-cov`, `nbconvert`).
+  - [x] Confirm `gymnasium`, `numpy`, `pandas` are declared in `setup.py install_requires` and are not duplicated in `requirements.txt`.
 - **Success Criteria**:
   - `requirements.txt` contains only runtime dependencies required by `agents/` scripts (e.g., `stable-baselines3`, `imitation`, `scikit-learn`, `seaborn`, `matplotlib`).
   - `grep "pytest" requirements.txt` returns zero matches.
