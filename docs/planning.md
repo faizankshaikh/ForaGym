@@ -55,25 +55,25 @@ Every Phase must rigidly follow this sequence:
 - **Tasks**:
 
   **3A — Evaluation Metric Research**
-  - [ ] Run `evaluate_always_wait` against `ForaGym-v0` five times with `num_episodes=1000` and record the five `mean_reward` values. Compute the range (max − min). Document the result in the findings file.
-  - [ ] Repeat with `num_episodes=5000`. Compare range to the 1000-episode run and document.
-  - [ ] Research and document in the findings file: (a) bootstrap confidence intervals as an alternative, (b) rolling-window convergence as an alternative, (c) median + IQR as a replacement for mean ± std. For each, note implementation complexity and interpretability for a researcher audience.
-  - [ ] Make a written **decision** in the findings file: which metric and episode strategy will be adopted for Sprint 5, and why. This decision must receive explicit user approval before Phase 4 begins.
+  - [x] Run `evaluate_always_wait` against `ForaGym-v0` five times with `num_episodes=1000` and record the five `mean_reward` values. Compute the range (max − min). Document the result in the findings file.
+  - [x] Repeat with `num_episodes=5000`. Compare range to the 1000-episode run and document.
+  - [x] Research and document in the findings file: (a) bootstrap confidence intervals as an alternative, (b) rolling-window convergence as an alternative, (c) median + IQR as a replacement for mean ± std. For each, note implementation complexity and interpretability for a researcher audience.
+  - [x] Make a written **decision** in the findings file: which metric and episode strategy will be adopted for Sprint 6, and why. This decision must receive explicit user approval before Phase 4 begins.
 
   **3B — Agent Interface Audit**
-  - [ ] List every public function in `agents/heuristics.py`, `agents/value_iteration.py`, and `agents/imitation_learning.py` in the findings file. For each, note: (a) does it follow a `predict(obs) -> action` interface? (b) what does it actually return? (c) could it be called uniformly by a single evaluation loop?
-  - [ ] Identify the minimal interface that would allow `evaluate_policy` to work with a value-iteration policy, a BC model, and a heuristic policy interchangeably — without branching on policy type.
-  - [ ] Document the proposed interface in the findings file with a concrete Python signature including type hints.
+  - [x] List every public function in `agents/heuristics.py`, `agents/value_iteration.py`, and `agents/imitation_learning.py` in the findings file. For each, note: (a) does it follow a `predict(obs) -> action` interface? (b) what does it actually return? (c) could it be called uniformly by a single evaluation loop?
+  - [x] Identify the minimal interface that would allow `evaluate_policy` to work with a value-iteration policy, a BC model, and a heuristic policy interchangeably — without branching on policy type.
+  - [x] Document the proposed interface in the findings file with a concrete Python signature including type hints.
 
   **3C — Visualization Style Audit**
-  - [ ] List every `plt.style`, colormap string, and `sns` palette currently used across `agents/visualization.py`. Record each function name and its current style choices in the findings file.
-  - [ ] Identify all inconsistencies (e.g., mixed `fivethirtyeight` + seaborn defaults, `Paired` vs `Set1` colormap, inconsistent figure sizes, missing axis labels or titles).
-  - [ ] Propose a unified style guide in the findings file: one matplotlib style, one categorical color palette with at least 6 named colors, standard figure sizes for single-axis / dual-axis / heatmap plots, and standard font sizes for axis labels and titles.
+  - [x] List every `plt.style`, colormap string, and `sns` palette currently used across `agents/visualization.py`. Record each function name and its current style choices in the findings file.
+  - [x] Identify all inconsistencies (e.g., mixed `fivethirtyeight` + seaborn defaults, `Paired` vs `Set1` colormap, inconsistent figure sizes, missing axis labels or titles).
+  - [x] Propose a unified style guide in the findings file: one matplotlib style, one categorical color palette with at least 6 named colors, standard figure sizes for single-axis / dual-axis / heatmap plots, and standard font sizes for axis labels and titles.
 
   **3D — Documentation & README Audit**
-  - [ ] Read every file in `docs/` (including `archive/`). Record in the findings file: which sections each document has, which are missing compared to a consistent template, and any inconsistent terminology across docs.
-  - [ ] Read `README.md` and list every question a new researcher would have that it does not answer (e.g., "what is a foraging task?", "what does an episode look like?", "what is the scientific motivation?").
-  - [ ] Propose a README outline in the findings file, with named sections and a one-sentence description of what each section must contain.
+  - [x] Read every file in `docs/` (including `archive/`). Record in the findings file: which sections each document has, which are missing compared to a consistent template, and any inconsistent terminology across docs.
+  - [x] Read `README.md` and list every question a new researcher would have that it does not answer (e.g., "what is a foraging task?", "what does an episode look like?", "what is the scientific motivation?").
+  - [x] Propose a README outline in the findings file, with named sections and a one-sentence description of what each section must contain.
 
 - **Success Criteria**:
   - `docs/sprint_5_research_findings.md` exists and contains all four audit sections (3A–3D), each with explicit written decisions or proposals.
