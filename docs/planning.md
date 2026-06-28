@@ -96,7 +96,8 @@ Every Phase must rigidly follow this sequence:
     - Add a test asserting `result.survival_rate` is between 0.0 and 100.0 for all four heuristics on `ForaGym-v0`.
     - Add equivalent tests for `ForaGym-v1`.
     - Add a test asserting `result.converged` is of type `bool`.
-  - [ ] Add Google-style docstrings to all functions in `agents/heuristics.py`, including `evaluate_policy`, documenting the convergence logic and all fields of the return object.
+  - [x] Add Google-style docstrings to all functions in `agents/heuristics.py`, including `evaluate_policy`, documenting the convergence logic and all fields of the return object.
+  - [x] Add human survival rate calculation along with the decision trees at the last cell of data analysis notebook.
 - **Success Criteria**:
   - Running `evaluate_always_wait` five times with the same `seed` produces identical `survival_rate` values across all five runs (deterministic output confirmed manually or by test).
   - `pytest tests/test_heuristics.py` passes with 0 failures.
