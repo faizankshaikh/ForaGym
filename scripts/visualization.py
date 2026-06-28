@@ -17,7 +17,7 @@ def plot_days_left_frequency(df: pd.DataFrame, save_path: str = None):
     
     plt.figure(figsize=FIGURE_SIZES["single"])
     ax = custom_counts.plot(kind="bar", color=PALETTE[3], width=0.6, edgecolor="#333333", linewidth=0.5)
-    ax.set_ylabel("Number of Decisions")
+    ax.set_ylabel("Count")
     ax.set_xlabel("Days Remaining") 
     ax.set_title("Distribution of Days Remaining", loc="left")
     ax.tick_params(axis='x', rotation=0)
@@ -33,11 +33,11 @@ def plot_days_left_frequency(df: pd.DataFrame, save_path: str = None):
 
 def plot_life_points_frequency(df: pd.DataFrame, save_path: str = None):
     counts = df["life_points_left"].value_counts(sort=False)
-    custom_counts = counts.reindex(list(range(6, 0, -1)), fill_value=0)
+    custom_counts = counts.reindex(list(range(1, 7)), fill_value=0)
     
     plt.figure(figsize=FIGURE_SIZES["single"])
     ax = custom_counts.plot(kind="bar", color=PALETTE[3], width=0.6, edgecolor="#333333", linewidth=0.5)
-    ax.set_ylabel("Number of Decisions")
+    ax.set_ylabel("Count")
     ax.set_xlabel("Life Points Remaining")
     ax.set_title("Distribution of Life Points Remaining", loc="left")
     ax.tick_params(axis='x', rotation=0)
@@ -53,7 +53,7 @@ def plot_life_points_frequency(df: pd.DataFrame, save_path: str = None):
 
 def plot_days_and_life_points(df: pd.DataFrame, save_path: str = None):
     counts = df.value_counts(["days_left", "life_points_left"], sort=False).unstack(fill_value=0)
-    custom_counts = counts.reindex(index=list(range(8, 0, -1)), columns=list(range(6, 0, -1)), fill_value=0)
+    custom_counts = counts.reindex(index=list(range(8, 0, -1)), columns=list(range(1, 7)), fill_value=0)
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=FIGURE_SIZES["dual"], sharex=True, gridspec_kw={'height_ratios': [1, 5]})
 
@@ -65,7 +65,7 @@ def plot_days_and_life_points(df: pd.DataFrame, save_path: str = None):
 
     custom_counts.plot(kind="bar", ax=ax2, legend=True, color=colors, edgecolor="#333333", linewidth=0.5)
     ax2.set_ylim(0, 650)
-    ax2.set_ylabel("Number of Decisions")
+    ax2.set_ylabel("Count")
     ax2.legend(title="Life points left", loc="upper right")
 
     plt.xlabel("Days Remaining")
@@ -99,7 +99,7 @@ def plot_days_left_action(df: pd.DataFrame, save_path: str = None):
     ax = custom_counts.plot(kind="bar", color=[PALETTE[3], PALETTE[5]], edgecolor="#333333", linewidth=0.5)
     ax.set_title("Action Choices by Days Remaining", loc="left")
     ax.set_xlabel("Days Remaining")
-    ax.set_ylabel("Number of Decisions")
+    ax.set_ylabel("Count")
     ax.legend(title="Action", loc="upper right")
     ax.tick_params(axis='x', rotation=0)
     
@@ -113,14 +113,14 @@ def plot_days_left_action(df: pd.DataFrame, save_path: str = None):
 
 def plot_life_points_action(df: pd.DataFrame, save_path: str = None):
     counts = df.value_counts(["life_points_left", "action"], sort=False).unstack(fill_value=0)
-    custom_counts = counts.reindex(index=list(range(6, 0, -1)), columns=[0, 1], fill_value=0)
+    custom_counts = counts.reindex(index=list(range(1, 7)), columns=[0, 1], fill_value=0)
     custom_counts.columns = ["wait", "forage"]
 
     plt.figure(figsize=FIGURE_SIZES["single"])
     ax = custom_counts.plot(kind="bar", color=[PALETTE[3], PALETTE[5]], edgecolor="#333333", linewidth=0.5)
     ax.set_title("Action Choices by Life Points Remaining", loc="left")
     ax.set_xlabel("Life Points Remaining")
-    ax.set_ylabel("Number of Decisions")
+    ax.set_ylabel("Count")
     ax.legend(title="Action", loc="upper left")
     ax.tick_params(axis='x', rotation=0)
     
