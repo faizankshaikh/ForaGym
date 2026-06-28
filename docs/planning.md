@@ -203,6 +203,31 @@ Every Phase must rigidly follow this sequence:
 
 ---
 
+
+
+---
+
+### Phase 6.2: Typography Polish
+- **Goal**: Elevate the text, phrasing, and typography in all plots to match the premium aesthetic.
+- **Tasks**:
+  - [x] Update `scripts/visualization.py` text styling:
+    - Add comma formatting for thousands in bar labels (e.g., `2,100`).
+    - Left-align all plot titles for a modern editorial look.
+    - Rewrite dry titles (e.g., "Frequency of Days Left" -> "Distribution of Days Remaining").
+    - Replace generic "Frequency" Y-axis labels with "Count".
+    - Remove redundant X-axis labels.
+    - Implement dual palette system (global ocean blue and LP health gradient).
+    - Clean up snake_case labels in correlation heatmap and decision tree plots.
+    - Capitalize legend labels ("Wait", "Forage").
+  - [x] Re-run `pytest tests/test_visualization.py`.
+  - [x] Re-run `notebooks/3_data_analysis.ipynb`.
+- **Success Criteria**:
+  - All plots have left-aligned, descriptive titles.
+  - Data annotations use commas for numbers > 999.
+  - No redundant axes labels.
+
+---
+
 ### Phase 7: Documentation & Communication
 - **Goal**: Make the project immediately understandable to a new researcher, standardise all written documents, and reorganise the docs folder.
 - **Tasks**:

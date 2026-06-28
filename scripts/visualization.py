@@ -93,7 +93,7 @@ def plot_days_and_life_points(df: pd.DataFrame, save_path: str = None):
 def plot_days_left_action(df: pd.DataFrame, save_path: str = None):
     counts = df.value_counts(["days_left", "action"], sort=False).unstack(fill_value=0)
     custom_counts = counts.reindex(index=list(range(8, 0, -1)), columns=[0, 1], fill_value=0)
-    custom_counts.columns = ["wait", "forage"]
+    custom_counts.columns = ["Wait", "Forage"]
 
     plt.figure(figsize=FIGURE_SIZES["single"])
     ax = custom_counts.plot(kind="bar", color=[PALETTE[2], PALETTE[4]], edgecolor="#333333", linewidth=0.5)
@@ -114,7 +114,7 @@ def plot_days_left_action(df: pd.DataFrame, save_path: str = None):
 def plot_life_points_action(df: pd.DataFrame, save_path: str = None):
     counts = df.value_counts(["life_points_left", "action"], sort=False).unstack(fill_value=0)
     custom_counts = counts.reindex(index=list(range(1, 7)), columns=[0, 1], fill_value=0)
-    custom_counts.columns = ["wait", "forage"]
+    custom_counts.columns = ["Wait", "Forage"]
 
     plt.figure(figsize=FIGURE_SIZES["single"])
     ax = custom_counts.plot(kind="bar", color=[PALETTE[2], PALETTE[4]], edgecolor="#333333", linewidth=0.5)
@@ -164,8 +164,9 @@ def plot_prob_threat_action(df: pd.DataFrame, save_path: str = None):
 
 def plot_correlation_heatmap(df: pd.DataFrame, names: list, save_path: str = None):
     corr = df.drop("action", axis=1).corr()
-    corr = corr.set_axis(names, axis='columns')
-    corr = corr.set_axis(names, axis='index')
+    clean_names = [n.replace("_", " ").title() for n in names]
+    corr = corr.set_axis(clean_names, axis='columns')
+    corr = corr.set_axis(clean_names, axis='index')
 
     plt.figure(figsize=FIGURE_SIZES["heatmap"])
     plt.title("Feature Correlation Matrix", loc="left")
@@ -191,10 +192,13 @@ def plot_correlation_heatmap(df: pd.DataFrame, names: list, save_path: str = Non
 def plot_decision_tree(clf, feature_names: list, target_names: list, save_path: str = None):
     fig = plt.figure(figsize=FIGURE_SIZES["heatmap"])
     plt.title("Decision Tree Structure", loc="left")
+    clean_feature_names = [n.replace("_", " ").title() for n in feature_names]
+    clean_target_names = [n.title() for n in target_names]
+
     _ = tree.plot_tree(
         clf,
-        feature_names=feature_names,
-        class_names=target_names,
+        feature_names=clean_feature_names,
+        class_names=clean_target_names,
         impurity=False,
         label="root",
         proportion=True,
@@ -205,7 +209,7 @@ def plot_decision_tree(clf, feature_names: list, target_names: list, save_path: 
 
     colors = plt.rcParams['axes.prop_cycle'].by_key()['color']
     custom_legend = [plt.Line2D([], [], color=colors[i], marker='o', markersize=10, label=label)
-                     for i, label in enumerate(target_names)]
+                     for i, label in enumerate(clean_target_names)]
     plt.legend(handles=custom_legend, loc='upper right')
 
     if save_path:
