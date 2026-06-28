@@ -40,11 +40,23 @@ def apply_style() -> None:
     rcParams to enforce consistent typography across all figures. It should be
     called once at the top of any notebook or script that produces plots.
     """
-    plt.style.use('fivethirtyeight')
+    import seaborn as sns
+    sns.set_style("whitegrid")
+    
     plt.rcParams.update({
         'axes.titlesize': FONT_SIZES['title'],
         'axes.labelsize': FONT_SIZES['axis_label'],
         'xtick.labelsize': FONT_SIZES['tick'],
         'ytick.labelsize': FONT_SIZES['tick'],
         'figure.titlesize': FONT_SIZES['title'],
+        'axes.titleweight': 'bold',
+        'axes.labelweight': 'normal',
+        'axes.spines.top': False,
+        'axes.spines.right': False,
+        'grid.color': '#E5E5E5',
+        'grid.linestyle': '-',
+        'grid.linewidth': 1.0,
+        'axes.grid.axis': 'y',
+        'axes.facecolor': '#FFFFFF',
+        'figure.facecolor': '#FFFFFF'
     })

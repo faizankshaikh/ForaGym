@@ -182,6 +182,27 @@ Every Phase must rigidly follow this sequence:
 
 ---
 
+
+
+---
+
+### Phase 6.1: Visualization Polish
+- **Goal**: Elevate the visual quality of all plots to a premium, modern standard, abandoning the heavy 'fivethirtyeight' base in favor of a clean, minimalist custom style with direct data annotations.
+- **Tasks**:
+  - [x] Update `scripts/style.py` to remove `fivethirtyeight`. Implement a clean custom style by overriding `rcParams` (white background, faint horizontal grid lines, spine removal).
+  - [x] Update `scripts/visualization.py` bar charts (`plot_days_left_frequency`, `plot_life_points_frequency`, `plot_days_and_life_points`, `plot_days_left_action`, `plot_life_points_action`) to use narrower bars (`width=0.6`), subtle edge colors, and non-alarming primary colors (teal/blue) from `PALETTE`.
+  - [x] Add direct numerical data annotations (text labels) to the top of all bars in the frequency charts to improve readability.
+  - [x] Update violin plots and heatmap to match the new minimalist aesthetic.
+  - [x] Ensure all plotting functions call `sns.despine()` (or equivalent) to remove top and right bounding box lines.
+  - [x] Run `pytest tests/test_visualization.py` and ensure 0 failures.
+  - [x] Re-run `notebooks/3_data_analysis.ipynb` to regenerate all updated plots.
+- **Success Criteria**:
+  - `fivethirtyeight` does not appear anywhere in `scripts/style.py` or `scripts/visualization.py`.
+  - Frequency bar charts render with text annotations on top of bars.
+  - Notebook executes without errors and produces premium, despun, custom-styled plots.
+
+---
+
 ### Phase 7: Documentation & Communication
 - **Goal**: Make the project immediately understandable to a new researcher, standardise all written documents, and reorganise the docs folder.
 - **Tasks**:

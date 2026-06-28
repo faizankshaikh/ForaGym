@@ -5,6 +5,10 @@ import seaborn as sns
 from sklearn import tree
 from .style import PALETTE, FIGURE_SIZES
 
+def _add_bar_labels(ax):
+    for container in ax.containers:
+        ax.bar_label(container, fmt='%d', padding=3, color='#444444', fontsize=10)
+
 def plot_days_left_frequency(df: pd.DataFrame, save_path: str = None):
     """
     Plots a bar chart showing the frequency of the number of days left.
@@ -17,14 +21,17 @@ def plot_days_left_frequency(df: pd.DataFrame, save_path: str = None):
     custom_counts = counts.reindex(list(range(8, 0, -1)), fill_value=0)
     
     plt.figure(figsize=FIGURE_SIZES["single"])
-    ax = custom_counts.plot(kind="bar", color=PALETTE[0])
+    ax = custom_counts.plot(kind="bar", color=PALETTE[3], width=0.6, edgecolor="#333333", linewidth=0.5)
     ax.set_ylabel("Frequency")
     ax.set_xlabel("Number of days left")
     ax.set_title("Frequency of Days Left")
     ax.tick_params(axis='x', rotation=0)
     
+    _add_bar_labels(ax)
+    sns.despine()
+    
     if save_path:
-        plt.savefig(save_path)
+        plt.savefig(save_path, bbox_inches="tight")
         plt.close()
     else:
         plt.show()
@@ -41,21 +48,24 @@ def plot_life_points_frequency(df: pd.DataFrame, save_path: str = None):
     custom_counts = counts.reindex(list(range(6, 0, -1)), fill_value=0)
     
     plt.figure(figsize=FIGURE_SIZES["single"])
-    ax = custom_counts.plot(kind="bar", color=PALETTE[1])
+    ax = custom_counts.plot(kind="bar", color=PALETTE[3], width=0.6, edgecolor="#333333", linewidth=0.5)
     ax.set_ylabel("Frequency")
     ax.set_xlabel("Number of life points left")
     ax.set_title("Frequency of Life Points Left")
     ax.tick_params(axis='x', rotation=0)
     
+    _add_bar_labels(ax)
+    sns.despine()
+    
     if save_path:
-        plt.savefig(save_path)
+        plt.savefig(save_path, bbox_inches="tight")
         plt.close()
     else:
         plt.show()
 
 def plot_days_and_life_points(df: pd.DataFrame, save_path: str = None):
     """
-    Plots a stacked bar chart displaying the joint frequency of days left and life points left.
+    Plots a clustered bar chart displaying the joint frequency of days left and life points left.
 
     Args:
         df (pd.DataFrame): The DataFrame containing 'days_left' and 'life_points_left' columns.
@@ -67,15 +77,15 @@ def plot_days_and_life_points(df: pd.DataFrame, save_path: str = None):
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=FIGURE_SIZES["dual"], sharex=True, gridspec_kw={'height_ratios': [1, 5]})
 
     colors = PALETTE[:6]
-    custom_counts.plot(kind="bar", ax=ax1, legend=False, color=colors)
+    custom_counts.plot(kind="bar", ax=ax1, legend=False, color=colors, edgecolor="#333333", linewidth=0.5)
     ax1.set_ylim(970, 1000)
     ax1.tick_params(axis='x', bottom=False)
     ax1.set_title("Joint Frequency of Days Left and Life Points")
 
-    custom_counts.plot(kind="bar", ax=ax2, legend=True, color=colors)
+    custom_counts.plot(kind="bar", ax=ax2, legend=True, color=colors, edgecolor="#333333", linewidth=0.5)
     ax2.set_ylim(0, 650)
     ax2.set_ylabel("Frequency")
-    ax2.legend(title="Number of life points left", loc="upper right")
+    ax2.legend(title="Life points left", loc="upper right")
 
     plt.xlabel("Number of days left")
     plt.subplots_adjust(hspace=0.05)
@@ -90,9 +100,11 @@ def plot_days_and_life_points(df: pd.DataFrame, save_path: str = None):
     ax2.plot((1 - d, 1 + d), (1 - d, 1 + d), **kwargs)  
 
     ax2.tick_params(axis='x', rotation=0)
+    sns.despine(ax=ax1)
+    sns.despine(ax=ax2)
 
     if save_path:
-        plt.savefig(save_path)
+        plt.savefig(save_path, bbox_inches="tight")
         plt.close()
     else:
         plt.show()
@@ -110,15 +122,17 @@ def plot_days_left_action(df: pd.DataFrame, save_path: str = None):
     custom_counts.columns = ["wait", "forage"]
 
     plt.figure(figsize=FIGURE_SIZES["single"])
-    ax = custom_counts.plot(kind="bar", color=PALETTE[:2])
+    ax = custom_counts.plot(kind="bar", color=[PALETTE[3], PALETTE[5]], edgecolor="#333333", linewidth=0.5)
     ax.set_title("Action Frequency by Days Left")
     ax.set_xlabel("Number of days left")
     ax.set_ylabel("Frequency")
     ax.legend(title="Action", loc="upper right")
     ax.tick_params(axis='x', rotation=0)
+    
+    sns.despine()
 
     if save_path:
-        plt.savefig(save_path)
+        plt.savefig(save_path, bbox_inches="tight")
         plt.close()
     else:
         plt.show()
@@ -136,15 +150,17 @@ def plot_life_points_action(df: pd.DataFrame, save_path: str = None):
     custom_counts.columns = ["wait", "forage"]
 
     plt.figure(figsize=FIGURE_SIZES["single"])
-    ax = custom_counts.plot(kind="bar", color=PALETTE[:2])
+    ax = custom_counts.plot(kind="bar", color=[PALETTE[3], PALETTE[5]], edgecolor="#333333", linewidth=0.5)
     ax.set_title("Action Frequency by Life Points Left")
     ax.set_xlabel("Number of life points left")
     ax.set_ylabel("Frequency")
     ax.legend(title="Action", loc="upper left")
     ax.tick_params(axis='x', rotation=0)
+    
+    sns.despine()
 
     if save_path:
-        plt.savefig(save_path)
+        plt.savefig(save_path, bbox_inches="tight")
         plt.close()
     else:
         plt.show()
@@ -158,14 +174,15 @@ def plot_prob_success_action(df: pd.DataFrame, save_path: str = None):
         save_path (str, optional): The path to save the plot. Defaults to None.
     """
     plt.figure(figsize=FIGURE_SIZES["single"])
-    sns.violinplot(x="action", y="probability_success", data=df, palette=PALETTE[:2])
+    sns.violinplot(x="action", y="probability_success", data=df, palette=[PALETTE[3], PALETTE[5]], inner="quartile")
     plt.title("Action by Probability of Success")
     plt.xlabel("Action")
     plt.ylabel("Probability of Success")
     plt.xticks(ticks=[0, 1], labels=["wait", "forage"])
+    sns.despine()
 
     if save_path:
-        plt.savefig(save_path)
+        plt.savefig(save_path, bbox_inches="tight")
         plt.close()
     else:
         plt.show()
@@ -179,14 +196,15 @@ def plot_prob_threat_action(df: pd.DataFrame, save_path: str = None):
         save_path (str, optional): The path to save the plot. Defaults to None.
     """
     plt.figure(figsize=FIGURE_SIZES["single"])
-    sns.violinplot(x="action", y="probability_threat", data=df, palette=PALETTE[:2])
+    sns.violinplot(x="action", y="probability_threat", data=df, palette=[PALETTE[3], PALETTE[5]], inner="quartile")
     plt.title("Action by Probability of Threat")
     plt.xlabel("Action")
     plt.ylabel("Probability of Threat")
     plt.xticks(ticks=[0, 1], labels=["wait", "forage"])
+    sns.despine()
 
     if save_path:
-        plt.savefig(save_path)
+        plt.savefig(save_path, bbox_inches="tight")
         plt.close()
     else:
         plt.show()
@@ -206,17 +224,22 @@ def plot_correlation_heatmap(df: pd.DataFrame, names: list, save_path: str = Non
 
     plt.figure(figsize=FIGURE_SIZES["heatmap"])
     plt.title("Feature Correlation Heatmap")
+    
+    # Use a cleaner diverging palette without aggressive colors
     sns.heatmap(
         corr,
         annot=True,
         vmin=-1,
         vmax=1,
         center=0,
-        cmap=sns.diverging_palette(20, 220, n=200)
+        cmap="vlag",
+        linewidths=0.5,
+        linecolor="white",
+        cbar_kws={"shrink": .8}
     )
 
     if save_path:
-        plt.savefig(save_path)
+        plt.savefig(save_path, bbox_inches="tight")
         plt.close()
     else:
         plt.show()
@@ -240,7 +263,9 @@ def plot_decision_tree(clf, feature_names: list, target_names: list, save_path: 
         impurity=False,
         label="root",
         proportion=True,
-        filled=True
+        filled=True,
+        rounded=True,
+        fontsize=10
     )
 
     colors = plt.rcParams['axes.prop_cycle'].by_key()['color']
@@ -249,7 +274,7 @@ def plot_decision_tree(clf, feature_names: list, target_names: list, save_path: 
     plt.legend(handles=custom_legend, loc='upper right')
 
     if save_path:
-        plt.savefig(save_path)
+        plt.savefig(save_path, bbox_inches="tight")
         plt.close()
     else:
         plt.show()
