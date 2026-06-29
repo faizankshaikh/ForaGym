@@ -41,8 +41,8 @@ class ValueIterationPolicy:
             policy = self.policy_table
             days = int(obs.get("days_left", 0))
             life = int(obs.get("life_points", 0))
-            field = int(obs.get("field_status", 0))
-            weather = int(obs.get("weather", 0))
+            field = int(sum(obs.get("field_state", [0])))
+            weather = int(obs.get("weather_type", 0))
             state_idx = self.env.unwrapped.encode(days, life, field, weather)
 
         action_probs = policy[state_idx]
