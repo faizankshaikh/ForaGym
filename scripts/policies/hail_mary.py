@@ -2,7 +2,7 @@ from .base import Policy
 
 class HailMaryPolicy:
     """
-    A policy that waits unless life points are critically low (exactly 1).
+    A policy that forages when life points are 3 or below, otherwise waits.
     """
     name = "Hail Mary"
 
@@ -18,7 +18,7 @@ class HailMaryPolicy:
             int: The chosen action.
         """
         if "life_points" in obs:
-            return 1 if obs["life_points"] == 1 else 0
+            return 1 if obs["life_points"] <= 3 else 0
         elif "life_points_left" in obs:
-            return 1 if obs["life_points_left"] == 1 else 0
+            return 1 if obs["life_points_left"] <= 3 else 0
         return 0

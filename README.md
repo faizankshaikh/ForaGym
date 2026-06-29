@@ -1,18 +1,28 @@
 # ForaGym
 
 ## What is ForaGym?
-ForaGym is a reinforcement learning environment that simulates a classic foraging task, a staple paradigm in cognitive science and behavioral ecology. It provides a testbed for studying decision-making under uncertainty and survival tradeoffs, where agents must carefully balance the energy expended to find food against the existential risk of starving or encountering predators.
+Every day you are alive costs you one life point. You have two options: wait (safe, no gain) or forage (risky, but the only way to recover health). Get it wrong and you starve. Get it right nine days in a row and you survive.
+
+That simple tension — between the safety of doing nothing and the necessity of taking risks — drives ForaGym. It is a Gymnasium-compatible reinforcement learning testbed grounded in classic foraging theory from behavioural ecology. The environments are small enough that the exact optimal policy can be solved by dynamic programming, yet rich enough that PPO, imitation learning, and human participants all struggle to match it consistently.
 
 ## The Environments
-ForaGym provides two distinct environments: `ForaGym-v0` (simple survival) and `ForaGym-v1` (threat evasion). In both, an **agent** (the player or algorithm) must survive for a fixed number of **days**. The agent's health is tracked by **life points**, which are depleted every day simply by existing. Each day, the agent faces a choice between two actions: **wait** (conserving energy safely but gaining nothing) or **forage** (spending energy to search the environment for food, which carries a risk of failure or encountering threats). The ultimate goal is to reach the final day with at least one life point remaining.
+ForaGym ships two environments that share the same core loop but differ in what the agent needs to reason about.
+
+**`ForaGym-v0` — Simple Survival**
+A tractable baseline environment. The agent observes how many days remain, its current life points, which forest patches are safe to enter today, and current weather conditions. Weather and field states change each turn, creating day-to-day uncertainty, but there is no hidden threat. Value iteration solves this environment exactly; it is the proving ground for heuristics and baselines.
+
+**`ForaGym-v1` — Threat Environment**
+The same survival loop with a critical addition: every forest patch now carries a probability of a predator encounter. The agent sees the patch's success probability, threat probability, and nutritional quality — but not whether a threat will actually materialise. A patch that looks promising could kill you. This environment captures the predator–prey tradeoff studied in real foraging decisions, and it is the environment used in the human participant study.
 
 ## A Sample Episode
-Imagine an agent starting a 5-day episode in `ForaGym-v0` with 3 life points. 
-- On **Day 5**, the weather is rainy. The agent decides to **forage**, but fails to find food in the rain. It loses 1 life point for the daily cost, dropping to 2 life points.
-- On **Day 4**, the sun is shining. The agent chooses to **forage** again. This time it succeeds! It gains food, offsetting the daily cost, so its life points remain at 2.
-- On **Day 3**, the agent is feeling cautious and decides to **wait**. It spends no extra energy but still pays the daily survival cost, dropping to 1 life point.
-- On **Day 2**, desperate for food, the agent chooses to **forage** but fails. It loses its last life point.
-- The episode ends early on Day 2 because the agent's life points reached 0. It did not survive the environment.
+An agent enters `ForaGym-v1` with 4 life points and 9 days on the clock. Each dawn it pays one life point just to stay alive.
+
+- **Day 9 → 8.** The nearest forest looks tempting: high nutritional quality. But the threat probability is 40 %. The agent waits. Life points: 3.
+- **Day 8 → 7.** A safer patch opens up — only 10 % threat. The agent forages. Success. Life points: 3 (restored by food).
+- **Day 7 → 6.** All patches carry elevated threat today. The agent waits again, accepting the cost. Life points: 2.
+- **Day 6 → 5.** Two life points left, four days to go — waiting is no longer an option. The agent forages into a moderate-risk patch. A predator appears. Life points: 0.
+
+The episode ends on Day 6. Survival required threading nine such decisions without ever running dry. The question ForaGym is built to answer: which policy threads that needle most reliably — and why?
 
 ## Setup and Installation
 This project is built using Python (pinned to v3.13.14). To set up the local development environment:

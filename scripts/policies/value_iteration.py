@@ -103,7 +103,7 @@ def solve_value_iteration_v1(env):
     # Init values
     for forest_type in range(0, env.unwrapped.num_forests):
         V = np.zeros(num_internal_states)
-        optimal_policy = np.zeros([num_states, num_actions + 1])
+        optimal_policy = np.zeros([num_internal_states, num_actions + 1])
         for days_left in range(env.unwrapped.num_days):
             for life_points_left in range(env.unwrapped.num_life_points):
                 if life_points_left == 0:

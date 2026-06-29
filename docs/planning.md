@@ -330,22 +330,89 @@ Every Phase must rigidly follow this sequence:
 
 ---
 
+### Phase 7.2: Notebook Restoration & Scientific Depth
+- **Goal**: Restore the full scientific arc of the threat environment notebook to its original depth, elevate notebook 3 to publication-quality with full narrative, fix remaining evaluation correctness issues, and make the README immediately engaging. No environment logic changes.
+
+- **Tasks**:
+
+  **Task 0 — Policy Correctness Audit**
+  - [x] For each policy in `scripts/policies/`, verify correctness by reading the implementation against the environment spec and the original notebook logic:
+    - `AlwaysWaitPolicy`: confirm always returns 0.
+    - `AlwaysForagePolicy`: confirm always returns 1.
+    - `HailMaryPolicy`: confirm threshold logic matches the original (`life_points == 1` triggers forage for both v0 and v1 obs keys).
+    - `RandomPolicy`: confirm `env.action_space.sample()` is called in `predict`, not at `__init__`.
+    - `ValueIterationPolicy` (v0): run `solve_value_iteration_v0`, call `predict` on a hand-crafted obs dict with known field_state and weather_type values, verify the returned action matches `np.argmax(policy[encode(d, l, f, w)][:2])`.
+    - `ValueIterationPolicy` (v1): run `solve_value_iteration_v1`, call `predict` on a hand-crafted obs dict, verify the returned action is consistent with the per-forest policy table.
+    - `train_bc_model` / `train_gail_model`: confirm the wrapped env observation and action spaces match what BC/GAIL expect; confirm the function signatures accept a `venv` (vectorised env), not a raw gym env.
+  - [x] Document any discrepancy found as a comment in the relevant file, then fix it before proceeding to Task 3.
+
+  **Task 1 — Fix Evaluation Reproducibility**
+  - [x] In `scripts/evaluation.py`, fix `evaluate_policy` so that every episode reset uses a deterministic seed. Seed episode `i` with `seed + i` so that repeated calls with the same `seed` produce identical results across all episodes, not just episode 1.
+  - [x] Update the docstring to document the new seeding contract.
+
+  **Task 2 — Fix `ValueIterationPolicy` v1 Policy Table Shape**
+  - [x] In `scripts/policies/value_iteration.py`, change `solve_value_iteration_v1` to allocate `optimal_policy` with shape `[num_internal_states, nA+1]` (i.e., `num_days * num_life_points`) instead of the current `[num_states, nA+1]` (which is `num_forests` times too large).
+  - [x] Update `ValueIterationPolicy.predict` for the v1 branch to index into the correctly-shaped table.
+  - [x] Update the regression assertions in `tests/test_value_iteration.py` to match the new shape.
+  - [x] Run `pytest tests/test_value_iteration.py` and confirm 0 failures.
+
+  **Task 3 — Restore `notebooks/2_threat_environment.ipynb`**
+
+  - [x] All 10 sections implemented and executed cleanly (Sections 1–9 original spec + Section 9 DT Human added, comparison table is Section 10).
+  - [x] `HailMaryPolicy` threshold updated from LP==1 to LP<=3 (15.1% survival vs 10.2%).
+  - [x] All 9 algorithms evaluated with rolling-window `evaluate_policy` (consistent method).
+  - [x] BC/GAIL training fully silent (`imit_logger.configure(format_strs=[])`).
+  - [x] `DT (Human Expert)` section added using `train_sklearn_tree` — 18.9% survival, outperforms BC Human (17.0%).
+
+  **Task 4 — Rewrite `notebooks/3_data_analysis.ipynb`**
+
+  - [x] All narrative markdown cells added throughout notebook.
+  - [x] `scripts/visualization.py` fully redesigned — data journalism style: bold takeaway titles, gray subtitles, % labels, 100% stacked action bars, box+mean-diamond replacing violins, 2D heatmap replacing broken-axis chart, lower-triangle correlation heatmap, consistent Wait/Forage colour identity (blue/orange).
+
+  **Task 5 — Improve `README.md`**
+  - [x] All three sections rewritten with vivid, concrete language.
+
+  **Task 6 — Full Verification**
+  - [x] `pytest tests/` — 32 passed, 0 failures.
+  - [x] `notebooks/2_threat_environment.ipynb` — all 21 cells executed cleanly (kernel restart + full rerun).
+  - [x] `notebooks/3_data_analysis.ipynb` — all 14 code cells executed cleanly (kernel restart + full rerun).
+
+- **Success Criteria**: ✅ All met.
+
+- **Deferred to next sprint** (discussed but out of scope for Phase 7.2):
+  - GAIL (Human Expert) section in `notebooks/2_threat_environment.ipynb` — train GAIL on human demonstrations, add to comparison table alongside BC Human and DT Human.
+  - Notebook 4: Human-likeness behavioral fidelity analysis — held-out action agreement rate (DT vs BC Human vs human ground truth), 2D survival vs fidelity comparison.
+
+---
+
 ### Phase 8: Sprint Merge
-- **Goal**: Merge `sprint-5` into `dev` after all phases pass both review gates.
+- **Goal**: Merge `sprint-6` into `dev` after all phases pass both review gates.
 - **Tasks**:
   - [ ] Run `pytest` and confirm 0 failures across all test files.
-  - [ ] Confirm `grep "plt.style.use" agents/visualization.py` returns zero matches.
+  - [ ] Confirm `grep "plt.style.use" scripts/visualization.py` returns zero matches.
   - [ ] Confirm `grep "pytest" requirements.txt` returns zero matches.
   - [ ] Confirm `docs/` top-level structure matches Phase 7A success criteria exactly.
-  - [ ] Merge `sprint-5` into `dev`.
+  - [ ] Merge `sprint-6` into `dev`.
 - **Success Criteria**: Fast-forward merge into `dev` succeeds with a clean `pytest` run showing 0 failures.
 
 ---
 
+---
+
+### Next Sprint Backlog (deferred from Sprint 6)
+
+Items discussed and explicitly deferred — pick up in Sprint 7 planning:
+
+- **GAIL (Human Expert) in notebook 2**: Add a Section 10 training GAIL on human demonstrations (`rollouts_human`) using `train_gail_model`. Evaluate survival rate and add to the Section 11 comparison table alongside BC (Human) and DT (Human).
+
+- **Notebook 4 — Human-Likeness Analysis**: Create `notebooks/4_human_likeness.ipynb`. The scientific question: *which algorithm best replicates human decision-making, independent of survival rate?* Metric: **action agreement rate** on a held-out split of human trajectories (fraction of timesteps where the policy's predicted action matches the actual human action). Compare DT (Human) vs BC (Human) on this metric. Produce a 2D scatter: behavioral fidelity (x) vs survival rate (y) for all algorithms.
+
+---
+
 ### Phase 9: Retrospective
-- **Goal**: Reflect on Sprint 5 using the new retrospective template created in Phase 7.
+- **Goal**: Reflect on Sprint 6 using the new retrospective template created in Phase 7.
 - **Tasks**:
-  - [ ] Create `docs/retrospectives/retrospective_sprint_5.md` using `docs/templates/retrospective_template.md` as the base. All sections must be filled — no stubs or `<!-- TODO -->` markers.
-  - [ ] Archive this `docs/planning.md` to `docs/archive/sprint_5_planning.md`.
-  - [ ] Archive `docs/sprint_5_research_findings.md` to `docs/archive/sprint_5_research_findings.md`.
-- **Success Criteria**: `docs/retrospectives/retrospective_sprint_5.md` exists, follows the template structure, and contains no empty sections.
+  - [ ] Create `docs/retrospectives/retrospective_sprint_6.md` using `docs/templates/retrospective_template.md` as the base. All sections must be filled — no stubs or `<!-- TODO -->` markers.
+  - [ ] Archive this `docs/planning.md` to `docs/archive/sprint_6_planning.md`.
+  - [ ] Archive `docs/sprint_6_research_findings.md` to `docs/archive/sprint_6_research_findings.md`.
+- **Success Criteria**: `docs/retrospectives/retrospective_sprint_6.md` exists, follows the template structure, and contains no empty sections.
