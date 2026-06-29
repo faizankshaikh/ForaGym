@@ -6,7 +6,7 @@ setup(
     description='A Gym environment designed for simulating foraging tasks.',
     author='ForaGym Contributors',
     url='https://github.com/foragym/foragym',
-    python_requires='>=3.13',
+    python_requires='>=3.12',
     packages=find_packages(),
     package_data={"foragym.data": ["*.csv"]},
     install_requires=[
