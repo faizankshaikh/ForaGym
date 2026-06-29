@@ -30,7 +30,7 @@ def test_solve_value_iteration_v1():
     
     for V, policy in zip(V_list, policy_list):
         assert len(V) == env.unwrapped.num_days * env.unwrapped.num_life_points
-        assert policy.shape == (env.unwrapped.nS, env.unwrapped.nA + 1)
+        assert policy.shape == (env.unwrapped.num_days * env.unwrapped.num_life_points, env.unwrapped.nA + 1)
         
     # Policy Regression Assertions for the first forest
     assert np.mean(V_list[0]) == pytest.approx(-0.5633758002892989)

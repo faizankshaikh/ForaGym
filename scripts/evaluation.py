@@ -28,7 +28,9 @@ def evaluate_policy(env, policy: Policy, num_episodes=10000, seed=42):
         env (gym.Env): The gymnasium environment to evaluate on.
         policy (Policy): A Policy instance that implements predict(obs).
         num_episodes (int, optional): The maximum number of episodes to run. Defaults to 10000.
-        seed (int, optional): An optional seed for environment reset. Defaults to 42.
+        seed (int, optional): Base seed for deterministic evaluation. Episode i is seeded
+            with seed+i so that repeated calls with the same seed produce identical results
+            across every episode, not just the first. Pass None to disable seeding. Defaults to 42.
         
     Returns:
         EvaluationResult: An object containing mean_reward, std_reward, survival_rate, num_episodes_run, and converged.
@@ -43,8 +45,8 @@ def evaluate_policy(env, policy: Policy, num_episodes=10000, seed=42):
     
     for episode in range(1, num_episodes + 1):
         done = False
-        if seed is not None and episode == 1:
-            obs = env.reset(seed=seed)
+        if seed is not None:
+            obs = env.reset(seed=seed + episode)
         else:
             obs = env.reset()
             

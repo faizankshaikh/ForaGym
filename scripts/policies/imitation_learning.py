@@ -5,6 +5,7 @@ from imitation.algorithms import bc
 from imitation.algorithms.adversarial.gail import GAIL
 from imitation.rewards.reward_nets import BasicRewardNet
 from imitation.util.networks import RunningNorm
+from imitation.util import logger as imit_logger
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
@@ -15,16 +16,16 @@ def train_bc_model(venv, demonstrations, n_epochs=1000, batch_size=32, custom_lo
     Returns the trained bc_trainer object.
     """
     rng = np.random.default_rng(0)
+    logger = custom_logger or imit_logger.configure(format_strs=[])
     bc_trainer = bc.BC(
         observation_space=venv.observation_space,
         action_space=venv.action_space,
         demonstrations=demonstrations,
         batch_size=batch_size,
-        custom_logger=custom_logger,
+        custom_logger=logger,
         rng=rng,
     )
-    # The progress_bar parameter is optional; omit or set depending on imitation version.
-    bc_trainer.train(n_epochs=n_epochs)
+    bc_trainer.train(n_epochs=n_epochs, progress_bar=False)
     return bc_trainer
 
 
@@ -37,7 +38,7 @@ def train_gail_model(venv, demonstrations, total_timesteps=10000, demo_batch_siz
     reward_net = BasicRewardNet(
         venv.observation_space, venv.action_space, normalize_input_layer=RunningNorm
     )
-    
+    logger = custom_logger or imit_logger.configure(format_strs=[])
     gail_trainer = GAIL(
         demonstrations=demonstrations,
         demo_batch_size=demo_batch_size,
@@ -47,22 +48,29 @@ def train_gail_model(venv, demonstrations, total_timesteps=10000, demo_batch_siz
         gen_algo=learner,
         reward_net=reward_net,
         allow_variable_horizon=True,
-        custom_logger=custom_logger,
+        custom_logger=logger,
     )
     
     gail_trainer.train(total_timesteps)
     return gail_trainer, learner
 
 
-def train_sklearn_tree(X, y, max_depth=3):
+def train_sklearn_tree(X, y, max_depth=5):
     """
-    Trains a simple Decision Tree Classifier.
-    Returns the fitted model.
+    Trains a Decision Tree Classifier using the same hyperparameters as notebook 3.
+    Uses a stratified 80/20 train-test split.
+    Returns the fitted model, X_test, and y_test.
     """
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, random_state=42
+        X, y, stratify=y, test_size=0.2, random_state=42
     )
-    clf = DecisionTreeClassifier(random_state=42, max_depth=max_depth, criterion="entropy")
+    clf = DecisionTreeClassifier(
+        max_depth=max_depth,
+        criterion="entropy",
+        min_weight_fraction_leaf=0.05,
+        min_impurity_decrease=0.02,
+        random_state=42,
+    )
     model = clf.fit(X_train, y_train)
     return model, X_test, y_test
 
