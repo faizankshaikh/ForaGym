@@ -76,20 +76,13 @@ def train_sklearn_tree(X, y, max_depth=5):
 
 def train_sklearn_rf(X, y, n_estimators=1000):
     """
-    Trains a Random Forest Classifier after normalizing features.
-    Returns the fitted model.
+    Trains a Random Forest Classifier on pre-normalised features.
+    Expects X to already be normalised (e.g. via CustomFlattenObservation with_scaling=True).
+    Returns the fitted model, test features, and test labels.
     """
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, random_state=42
+        X, y, stratify=y, test_size=0.2, random_state=42
     )
-    
-    # Simple max scaling (assuming positive features, which days_left etc are)
-    for i in range(X_train.shape[1]):
-        max_val = X_train[:, i].max()
-        if max_val > 0:
-            X_train[:, i] = X_train[:, i] / max_val
-            X_test[:, i] = X_test[:, i] / max_val
-            
     rf = RandomForestClassifier(n_estimators=n_estimators, random_state=42)
     model = rf.fit(X_train, y_train)
     return model, X_test, y_test

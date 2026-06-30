@@ -41,9 +41,9 @@ Every Phase must rigidly follow this sequence:
 ### Phase 2: New Human Policies in Notebook 2
 - **Goal**: Add RF (Human Expert) and GAIL (Human Expert) to notebook 2 — prerequisite for a meaningful notebook 4 comparison.
 - **Tasks**:
-  - [ ] **RF Human**: Use existing `train_sklearn_rf` from `imitation_learning.py`. Create `RFHumanWrapper` (same pattern as `DTHumanWrapper`). Evaluate with `evaluate_policy`. Add to Section 10 comparison table.
-  - [ ] **GAIL Human**: Call `train_gail_model(venv, rollouts_human, ...)`. Create `GAILHumanWrapper`. Evaluate with `evaluate_policy`. Add to Section 10 comparison table.
-  - [ ] Add section-level markdown for both new sections (open with research question, close with result).
+  - [x] **RF Human**: Use existing `train_sklearn_rf` from `imitation_learning.py`. Create `RFHumanWrapper` (same pattern as `DTHumanWrapper`). Evaluate with `evaluate_policy`. Add to Section 10 comparison table.
+  - [x] **GAIL Human**: Call `train_gail_model(venv, rollouts_human, ...)`. Create `GAILHumanWrapper`. Evaluate with `evaluate_policy`. Add to Section 10 comparison table.
+  - [x] Add section-level markdown for both new sections (open with research question, close with result).
 - **Success Criteria**:
   - Notebook 2 runs end-to-end without warnings; final comparison table contains 12 algorithms.
   - RF Human and GAIL Human survival rates are printed with episode count and convergence flag.
