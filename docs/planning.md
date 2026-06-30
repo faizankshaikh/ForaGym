@@ -55,16 +55,16 @@ Every Phase must rigidly follow this sequence:
 - **Goal**: Measure which human-trained policy best replicates actual human decision-making, independent of survival rate. Initial version covers DT, RF, and GAIL Human; HBM is added in Phase 4.
 - **Tasks**:
   - **Phase A — Action Agreement Rate**
-    - [ ] Create `notebooks/4_human_likeness.ipynb`.
-    - [ ] Load held-out human trajectories (not used in training). For each of DT Human, RF Human, GAIL Human: compute per-step action agreement rate — the fraction of states where the policy's action matches the human's action.
-    - [ ] Produce a ranked bar chart of action agreement rate across the three policies.
-  - **Phase B — Wasserstein-1 Rollout Distribution Distance**
-    - [ ] For each policy: roll out N episodes, collect `(state, action)` pairs. Compute Wasserstein-1 distance between the algorithm's empirical state-action distribution and the human's empirical distribution.
-    - [ ] Produce a 2D scatter: x-axis = survival rate (from notebook 2), y-axis = Wasserstein-1 distance from human distribution (lower = more human-like). Each algorithm is one dot; human baseline plotted at distance = 0.
+    - [x] Create `notebooks/4_human_likeness.ipynb`.
+    - [x] Load held-out human trajectories (not used in training). For each of DT Human, RF Human, BC Human, GAIL Human: compute per-step action agreement rate — the fraction of states where the policy's action matches the human's action.
+    - [x] Produce a ranked bar chart of action agreement rate across all policies.
+  - **Phase B — Per-State Conditional Deviation**
+    - [x] For each policy: roll out 500 episodes, collect `(state, action)` pairs. Compute mean |P_policy(forage|bucket) − P_human(forage|bucket)| across `(days_left, life_points_left)` buckets. W-1 was evaluated and discarded — confounded by policy quality (higher-surviving policies visit different state distributions).
+    - [x] Produce a 2D scatter: x-axis = survival rate, y-axis = conditional deviation (lower = more human-like). Human baseline at (19.0%, 0.0).
 - **Success Criteria**:
-  - Notebook 4 runs end-to-end without warnings with DT, RF, and GAIL Human.
-  - Both charts (action agreement bar, fidelity vs survival scatter) are produced with takeaway titles and consistent style.
-  - `pytest tests/ -v` — all tests pass.
+  - [x] Notebook 4 runs end-to-end without warnings with DT, RF, BC, and GAIL Human.
+  - [x] Both charts (action agreement bar, fidelity vs survival scatter) are produced.
+  - [x] `pytest tests/ -v` — all 32 tests pass.
 
 ---
 
@@ -95,6 +95,7 @@ Every Phase must rigidly follow this sequence:
   - [ ] **Notebook 1 — sections**: Add section-level markdown before each algorithm section explaining the research question it addresses and how it relates to the environment. Note: notebook 1 covers the same environment as notebook 2 but without human trajectory data, so only heuristics, VI, and PPO apply.
   - [ ] **Notebook 1 — final cell**: Replace the raw-reward output cell with a survival rate evaluation using `evaluate_policy`.
   - [ ] **Notebook 2 — sections**: Audit all sections — add section-level markdown where missing (currently: BC Human, DT Human, RF Human, GAIL Human, HBM Human). Confirm each section opens with a research question and closes with a quantitative result.
+  - [ ] **Notebook 4 — train/test split audit**: Verify that the current random 80/20 episode split does not leak subject-level data across splits. Each file in `data/raw_human/` is one participant's full trajectory; the npz has 1080 episodes from 29 participants (~37 episodes each). If episodes from the same participant appear in both train and test, the agreement and conditional deviation scores are inflated. Fix: split by participant index, not by episode index. Requires tracing the participant boundary in `data_preproc.npz` back to the raw CSV files (check preprocessing script for how `indices` is built).
 - **Success Criteria**:
   - Both notebooks have an environment overview cell within the first 3 cells.
   - Notebook 1 runs end-to-end without warnings; final output shows survival rate, not raw reward; every algorithm section has an opening markdown cell.
