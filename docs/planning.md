@@ -41,9 +41,9 @@ Every Phase must rigidly follow this sequence:
 ### Phase 2: New Human Policies in Notebook 2
 - **Goal**: Add RF (Human Expert) and GAIL (Human Expert) to notebook 2 — prerequisite for a meaningful notebook 4 comparison.
 - **Tasks**:
-  - [ ] **RF Human**: Use existing `train_sklearn_rf` from `imitation_learning.py`. Create `RFHumanWrapper` (same pattern as `DTHumanWrapper`). Evaluate with `evaluate_policy`. Add to Section 10 comparison table.
-  - [ ] **GAIL Human**: Call `train_gail_model(venv, rollouts_human, ...)`. Create `GAILHumanWrapper`. Evaluate with `evaluate_policy`. Add to Section 10 comparison table.
-  - [ ] Add section-level markdown for both new sections (open with research question, close with result).
+  - [x] **RF Human**: Use existing `train_sklearn_rf` from `imitation_learning.py`. Create `RFHumanWrapper` (same pattern as `DTHumanWrapper`). Evaluate with `evaluate_policy`. Add to Section 10 comparison table.
+  - [x] **GAIL Human**: Call `train_gail_model(venv, rollouts_human, ...)`. Create `GAILHumanWrapper`. Evaluate with `evaluate_policy`. Add to Section 10 comparison table.
+  - [x] Add section-level markdown for both new sections (open with research question, close with result).
 - **Success Criteria**:
   - Notebook 2 runs end-to-end without warnings; final comparison table contains 12 algorithms.
   - RF Human and GAIL Human survival rates are printed with episode count and convergence flag.
@@ -90,6 +90,8 @@ Every Phase must rigidly follow this sequence:
 - **Goal**: Make notebooks 1 and 2 self-contained scientific narratives with consistent structure: environment intro, section-level framing, and quantitative conclusions.
 - **Tasks**:
   - [ ] **Both notebooks — environment introduction**: Add an environment overview cell near the top of each notebook. Tone: developer-speak but researcher-friendly (state space, action space, reward structure, episode mechanics). This is not public-facing prose — it is a technical orientation for anyone reading the code.
+  - [ ] **Both notebooks — progress logging**: Add a `log(msg)` helper to the imports cell that appends timestamped lines to `logs/nb_progress.log`. Call it at the end of each slow cell (PPO, BC, GAIL training). Allows `tail -f logs/nb_progress.log` to monitor execution in real time.
+  - [ ] **Both notebooks — code cell hiding**: Set `"jupyter": {"source_hidden": true}` in the metadata of infrastructure cells (imports, wrapper classes, helper functions) that readers don't need to see. Keeps output visible while collapsing boilerplate.
   - [ ] **Notebook 1 — sections**: Add section-level markdown before each algorithm section explaining the research question it addresses and how it relates to the environment. Note: notebook 1 covers the same environment as notebook 2 but without human trajectory data, so only heuristics, VI, and PPO apply.
   - [ ] **Notebook 1 — final cell**: Replace the raw-reward output cell with a survival rate evaluation using `evaluate_policy`.
   - [ ] **Notebook 2 — sections**: Audit all sections — add section-level markdown where missing (currently: BC Human, DT Human, RF Human, GAIL Human, HBM Human). Confirm each section opens with a research question and closes with a quantitative result.
