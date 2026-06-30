@@ -38,39 +38,8 @@ Every Phase must rigidly follow this sequence:
 
 ---
 
-### Phase 2: Notebook Polish
-- **Goal**: Make notebooks 1 and 2 self-contained scientific narratives with consistent structure: environment intro, section-level framing, and quantitative conclusions.
-- **Tasks**:
-  - [ ] **Both notebooks — environment introduction**: Add an environment overview cell near the top of each notebook. Tone: developer-speak but researcher-friendly (state space, action space, reward structure, episode mechanics). This is not public-facing prose — it is a technical orientation for anyone reading the code.
-  - [ ] **Notebook 1 — sections**: Add section-level markdown before each algorithm section explaining the research question it addresses and how it relates to the environment. Note: notebook 1 covers the same environment as notebook 2 but without human trajectory data, so only heuristics, VI, and PPO apply.
-  - [ ] **Notebook 1 — final cell**: Replace the raw-reward output cell with a survival rate evaluation using `evaluate_policy`.
-  - [ ] **Notebook 2 — sections**: Audit all sections — add section-level markdown where missing (currently: BC Human, DT Human). Confirm each section opens with a research question and closes with a quantitative result.
-- **Success Criteria**:
-  - Both notebooks have an environment overview cell within the first 3 cells.
-  - Notebook 1 runs end-to-end without warnings; final output shows survival rate, not raw reward; every algorithm section has an opening markdown cell.
-  - Notebook 2 runs end-to-end without warnings; every section (1–10) has an opening markdown cell with a research question.
-  - `pytest tests/ -v` — all tests pass.
-
----
-
-### Phase 3: README Redesign
-- **Goal**: Reframe the README as the public-facing landing page for a replication study.
-- **Tasks**:
-  - [ ] Rewrite the opening section: lead with the research question ("How do humans make sequential foraging decisions under threat?"), not a product description.
-  - [ ] Frame the project explicitly as a replication study: reimplements Golowin, Duncan, Shaikh & Korn (2025) from scratch in standardised libraries (Gymnasium, Stable-Baselines3, scikit-learn, imitation). Note that the original implementation at https://github.com/SAEG64/fora02 is what the publication relies on.
-  - [ ] Split into two sections: **For Researchers** (environments, algorithms, results table, citation) and **For Developers** (installation, requirements, project structure, contributing).
-  - [ ] Add a citation block for the paper: Golowin, Duncan, Shaikh & Korn (2025), DOI https://doi.org/10.31234/osf.io/76qdy_v2, with links to both the preprint and the original implementation.
-  - [ ] Add current results table (Sprint 6 final, 10 algorithms).
-- **Success Criteria**:
-  - README opens with the research question within the first 3 lines.
-  - "For Researchers" and "For Developers" sections are clearly delineated.
-  - Citation block is present with correct DOI and both repository links.
-  - Results table is present with all 10 algorithms and survival rates.
-
----
-
-### Phase 4: New Human Policies in Notebook 2
-- **Goal**: Add RF (Human Expert) and GAIL (Human Expert) to the comparison, completing the human-policy suite in notebook 2.
+### Phase 2: New Human Policies in Notebook 2
+- **Goal**: Add RF (Human Expert) and GAIL (Human Expert) to notebook 2 — prerequisite for a meaningful notebook 4 comparison.
 - **Tasks**:
   - [ ] **RF Human**: Use existing `train_sklearn_rf` from `imitation_learning.py`. Create `RFHumanWrapper` (same pattern as `DTHumanWrapper`). Evaluate with `evaluate_policy`. Add to Section 10 comparison table.
   - [ ] **GAIL Human**: Call `train_gail_model(venv, rollouts_human, ...)`. Create `GAILHumanWrapper`. Evaluate with `evaluate_policy`. Add to Section 10 comparison table.
@@ -82,36 +51,69 @@ Every Phase must rigidly follow this sequence:
 
 ---
 
-### Phase 5: Notebook 4 — Human-Likeness Behavioral Fidelity
-- **Goal**: Measure which human-trained policy best replicates actual human decision-making, independent of survival rate.
+### Phase 3: Notebook 4 — Human-Likeness Behavioral Fidelity
+- **Goal**: Measure which human-trained policy best replicates actual human decision-making, independent of survival rate. Initial version covers DT, RF, and GAIL Human; HBM is added in Phase 4.
 - **Tasks**:
   - **Phase A — Action Agreement Rate**
     - [ ] Create `notebooks/4_human_likeness.ipynb`.
-    - [ ] Load held-out human trajectories (not used in training). For each of DT Human, RF Human, GAIL Human, HBM Human: compute per-step action agreement rate — the fraction of states where the policy's action matches the human's action.
-    - [ ] Produce a ranked bar chart of action agreement rate across the four policies.
+    - [ ] Load held-out human trajectories (not used in training). For each of DT Human, RF Human, GAIL Human: compute per-step action agreement rate — the fraction of states where the policy's action matches the human's action.
+    - [ ] Produce a ranked bar chart of action agreement rate across the three policies.
   - **Phase B — Wasserstein-1 Rollout Distribution Distance**
     - [ ] For each policy: roll out N episodes, collect `(state, action)` pairs. Compute Wasserstein-1 distance between the algorithm's empirical state-action distribution and the human's empirical distribution.
     - [ ] Produce a 2D scatter: x-axis = survival rate (from notebook 2), y-axis = Wasserstein-1 distance from human distribution (lower = more human-like). Each algorithm is one dot; human baseline plotted at distance = 0.
 - **Success Criteria**:
-  - Notebook 4 runs end-to-end without warnings.
+  - Notebook 4 runs end-to-end without warnings with DT, RF, and GAIL Human.
   - Both charts (action agreement bar, fidelity vs survival scatter) are produced with takeaway titles and consistent style.
   - `pytest tests/ -v` — all tests pass.
 
 ---
 
-### Phase 6: Hierarchical Bayesian Model Policy
-- **Goal**: Port the HBM from the original study (https://github.com/SAEG64/fora02) into a ForaGym-compatible policy, adapting only what is necessary for modern library compatibility.
+### Phase 4: Hierarchical Bayesian Model Policy
+- **Goal**: Port the HBM from the original study (https://github.com/SAEG64/fora02) into a ForaGym-compatible policy; add it to notebook 2 and notebook 4.
 - **Tasks**:
   - [ ] Add `pymc` to `requirements.txt`.
   - [ ] Read the original implementation (`mixture_model.py`, `model_comparison_hierarchical.py` in https://github.com/SAEG64/fora02). Reuse the model structure directly: group-level hierarchical logistic regression, non-centred parameterisation, per-subject random effects, Bernoulli likelihood with logit link. Adapt only the data-loading and inference call to work with our `X_human` feature matrix.
   - [ ] Implement `HierarchicalBayesianPolicy` in `scripts/policies/hierarchical_bayesian.py`. Inference uses the group-level posterior mean: `P(forage | state) = sigmoid(α_group + β_group · features)`. Wrap in the standard `predict(obs: dict) -> int` interface.
   - [ ] Export `HierarchicalBayesianPolicy` from `scripts/policies/__init__.py`.
-  - [ ] Add HBM section to notebook 2: fit on human demonstrations, evaluate with `evaluate_policy`, add to comparison table.
+  - [ ] Add HBM section to notebook 2: fit on human demonstrations, evaluate with `evaluate_policy`, add to comparison table (13 algorithms total).
+  - [ ] Add HBM Human to notebook 4: action agreement rate bar chart and Wasserstein-1 scatter updated to include HBM.
   - [ ] Add a test covering `HierarchicalBayesianPolicy` instantiation and the `predict` contract.
 - **Success Criteria**:
   - `HierarchicalBayesianPolicy.predict(obs)` returns an `int` in `{0, 1}` for any valid ForaGym-v1 observation.
   - Notebook 2 comparison table contains 13 algorithms including HBM Human.
+  - Notebook 4 runs end-to-end with all four policies (DT, RF, GAIL, HBM Human).
   - `pytest tests/ -v` — all tests pass.
+
+---
+
+### Phase 5: Notebook Polish
+- **Goal**: Make notebooks 1 and 2 self-contained scientific narratives with consistent structure: environment intro, section-level framing, and quantitative conclusions.
+- **Tasks**:
+  - [ ] **Both notebooks — environment introduction**: Add an environment overview cell near the top of each notebook. Tone: developer-speak but researcher-friendly (state space, action space, reward structure, episode mechanics). This is not public-facing prose — it is a technical orientation for anyone reading the code.
+  - [ ] **Notebook 1 — sections**: Add section-level markdown before each algorithm section explaining the research question it addresses and how it relates to the environment. Note: notebook 1 covers the same environment as notebook 2 but without human trajectory data, so only heuristics, VI, and PPO apply.
+  - [ ] **Notebook 1 — final cell**: Replace the raw-reward output cell with a survival rate evaluation using `evaluate_policy`.
+  - [ ] **Notebook 2 — sections**: Audit all sections — add section-level markdown where missing (currently: BC Human, DT Human, RF Human, GAIL Human, HBM Human). Confirm each section opens with a research question and closes with a quantitative result.
+- **Success Criteria**:
+  - Both notebooks have an environment overview cell within the first 3 cells.
+  - Notebook 1 runs end-to-end without warnings; final output shows survival rate, not raw reward; every algorithm section has an opening markdown cell.
+  - Notebook 2 runs end-to-end without warnings; every section has an opening markdown cell with a research question.
+  - `pytest tests/ -v` — all tests pass.
+
+---
+
+### Phase 6: README Redesign
+- **Goal**: Reframe the README as the public-facing landing page for a replication study.
+- **Tasks**:
+  - [ ] Rewrite the opening section: lead with the research question ("How do humans make sequential foraging decisions under threat?"), not a product description.
+  - [ ] Frame the project explicitly as a replication study: reimplements Golowin, Duncan, Shaikh & Korn (2025) from scratch in standardised libraries (Gymnasium, Stable-Baselines3, scikit-learn, imitation). Note that the original implementation at https://github.com/SAEG64/fora02 is what the publication relies on.
+  - [ ] Split into two sections: **For Researchers** (environments, algorithms, results table, citation) and **For Developers** (installation, requirements, project structure, contributing).
+  - [ ] Add a citation block: Golowin, Duncan, Shaikh & Korn (2025), DOI https://doi.org/10.31234/osf.io/76qdy_v2, with links to both the preprint and the original implementation.
+  - [ ] Add final results table (all algorithms with survival rates, updated after Phase 4).
+- **Success Criteria**:
+  - README opens with the research question within the first 3 lines.
+  - "For Researchers" and "For Developers" sections are clearly delineated.
+  - Citation block is present with correct DOI and both repository links.
+  - Results table is present with all 13 algorithms and survival rates.
 
 ---
 
