@@ -1,9 +1,6 @@
 # Workspace Agent Rules
 
 ## Python Virtual Environment
-- **Always** use the `.venv` (virtual environment) when executing Python code, installing packages, or running tests.
-- Because the OS is Windows, specifically use the full path to the executables:
-  - `.venv\Scripts\python.exe`
-  - `.venv\Scripts\pip.exe`
-  - `.venv\Scripts\pytest.exe`
-- Never run bare `python`, `pip`, or `pytest` commands as they will fail or pollute the global environment.
+- OS is Linux. Always use the `.venv` virtual environment for all Python execution.
+- Use `.venv/bin/python`, `.venv/bin/pip`, `.venv/bin/pytest` — never bare `python`, `pip`, or `pytest`.
+- Full workflow rules and project conventions are in `.github/copilot-instructions.md` — read that file before starting any task.
