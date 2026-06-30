@@ -15,6 +15,6 @@
 *(Explicit backlog items with rationale)*
 - 
 
-## Action Items for Next Sprint
-*(Checkbox format, specific and verifiable — not attitudes like "be more careful")*
-- [ ] 
+## Guidance for Next Sprint
+*(High-level direction only — specific tasks belong in `docs/planning.md`, deferred scope in `docs/spec.md`)*
+- 
