@@ -39,12 +39,15 @@ Every Phase must rigidly follow this sequence:
 ---
 
 ### Phase 2: Notebook Polish
-- **Goal**: Make notebooks 1 and 2 self-contained scientific narratives that flow coherently from research question to result.
+- **Goal**: Make notebooks 1 and 2 self-contained scientific narratives with consistent structure: environment intro, section-level framing, and quantitative conclusions.
 - **Tasks**:
-  - [ ] **Notebook 1**: Replace the final raw-reward cell with a survival rate evaluation using `evaluate_policy`. Add a brief section-level markdown before each section explaining the scientific question it addresses.
-  - [ ] **Notebook 2**: Audit all sections — add section-level markdown where missing. Confirm each section opens with a research question and closes with a quantitative result. Sections currently lacking narrative framing: BC Human, DT Human.
+  - [ ] **Both notebooks — environment introduction**: Add an environment overview cell near the top of each notebook. Tone: developer-speak but researcher-friendly (state space, action space, reward structure, episode mechanics). This is not public-facing prose — it is a technical orientation for anyone reading the code.
+  - [ ] **Notebook 1 — sections**: Add section-level markdown before each algorithm section explaining the research question it addresses and how it relates to the environment. Note: notebook 1 covers the same environment as notebook 2 but without human trajectory data, so only heuristics, VI, and PPO apply.
+  - [ ] **Notebook 1 — final cell**: Replace the raw-reward output cell with a survival rate evaluation using `evaluate_policy`.
+  - [ ] **Notebook 2 — sections**: Audit all sections — add section-level markdown where missing (currently: BC Human, DT Human). Confirm each section opens with a research question and closes with a quantitative result.
 - **Success Criteria**:
-  - Notebook 1 runs end-to-end without warnings; final output shows survival rate, not raw reward.
+  - Both notebooks have an environment overview cell within the first 3 cells.
+  - Notebook 1 runs end-to-end without warnings; final output shows survival rate, not raw reward; every algorithm section has an opening markdown cell.
   - Notebook 2 runs end-to-end without warnings; every section (1–10) has an opening markdown cell with a research question.
   - `pytest tests/ -v` — all tests pass.
 
@@ -79,22 +82,7 @@ Every Phase must rigidly follow this sequence:
 
 ---
 
-### Phase 5: Hierarchical Bayesian Model Policy
-- **Goal**: Implement the HBM policy from the original study as a ForaGym-compatible policy and evaluate it.
-- **Tasks**:
-  - [ ] Add `pymc` to `requirements.txt`.
-  - [ ] Implement `HierarchicalBayesianPolicy` in `scripts/policies/hierarchical_bayesian.py`: fit group-level hierarchical logistic regression on human demonstration features; use group-level posterior mean for inference (`P(forage | state) = sigmoid(α_group + β_group · features)`).
-  - [ ] Export `HierarchicalBayesianPolicy` from `scripts/policies/__init__.py`.
-  - [ ] Add HBM section to notebook 2: train on human demonstrations, evaluate with `evaluate_policy`, add to Section 10 comparison table.
-  - [ ] Add a test in `tests/test_imitation_learning.py` (or a new file) covering `HierarchicalBayesianPolicy` instantiation and the `predict` contract.
-- **Success Criteria**:
-  - `HierarchicalBayesianPolicy.predict(obs)` returns an `int` in `{0, 1}` for any valid ForaGym-v1 observation.
-  - Notebook 2 comparison table contains 13 algorithms including HBM Human.
-  - `pytest tests/ -v` — all tests pass.
-
----
-
-### Phase 6: Notebook 4 — Human-Likeness Behavioral Fidelity
+### Phase 5: Notebook 4 — Human-Likeness Behavioral Fidelity
 - **Goal**: Measure which human-trained policy best replicates actual human decision-making, independent of survival rate.
 - **Tasks**:
   - **Phase A — Action Agreement Rate**
@@ -111,13 +99,29 @@ Every Phase must rigidly follow this sequence:
 
 ---
 
-### Phase 7: Sprint Retrospective
-- **Goal**: Document Sprint 7 findings and prepare the project for maintenance mode.
+### Phase 6: Hierarchical Bayesian Model Policy
+- **Goal**: Port the HBM from the original study (https://github.com/SAEG64/fora02) into a ForaGym-compatible policy, adapting only what is necessary for modern library compatibility.
+- **Tasks**:
+  - [ ] Add `pymc` to `requirements.txt`.
+  - [ ] Read the original implementation (`mixture_model.py`, `model_comparison_hierarchical.py` in https://github.com/SAEG64/fora02). Reuse the model structure directly: group-level hierarchical logistic regression, non-centred parameterisation, per-subject random effects, Bernoulli likelihood with logit link. Adapt only the data-loading and inference call to work with our `X_human` feature matrix.
+  - [ ] Implement `HierarchicalBayesianPolicy` in `scripts/policies/hierarchical_bayesian.py`. Inference uses the group-level posterior mean: `P(forage | state) = sigmoid(α_group + β_group · features)`. Wrap in the standard `predict(obs: dict) -> int` interface.
+  - [ ] Export `HierarchicalBayesianPolicy` from `scripts/policies/__init__.py`.
+  - [ ] Add HBM section to notebook 2: fit on human demonstrations, evaluate with `evaluate_policy`, add to comparison table.
+  - [ ] Add a test covering `HierarchicalBayesianPolicy` instantiation and the `predict` contract.
+- **Success Criteria**:
+  - `HierarchicalBayesianPolicy.predict(obs)` returns an `int` in `{0, 1}` for any valid ForaGym-v1 observation.
+  - Notebook 2 comparison table contains 13 algorithms including HBM Human.
+  - `pytest tests/ -v` — all tests pass.
+
+---
+
+### Phase 7: Retrospective and Sprint Merge
+- **Goal**: Document Sprint 7 findings, update living documents, and merge into `dev`.
 - **Tasks**:
   - [ ] Write `docs/retrospectives/retrospective_sprint_7.md` using `docs/templates/retrospective_template.md`.
-  - [ ] Update `docs/spec.md` if any scope changes occurred during the sprint.
+  - [ ] Update `docs/spec.md` `## Deferred Items` to reflect any scope changes from this sprint.
   - [ ] Merge `sprint-7` into `dev` with `--no-ff`.
 - **Success Criteria**:
-  - Retrospective exists with all required sections (goal, went well, went wrong, deferred, action items).
+  - Retrospective exists with all required sections (goal, went well, went wrong, deferred, guidance for next sprint).
   - `dev` branch contains all Sprint 7 work.
   - `git log --oneline dev` shows the merge commit.
