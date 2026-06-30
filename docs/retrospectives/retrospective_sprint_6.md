@@ -43,7 +43,7 @@ Elevate scientific rigour of evaluation, establish a coherent `scripts/` archite
 
 - **GAIL (Human Expert) in notebook 2.** Train GAIL on `rollouts_human`. Rationale for deferral: the "human-likeness" design question was unresolved; deferred until Notebook 4 framing is clearer.
 
-- **Notebook 4 — Human-Likeness Behavioral Fidelity Analysis.** Scientific question: which algorithm best replicates human decision-making, independent of survival rate? Includes: DT (Human), RF (Human), GAIL (Human), and HBM (Human). Metric: action agreement rate on held-out human trajectories. Output: 2D scatter of behavioral fidelity vs survival rate.
+- **Notebook 4 — Human-Likeness Behavioral Fidelity Analysis.** Scientific question: which algorithm best replicates human decision-making, independent of survival rate? Includes: DT (Human), RF (Human), GAIL (Human), and HBM (Human). Two phases: (1) action agreement rate on held-out human trajectories (local, per-step metric); (2) Wasserstein-1 distance between rollout state-action distributions (global, sequence-level metric). Output: 2D scatter of behavioral fidelity vs survival rate. Combining both metrics captures what action agreement alone misses — temporal and distributional structure.
 
 - **Random Forest (Human Expert).** `train_sklearn_rf` already exists in `imitation_learning.py`. Needs a `RFHumanWrapper` and evaluation in notebook 2 and notebook 4.
 
@@ -53,19 +53,41 @@ Elevate scientific rigour of evaluation, establish a coherent `scripts/` archite
 
 - **Notebook 4 is the planned final sprint** until a new research direction is identified. After notebook 4, the project enters maintenance mode.
 
+- **Exploratory experiments archive.** Independent experiments are stored at https://drive.google.com/drive/folders/18GcgCzWF4-cvsjeaObZo6Kid2kLy1uj4 — review during Sprint 7 planning to identify ideas worth formalising into tasks.
+
 ---
 
 ## Action Items for Next Sprint
 
-- [ ] Resolve `edit_notebook_file` insert persistence issue: document root cause, establish a reliable cell-insertion workflow (e.g., always use direct JSON via terminal Python script, or identify the VS Code sync conflict).
-- [ ] Update `docs/spec.md`: formally defer UI/UX, state that notebook 4 is the last planned sprint, add HBM and RF as new algorithm entries.
+- [x] Resolve `edit_notebook_file` insert persistence issue: documented as permanent workaround in `.github/copilot-instructions.md` — always use direct JSON via terminal Python script.
+- [x] Update `docs/spec.md`: formally deferred UI/UX, updated vision to replication study framing, corrected architecture (`agents/` → `scripts/`), added Deferred Items section.
 - [ ] Streamline notebook 1: replace final raw-reward cell with a survival rate evaluation using `evaluate_policy`. Add section-level markdown explaining the scientific question each section answers.
 - [ ] Streamline notebook 2: add section-level markdown for sections that currently lack a clear scientific framing. Confirm all sections flow as a cohesive narrative.
-- [ ] Redesign README: (a) add a visual header — screenshot or diagram of the game — above the fold; (b) split into two clear sections: **For Researchers** (environments, algorithms, results, citation) and **For Developers** (installation, requirements, project structure, contributing); (c) make the opening hook lead with the research question, not a product description.
+- [ ] Redesign README: (a) add a visual header — screenshot or diagram of the game — above the fold; (b) split into two clear sections: **For Researchers** (environments, algorithms, results, citation) and **For Developers** (installation, requirements, project structure, contributing); (c) make the opening hook lead with the research question, not a product description; (d) frame this project as a replication study — it reimplements the original paper (https://doi.org/10.31234/osf.io/76qdy_v2, Golowin, Duncan, Shaikh, Korn) in standardised libraries (Gymnasium, Stable-Baselines3, scikit-learn, imitation), starting from scratch, whereas the original implementation (https://github.com/SAEG64/fora02) is what the publication itself relies on; include a citation block and a link to both.
 - [ ] Add RF (Human Expert) to notebook 2: use existing `train_sklearn_rf`, create `RFHumanWrapper`, evaluate with `evaluate_policy`, add to Section 10 comparison table.
 - [ ] Add GAIL (Human Expert) to notebook 2: train on `rollouts_human` via `train_gail_model`, evaluate, add to comparison table.
 - [ ] Add `pymc` to `requirements.txt` and implement `HierarchicalBayesianPolicy` in `scripts/policies/`: fit group-level HBM on human demonstrations, use posterior mean for inference.
-- [ ] Create `notebooks/4_human_likeness.ipynb`: load held-out human trajectories, compute action agreement rate for DT, RF, GAIL, and HBM Human policies, produce 2D fidelity vs survival scatter plot.
+- [ ] Create `notebooks/4_human_likeness.ipynb` in two phases: **Phase A** — load held-out human trajectories, compute per-step action agreement rate for DT, RF, GAIL, and HBM Human policies; **Phase B** — compute Wasserstein-1 distance between N rollout state-action distributions for each algorithm and the human distribution; produce 2D scatter of behavioral fidelity vs survival rate combining both metrics.
 - [ ] Archive `docs/planning.md` to `docs/archive/sprint_6_planning.md`.
 - [ ] Archive `docs/sprint_6_research_findings.md` to `docs/archive/sprint_6_research_findings.md`.
 - [ ] Create `docs/planning.md` for Sprint 7 using `docs/templates/planning_template.md`.
+
+---
+
+## Workflow Improvements for Sprint 7
+
+Based on accumulated experience across six sprints, the following process changes should be adopted permanently.
+
+- **Self-verification is mandatory.** After every code change, run the directly affected tests and notebook cells before marking a task done. A full Phase 7.1-style correctness audit should never be necessary if the agent verifies its own outputs in real time.
+
+- **Notebook cell insertion via direct JSON only.** `edit_notebook_file` insert operations silently fail to persist — the tool returns success but the cell is absent on the next read. The canonical approach is a short Python terminal script manipulating the `.ipynb` JSON directly. Never attempt `edit_notebook_file` for structural notebook changes (insertion, deletion, cell type).
+
+- **Cross-reference check before any `scripts/` function change.** Before modifying a function signature, hyperparameter, or return type in `scripts/`, grep all notebooks for usages. Confirm the change is consistent or explicitly update all call sites in the same commit. The `train_sklearn_tree` sync failure is the template for what to avoid.
+
+- **`pytest tests/ -v` before every commit, not just at sprint end.** If a commit breaks a test, it should fail immediately — not surface during a later sprint review.
+
+- **Sprint branch created in Phase 1 (planning), not at merge time.** Branch from `dev` when the planning doc is committed. This keeps the working tree clean, makes rollback trivial, and ensures all sprint work is isolated.
+
+- **Acceptance criteria per planning task.** Every task in `docs/planning.md` should include a single measurable acceptance condition (e.g., "survival rate ≥ X%", "all 32 tests pass", "notebook runs end-to-end without warnings") so "done" is unambiguous and does not require interpretation.
+
+- **`docs/spec.md` reviewed and updated at sprint start.** The spec should reflect actual scope before implementation begins, not only corrected at retrospective time. Any deferral or scope change decided during a sprint should be committed to spec.md in that same sprint.
