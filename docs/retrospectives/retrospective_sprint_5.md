@@ -22,3 +22,9 @@
 ## Action Items for Next Sprint
 - **UI/UX Dashboard**: With the core data architecture secured and algorithmic modules cleanly architected, we are now perfectly positioned to build a frontend dashboard (e.g., Streamlit, Dash, Next.js).
 - **CI/CD Automation**: Implement GitHub Actions or Tox to enforce the 100% test pass rate and headless notebook execution on every pull request.
+
+## Goal
+<!-- MISSING: added by Sprint 5 standardisation -->
+
+## Deferred Items
+<!-- MISSING: added by Sprint 5 standardisation -->

@@ -36,7 +36,13 @@
 ## Phase 5: Retrospective
 - **Goal**: Reflect on Sprint 1 and document learnings.
 - **Tasks**:
-  - [ ] Create `docs/retrospective_sprint_1.md`.
+  - [ ] Create `docs/retrospectives/retrospective_sprint_1.md`.
   - [ ] Document what went well, what went wrong, and action items for Sprint 2.
   - [ ] Archive Sprint 1 planning document to `docs/archive/`.
 - **Success Criteria**: Retrospective document is completed and reviewed.
+
+## Goal
+<!-- MISSING: added by Sprint 5 standardisation -->
+
+## Strict Workflow Rules
+<!-- MISSING: added by Sprint 5 standardisation -->

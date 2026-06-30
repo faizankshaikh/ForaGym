@@ -18,3 +18,12 @@ Sprint 2 successfully modernized the ForaGym codebase to the Gymnasium v0.26+ st
 2. **Pause and Reflect**: Implement a rule to pause and re-evaluate our approach whenever we hit a wall or stop making meaningful progress, instead of brute-forcing a solution.
 3. **Comprehensive Notebook Refactor**: Dedicate significant time to the notebooks. First, extract complex logic into reusable scripts to keep notebooks clean. Second, ensure they reuse the data already present in the main folder. Finally, consolidate the folder structure so there is no confusion between `notebooks/` and `examples/`.
 4. **Targeted Test Gaps**: Close the 3 specific missing coverage paths identified in Phase 5.1 properly, using the stricter planning approach.
+
+## Goal
+<!-- MISSING: added by Sprint 5 standardisation -->
+
+## What Went Wrong
+<!-- MISSING: added by Sprint 5 standardisation -->
+
+## Deferred Items
+<!-- MISSING: added by Sprint 5 standardisation -->

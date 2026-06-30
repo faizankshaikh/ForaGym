@@ -1,4 +1,53 @@
 import numpy as np
+from .base import Policy
+
+class ValueIterationPolicy:
+    """
+    A policy that acts optimally according to a pre-computed value iteration table.
+    """
+    name = "Value Iteration (Optimal)"
+
+    def __init__(self, policy_table, env):
+        """
+        Args:
+            policy_table (np.ndarray or list[np.ndarray]): The optimal policy table computed by DP.
+                For ForaGym-v0, this is a single 2D array.
+                For ForaGym-v1, this is a list of 2D arrays, one for each forest type.
+            env (gym.Env): The environment instance.
+        """
+        self.policy_table = policy_table
+        self.env = env
+
+    def predict(self, obs: dict) -> int:
+        """
+        Decodes the observation and looks up the optimal action in the policy table.
+        
+        Args:
+            obs (dict): The current environment observation.
+            
+        Returns:
+            int: The chosen action.
+        """
+        if isinstance(self.policy_table, list):
+            # ForaGym-v1 logic
+            ft = self.env.unwrapped.forest_type
+            policy = self.policy_table[ft]
+            days = int(obs["days_left"])
+            life = int(obs["life_points_left"])
+            num_lp = self.env.unwrapped.num_life_points
+            state_idx = days * num_lp + life
+        else:
+            # ForaGym-v0 logic
+            policy = self.policy_table
+            days = int(obs.get("days_left", 0))
+            life = int(obs.get("life_points", 0))
+            field = int(sum(obs.get("field_state", [0])))
+            weather = int(obs.get("weather_type", 0))
+            state_idx = self.env.unwrapped.encode(days, life, field, weather)
+
+        action_probs = policy[state_idx]
+        return 0 if action_probs[2] == 1.0 else int(np.argmax(action_probs[:2]))
+
 
 def solve_value_iteration_v0(env):
     """
@@ -54,7 +103,7 @@ def solve_value_iteration_v1(env):
     # Init values
     for forest_type in range(0, env.unwrapped.num_forests):
         V = np.zeros(num_internal_states)
-        optimal_policy = np.zeros([num_states, num_actions + 1])
+        optimal_policy = np.zeros([num_internal_states, num_actions + 1])
         for days_left in range(env.unwrapped.num_days):
             for life_points_left in range(env.unwrapped.num_life_points):
                 if life_points_left == 0:

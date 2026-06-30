@@ -75,6 +75,6 @@ To prevent skipping critical steps, every Phase must rigidly follow this sequenc
 
 ### Phase 7: Retrospective
 - **Tasks**:
-  - [ ] Create `docs/retrospective_sprint_4.md` documenting learnings.
+  - [ ] Create `docs/retrospectives/retrospective_sprint_4.md` documenting learnings.
   - [ ] Archive this `docs/planning.md` to `docs/archive/`.
 - **Success Criteria**: Retrospective document is created and reviewed.
