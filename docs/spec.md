@@ -49,3 +49,18 @@ The project workflow is strictly hierarchical: **Sprints -> Phases -> Tasks**.
 - **Docstrings**: We standardize on **Google Style** docstrings for all Python methods and classes.
 - **Testing**: Automated tests (using `pytest`) will be introduced to validate environment dynamics and logic.
 - **UI/UX Target**: The final deliverable will feature a modern, interactive dashboard (e.g., Streamlit, Dash, or Next.js) that visualizes the agent's foraging patterns and life point trajectories in real time for researchers.
+
+## Evaluation Standards
+- **Episode Count**: Policy evaluations must be run with a sufficient number of episodes to ensure statistical significance, or evaluated until a stability/convergence criteria is met.
+- **Stability Check**: Policy evaluations must measure the convergence of metrics (mean reward, survival rate) to ensure reproducible and reliable results.
+- **Output Format**: All evaluation functions must return a structured result object (e.g., namedtuple or dataclass) containing at minimum: `mean_reward`, `std_reward`, `survival_rate`, `num_episodes_run`, and `converged` flag.
+
+## Agent Interface Standard
+- **Contract**: All agent policies must implement a unified `predict(obs: dict) -> int` method, allowing them to be evaluated interchangeably.
+
+## Visualization Style Standard
+- **Styling**: All plots must adhere to a unified style guide defined within the project. This includes a single approved matplotlib style, a canonical categorical color palette, and standard figure dimensions for different plot types (single, dual, heatmap).
+
+## Documentation Structure
+- **Retrospectives**: All retrospective documents must be stored in `docs/retrospectives/`.
+- **Templates**: Standardized templates (e.g., planning, retrospective) must be used to ensure consistency. Planning documents must include goals, strict workflow rules, and phases with concrete tasks and success criteria. Retrospectives must include what went well, what went wrong (with root cause analysis), deferred items, and specific action items.

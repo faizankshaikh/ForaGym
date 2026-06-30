@@ -23,3 +23,15 @@
 ## Future Technical Debt (For Sprint 4)
 - Audit `value_iteration.py` for potential algorithmic efficiency improvements.
 - Modularize the algorithms in `scripts/` using a unified object-oriented structural pattern (e.g., base classes or stable-baselines-like interfaces) to make adding new agents (like PPO, SAC) entirely plug-and-play.
+
+## Goal
+<!-- MISSING: added by Sprint 5 standardisation -->
+
+## What Went Wrong
+<!-- MISSING: added by Sprint 5 standardisation -->
+
+## Deferred Items
+<!-- MISSING: added by Sprint 5 standardisation -->
+
+## Action Items for Next Sprint
+<!-- MISSING: added by Sprint 5 standardisation -->

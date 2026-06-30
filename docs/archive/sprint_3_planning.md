@@ -79,6 +79,12 @@
 ## Phase 7: Retrospective
 - **Goal**: Reflect on Sprint 3 and document learnings.
 - **Tasks**:
-  - [ ] Create `docs/retrospective_sprint_3.md`.
+  - [ ] Create `docs/retrospectives/retrospective_sprint_3.md`.
   - [ ] Archive Sprint 3 planning document to `docs/archive/`.
 - **Success Criteria**: Retrospective document is completed and reviewed.
+
+## Goal
+<!-- MISSING: added by Sprint 5 standardisation -->
+
+## Strict Workflow Rules
+<!-- MISSING: added by Sprint 5 standardisation -->

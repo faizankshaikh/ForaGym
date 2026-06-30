@@ -156,7 +156,7 @@ Sprint 2 explicitly listed these four items and marked them as deferred:
 ### Phase 7: Retrospective
 - **Goal**: Document learnings and archive this planning document.
 - **Tasks**:
-  - [ ] Create `docs/retrospective_sprint_5.md`.
+  - [ ] Create `docs/retrospectives/retrospective_sprint_5.md`.
   - [ ] Archive this document to `docs/archive/sprint_5_planning.md`.
 - **Success Criteria**:
   - Retrospective document is created and reviewed.
