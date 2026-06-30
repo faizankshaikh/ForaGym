@@ -57,20 +57,18 @@ Elevate scientific rigour of evaluation, establish a coherent `scripts/` archite
 
 ---
 
-## Action Items for Next Sprint
+## Guidance for Next Sprint
 
-- [x] Resolve `edit_notebook_file` insert persistence issue: documented as permanent workaround in `.github/copilot-instructions.md` — always use direct JSON via terminal Python script.
-- [x] Update `docs/spec.md`: formally deferred UI/UX, updated vision to replication study framing, corrected architecture (`agents/` → `scripts/`), added Deferred Items section.
-- [ ] Streamline notebook 1: replace final raw-reward cell with a survival rate evaluation using `evaluate_policy`. Add section-level markdown explaining the scientific question each section answers.
-- [ ] Streamline notebook 2: add section-level markdown for sections that currently lack a clear scientific framing. Confirm all sections flow as a cohesive narrative.
-- [ ] Redesign README: (a) add a visual header — screenshot or diagram of the game — above the fold; (b) split into two clear sections: **For Researchers** (environments, algorithms, results, citation) and **For Developers** (installation, requirements, project structure, contributing); (c) make the opening hook lead with the research question, not a product description; (d) frame this project as a replication study — it reimplements the original paper (https://doi.org/10.31234/osf.io/76qdy_v2, Golowin, Duncan, Shaikh, Korn) in standardised libraries (Gymnasium, Stable-Baselines3, scikit-learn, imitation), starting from scratch, whereas the original implementation (https://github.com/SAEG64/fora02) is what the publication itself relies on; include a citation block and a link to both.
-- [ ] Add RF (Human Expert) to notebook 2: use existing `train_sklearn_rf`, create `RFHumanWrapper`, evaluate with `evaluate_policy`, add to Section 10 comparison table.
-- [ ] Add GAIL (Human Expert) to notebook 2: train on `rollouts_human` via `train_gail_model`, evaluate, add to comparison table.
-- [ ] Add `pymc` to `requirements.txt` and implement `HierarchicalBayesianPolicy` in `scripts/policies/`: fit group-level HBM on human demonstrations, use posterior mean for inference.
-- [ ] Create `notebooks/4_human_likeness.ipynb` in two phases: **Phase A** — load held-out human trajectories, compute per-step action agreement rate for DT, RF, GAIL, and HBM Human policies; **Phase B** — compute Wasserstein-1 distance between N rollout state-action distributions for each algorithm and the human distribution; produce 2D scatter of behavioral fidelity vs survival rate combining both metrics.
-- [ ] Archive `docs/planning.md` to `docs/archive/sprint_6_planning.md`.
-- [ ] Archive `docs/sprint_6_research_findings.md` to `docs/archive/sprint_6_research_findings.md`.
-- [ ] Create `docs/planning.md` for Sprint 7 using `docs/templates/planning_template.md`.
+- Resolve `edit_notebook_file` insert persistence issue — document workaround in agent instructions.
+- Update `docs/spec.md`: defer UI/UX, update vision to replication study framing, correct architecture references, add deferred items.
+- Streamline notebook 1: replace raw-reward cell with `evaluate_policy` survival rate; add section-level scientific framing.
+- Streamline notebook 2: add section-level markdown where missing; ensure every section flows as a cohesive narrative.
+- Redesign README as a replication study landing page: researcher/developer split, citation block, replication study framing.
+- Add RF (Human Expert) and GAIL (Human Expert) to notebook 2 comparison table.
+- Implement `HierarchicalBayesianPolicy` using PyMC; add to notebook 2.
+- Create notebook 4 (human-likeness): action agreement rate (Phase A), Wasserstein-1 rollout distribution distance (Phase B), 2D behavioral fidelity vs survival scatter.
+- Archive Sprint 6 planning and research findings docs.
+- Create Sprint 7 planning doc from template.
 
 ---
 
