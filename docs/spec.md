@@ -72,11 +72,12 @@ The project workflow is strictly hierarchical: **Sprints -> Phases -> Tasks**.
 
 Items carrying forward into Sprint 7 and beyond. Update this section at each sprint start.
 
-- **GAIL (Human Expert)** — train on `rollouts_human`, add to notebook 2 comparison table.
-- **RF (Human Expert)** — `train_sklearn_rf` already exists; needs `RFHumanWrapper`, evaluation in notebooks 2 and 4.
-- **HBM policy** — requires `pymc`; hierarchical logistic regression; original implementation at https://github.com/SAEG64/fora02.
-- **Notebook 4 (human-likeness)** — final planned sprint. Phase A: action agreement rate on held-out human trajectories. Phase B: Wasserstein-1 between rollout state-action distributions. Output: 2D behavioral fidelity vs survival scatter.
-- **README redesign** — replication study framing; researcher/developer split; citation block for https://doi.org/10.31234/osf.io/76qdy_v2 and https://github.com/SAEG64/fora02.
-- **Exploratory experiments** — archive at https://drive.google.com/drive/folders/18GcgCzWF4-cvsjeaObZo6Kid2kLy1uj4 — review at Sprint 7 planning.
+- **HBM policy** — requires `pymc`; hierarchical logistic regression; original implementation at https://github.com/SAEG64/fora02. Planned for Sprint 7 Phase 4.
+- **README redesign** — replication study framing; researcher/developer split; citation block for https://doi.org/10.31234/osf.io/76qdy_v2 and https://github.com/SAEG64/fora02. Planned for Sprint 7 Phase 6.
 - **Early stopping for long training runs** — BC: `on_epoch_end` loss callback (~10 lines); PPO: SB3 `StopTrainingOnNoModelImprovement`; GAIL: requires chunked training loop (moderate effort, highest payoff — 2×50k steps is the main bottleneck).
+- **RF variability** — `train_sklearn_rf` survival rate fluctuates noticeably across runs (seen in nb4: 15.6%). Fix: set `random_state` on `RandomForestClassifier` and ensure deterministic train/val split. Consider adding a fixed seed parameter to `train_sklearn_rf`.
+- **GAIL performance** — GAIL Human achieves only 66.2% action agreement and ~17% survival (lower than DT/BC). Investigate: longer training (>50k steps), tuning `demo_batch_size`/`gen_train_timesteps`, or switching to AIRL. Treat as a sprint of its own.
+- **Notebook 4 chart polish** — axis labels and annotation text overlap in both Phase A and Phase B charts. Fix annotation offsets and add `adjustText` or manual xytext tuning.
+- **Notebook 4 train/test split audit** — current 80/20 split is episode-level random. Each raw CSV is one participant; episodes from the same participant may appear in both splits, inflating agreement and conditional deviation scores. Fix: split by participant index. Tracked in Phase 5 task list.
+- **Exploratory experiments** — archive at https://drive.google.com/drive/folders/18GcgCzWF4-cvsjeaObZo6Kid2kLy1uj4 — review deferred.
 - **UI/UX** — deferred indefinitely.
