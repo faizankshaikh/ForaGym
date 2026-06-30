@@ -78,4 +78,5 @@ Items carrying forward into Sprint 7 and beyond. Update this section at each spr
 - **Notebook 4 (human-likeness)** — final planned sprint. Phase A: action agreement rate on held-out human trajectories. Phase B: Wasserstein-1 between rollout state-action distributions. Output: 2D behavioral fidelity vs survival scatter.
 - **README redesign** — replication study framing; researcher/developer split; citation block for https://doi.org/10.31234/osf.io/76qdy_v2 and https://github.com/SAEG64/fora02.
 - **Exploratory experiments** — archive at https://drive.google.com/drive/folders/18GcgCzWF4-cvsjeaObZo6Kid2kLy1uj4 — review at Sprint 7 planning.
+- **Early stopping for long training runs** — BC: `on_epoch_end` loss callback (~10 lines); PPO: SB3 `StopTrainingOnNoModelImprovement`; GAIL: requires chunked training loop (moderate effort, highest payoff — 2×50k steps is the main bottleneck).
 - **UI/UX** — deferred indefinitely.
