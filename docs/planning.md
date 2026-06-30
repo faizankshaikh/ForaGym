@@ -90,6 +90,7 @@ Every Phase must rigidly follow this sequence:
 - **Goal**: Make notebooks 1 and 2 self-contained scientific narratives with consistent structure: environment intro, section-level framing, and quantitative conclusions.
 - **Tasks**:
   - [ ] **Both notebooks — environment introduction**: Add an environment overview cell near the top of each notebook. Tone: developer-speak but researcher-friendly (state space, action space, reward structure, episode mechanics). This is not public-facing prose — it is a technical orientation for anyone reading the code.
+  - [ ] **Both notebooks — progress logging**: Add a `log(msg)` helper to the imports cell that appends timestamped lines to `logs/nb_progress.log`. Call it at the end of each slow cell (PPO, BC, GAIL training). Add `logs/` to `.gitignore`. Allows `tail -f logs/nb_progress.log` to monitor execution in real time.
   - [ ] **Notebook 1 — sections**: Add section-level markdown before each algorithm section explaining the research question it addresses and how it relates to the environment. Note: notebook 1 covers the same environment as notebook 2 but without human trajectory data, so only heuristics, VI, and PPO apply.
   - [ ] **Notebook 1 — final cell**: Replace the raw-reward output cell with a survival rate evaluation using `evaluate_policy`.
   - [ ] **Notebook 2 — sections**: Audit all sections — add section-level markdown where missing (currently: BC Human, DT Human, RF Human, GAIL Human, HBM Human). Confirm each section opens with a research question and closes with a quantitative result.
