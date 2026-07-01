@@ -71,18 +71,28 @@ Every Phase must rigidly follow this sequence:
 ### Phase 4: Hierarchical Bayesian Model Policy
 - **Goal**: Port the HBM from the original study (https://github.com/SAEG64/fora02) into a ForaGym-compatible policy; add it to notebook 2 and notebook 4.
 - **Tasks**:
-  - [ ] Add `pymc` to `requirements.txt`.
-  - [ ] Read the original implementation (`mixture_model.py`, `model_comparison_hierarchical.py` in https://github.com/SAEG64/fora02). Reuse the model structure directly: group-level hierarchical logistic regression, non-centred parameterisation, per-subject random effects, Bernoulli likelihood with logit link. Adapt only the data-loading and inference call to work with our `X_human` feature matrix.
-  - [ ] Implement `HierarchicalBayesianPolicy` in `scripts/policies/hierarchical_bayesian.py`. Inference uses the group-level posterior mean: `P(forage | state) = sigmoid(α_group + β_group · features)`. Wrap in the standard `predict(obs: dict) -> int` interface.
-  - [ ] Export `HierarchicalBayesianPolicy` from `scripts/policies/__init__.py`.
-  - [ ] Add HBM section to notebook 2: fit on human demonstrations, evaluate with `evaluate_policy`, add to comparison table (13 algorithms total).
-  - [ ] Add HBM Human to notebook 4: action agreement rate bar chart and Wasserstein-1 scatter updated to include HBM.
-  - [ ] Add a test covering `HierarchicalBayesianPolicy` instantiation and the `predict` contract.
+  - [x] Add `pymc` (and `arviz`) to `requirements.txt`.
+  - [x] Read the original implementation (`mixture_model.py`, `model_comparison_hierarchical.py` in https://github.com/SAEG64/fora02). Reuse the model structure directly: group-level hierarchical logistic regression, non-centred parameterisation, per-subject random effects, Bernoulli likelihood with logit link. Adapt only the data-loading and inference call to work with our `X_human` feature matrix.
+  - [x] Implement `HierarchicalBayesianPolicy` in `scripts/policies/hierarchical_bayesian.py`. Inference uses the group-level posterior mean: `P(forage | state) = sigmoid(α_group + β_group · features)`. Wrap in the standard `predict(obs: dict) -> int` interface. **Documented limitation**: `data_preproc.npz` has no subject IDs, so groups are per-episode, not per-subject (see Phase 5 task below to fix this properly).
+  - [x] Export `HierarchicalBayesianPolicy` (and `train_hierarchical_bayesian`) from `scripts/policies/__init__.py`.
+  - [x] Add HBM section to notebook 2: fit on human demonstrations, evaluate with `evaluate_policy`, add to comparison table (13 algorithms total). Ran end-to-end, no errors (HBM Human survival rate 16.0%).
+  - [x] Add HBM Human to notebook 4: action agreement rate bar chart and conditional-deviation scatter updated to include HBM. (Fixed a `KeyError` bug in the process: `HierarchicalBayesianPolicy.name` is `"HBM Human"` in `scripts/`, but notebook 4's `survival`/`cond_dev` dicts and downstream guards used the short key `"HBM"` like the other wrappers — fixed by overriding `hbm_policy.name = "HBM"` after instantiation, matching the DT/RF/BC/GAIL wrapper convention.)
+  - [x] Add a test covering `HierarchicalBayesianPolicy` instantiation and the `predict` contract (`tests/test_hierarchical_bayesian.py`, 2 tests).
+  - **Scope creep, tackled in this phase (approved by user)**:
+    - [x] **Early stopping for long training runs** (moved up from Phase 5 deferred list — GAIL's 2×50k-timestep runs in notebooks 2/4 are the main iteration-speed bottleneck):
+      - [x] BC: `on_epoch_end` loss callback, stop when validation/training loss plateaus.
+      - [x] PPO (synthetic-expert section, notebook 2): SB3 `StopTrainingOnNoModelImprovement` via `EvalCallback`.
+      - [x] GAIL: chunked training loop (round-based `callback(round_num)`, evaluate discriminator loss between rounds, stop when no improvement for N rounds).
+      - Validated via full notebook 2 re-run (zero errors): PPO 18.7s (survival 21.7%), GAIL synthetic 26.3s (16.8%), GAIL human 45.2s (16.1%), BC synthetic 0.6s (20.7%), BC human 4.5s (17.0%) — all comparable survival rates to prior full-budget runs, with GAIL runtime cut from ~4 min to well under 1 min each.
+      - GAIL cell in notebook 4 re-enabled (previously suppressed via `if False` for iteration speed) now that it completes in 48.0s. Full notebook 4 re-run (zero errors): GAIL survival 17.5%, agreement rate 63.5%, conditional deviation 0.2387 — correctly included alongside DT/RF/BC/HBM in both charts.
+    - [x] **Wall-clock timing instrumentation** (approved by user — avoids blind terminal polling while long cells run): added `time.time()` start/elapsed prints around every long-running training step in notebooks 2 and 4 (PPO, BC synthetic/human, GAIL synthetic/human, HBM sampling).
+    - [x] Downloaded the original paper (Golowin, Duncan, Shaikh & Korn, 2025) PDF and cloned https://github.com/SAEG64/fora02 into `docs/reference/` for local reference; added `docs/reference/` to `.gitignore` (not to be committed — copyrighted/third-party material).
 - **Success Criteria**:
   - `HierarchicalBayesianPolicy.predict(obs)` returns an `int` in `{0, 1}` for any valid ForaGym-v1 observation.
   - Notebook 2 comparison table contains 13 algorithms including HBM Human.
-  - Notebook 4 runs end-to-end with all four policies (DT, RF, GAIL, HBM Human).
-  - `pytest tests/ -v` — all tests pass.
+  - Notebook 4 runs end-to-end with all five policies (DT, RF, BC, GAIL, HBM Human).
+  - BC/PPO/GAIL training runs stop early on convergence/plateau instead of always running the full fixed timestep/epoch budget. **Validated.**
+  - `pytest tests/ -v` — all tests pass. **36/36 passed.**
 
 ---
 
@@ -95,7 +105,7 @@ Every Phase must rigidly follow this sequence:
   - [ ] **Notebook 1 — sections**: Add section-level markdown before each algorithm section explaining the research question it addresses and how it relates to the environment. Note: notebook 1 covers the same environment as notebook 2 but without human trajectory data, so only heuristics, VI, and PPO apply.
   - [ ] **Notebook 1 — final cell**: Replace the raw-reward output cell with a survival rate evaluation using `evaluate_policy`.
   - [ ] **Notebook 2 — sections**: Audit all sections — add section-level markdown where missing (currently: BC Human, DT Human, RF Human, GAIL Human, HBM Human). Confirm each section opens with a research question and closes with a quantitative result.
-  - [ ] **Notebook 4 — train/test split audit**: Verify that the current random 80/20 episode split does not leak subject-level data across splits. Each file in `data/raw_human/` is one participant's full trajectory; the npz has 1080 episodes from 29 participants (~37 episodes each). If episodes from the same participant appear in both train and test, the agreement and conditional deviation scores are inflated. Fix: split by participant index, not by episode index. Requires tracing the participant boundary in `data_preproc.npz` back to the raw CSV files (check preprocessing script for how `indices` is built).
+  - [ ] **Notebook 4 — train/test split audit & subject-ID recovery**: Verify that the current random 80/20 episode split does not leak subject-level data across splits. Each file in `data/raw_human/` is one participant's full trajectory; the npz has 1080 episodes from 29 participants (~37 episodes each). If episodes from the same participant appear in both train and test, the agreement and conditional deviation scores are inflated. Fix: split by participant index, not by episode index. Confirmed: raw CSVs contain a `Subject_ID` column and `miniblock.thisRepN` (episode boundary marker) directly — no filename parsing needed. There is no script in the repo that generated `data_preproc.npz` (its generation logic is lost), so this requires rebuilding it from the raw CSVs: reconstruct the 5-feature normalized trajectories (obs/acts/rews/terminal/indices) plus a new per-episode `subject_ids` array, and validate against the current file's stats (1080 episodes, 4588 transitions, same forage rate) before trusting it. Once available, retrofit `HierarchicalBayesianPolicy` (Phase 4) to group by true subject instead of by episode.
 - **Success Criteria**:
   - Both notebooks have an environment overview cell within the first 3 cells.
   - Notebook 1 runs end-to-end without warnings; final output shows survival rate, not raw reward; every algorithm section has an opening markdown cell.

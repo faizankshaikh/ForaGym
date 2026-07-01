@@ -134,3 +134,4 @@ data/DATA.zip
 data/raw_human/
 data/*.npz
 logs/
+docs/reference/
