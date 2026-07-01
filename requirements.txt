@@ -5,3 +5,5 @@ shap
 scikit-learn
 seaborn
 matplotlib
+pymc
+arviz

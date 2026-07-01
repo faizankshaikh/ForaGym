@@ -10,6 +10,7 @@ from imitation.data.wrappers import RolloutInfoWrapper
 from scripts.policies.imitation_learning import (
     train_bc_model,
     train_gail_model,
+    train_ppo_model,
     train_sklearn_tree,
     train_sklearn_rf
 )
@@ -51,6 +52,15 @@ def test_train_bc_model(dummy_venv, dummy_trajectories):
     bc_trainer = train_bc_model(dummy_venv, dummy_trajectories, n_epochs=1, batch_size=2)
     assert bc_trainer is not None
 
+def test_train_bc_model_early_stopping(dummy_venv, dummy_trajectories):
+    # With an aggressive patience of 1, training on a tiny fixed dataset should
+    # stop well before the full epoch budget without raising.
+    bc_trainer = train_bc_model(
+        dummy_venv, dummy_trajectories, n_epochs=50, batch_size=2,
+        early_stopping=True, patience=1,
+    )
+    assert bc_trainer is not None
+
 def test_train_gail_model(dummy_venv, dummy_trajectories):
     # Train for one round (2048 timesteps default)
     gail_trainer, learner = train_gail_model(
@@ -58,10 +68,15 @@ def test_train_gail_model(dummy_venv, dummy_trajectories):
         dummy_trajectories, 
         total_timesteps=2048, 
         demo_batch_size=2,
-        gen_replay_buffer_capacity=2048
+        gen_replay_buffer_capacity=2048,
+        early_stopping=False,
     )
     assert gail_trainer is not None
     assert learner is not None
+
+def test_train_ppo_model(dummy_venv):
+    model = train_ppo_model(dummy_venv, total_timesteps=256, early_stopping=False)
+    assert model is not None
 
 def test_train_sklearn_tree(dummy_xy):
     X, y = dummy_xy
