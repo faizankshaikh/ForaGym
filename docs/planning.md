@@ -202,8 +202,8 @@ Every Phase must rigidly follow this sequence:
 - **Tasks**:
   - [x] Write `docs/retrospectives/retrospective_sprint_7.md` using `docs/templates/retrospective_template.md`.
   - [x] Update `docs/spec.md` `## Deferred Items` to reflect any scope changes from this sprint.
-  - [ ] Merge `sprint-7` into `dev` with `--no-ff`.
+  - [x] Merge `sprint-7` into `dev` with `--no-ff`.
 - **Success Criteria**:
   - [x] Retrospective exists with all required sections (goal, went well, went wrong, deferred, guidance for next sprint).
-  - [ ] `dev` branch contains all Sprint 7 work.
-  - [ ] `git log --oneline dev` shows the merge commit.
+  - [x] `dev` branch contains all Sprint 7 work.
+  - [x] `git log --oneline dev` shows the merge commit (`e79d241`).
