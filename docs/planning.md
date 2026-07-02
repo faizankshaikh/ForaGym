@@ -173,7 +173,7 @@ Every Phase must rigidly follow this sequence:
     - [x] Root cause 1: `train_bc_model`/`train_gail_model` never seeded PyTorch's global RNG (controls SB3/imitation network init); GAIL's internal `PPO(...)` had no `seed` at all. Fixed via new `_seed_everything()` helper in `scripts/policies/imitation_learning.py` + explicit `seed=` passed to `PPO`. Verified: BC/GAIL `.predict()` bit-for-bit identical across reruns (standalone script + 2 full notebook 4 reruns, Phase A confirmed stable).
     - [x] Root cause 2: notebook 4's Phase B `collect_rollout_distribution` called `env.reset()` with no seed. Fixed by seeding each episode reset as `seed=seed+episode_index` (mirrors `scripts/evaluation.py`'s `evaluate_policy` convention). Verified: Phase B conditional-deviation numbers bit-for-bit identical across 2 full notebook 4 reruns.
     - [x] Root cause 3: `scripts/human_data_parser.py` globbed CSVs without `sorted()`; glob order is filesystem-dependent, so the (seeded-shuffle-only) `train_test_split` produced a different actual row split across machines/checkouts — explains the decision-tree structure/threshold difference observed vs. `main` (safe_state depth, 0.274 vs 0.313 threshold). Fixed with `sorted()`, matching the existing convention already used in `scripts/rebuild_human_data.py`. Re-executed `notebooks/3_data_analysis.ipynb` twice post-fix — bit-for-bit stable (74.3% accuracy/0.784 ROC AUC, tree splits on `life_points_left` then `safe_state` then `probability_success <= 0.313`, matching `main`'s structure).
-    - [ ] Not yet committed: the three fixes above are verified working but still uncommitted on disk (`scripts/policies/imitation_learning.py`, `scripts/human_data_parser.py`, `notebooks/3_data_analysis.ipynb`, `notebooks/4_human_likeness.ipynb`).
+    - [x] Committed on `sprint-7-phase-6` and merged into `sprint-7` (commit `0bc27de` and merge `b82ba03`).
   - **Methodology issues found during reproducibility review (not yet applied to any notebook)**
     - [x] `train_sklearn_tree`/`train_sklearn_rf` reworked to accept optional `X_val`/`y_val` — skips a wasteful/leaky inner 80/20 split when the caller already supplies a held-out validation set; falls back to the old internal split if omitted (backward compatible).
     - [x] `RandomForestClassifier` regularised (`max_depth=6, min_samples_leaf=5`) — previously unconstrained depth, risking memorisation vs. the depth-limited DT.
@@ -186,24 +186,24 @@ Every Phase must rigidly follow this sequence:
     - [x] Update README's main Results table and Human-Likeness metrics table/narrative with final stable numbers (human-expert rows only, until the synthetic-expert issue above is resolved).
     - [x] Re-extract `docs/assets/decision_tree.png`, `correlation_heatmap.png`, `agreement_rate.png`, and `conditional_deviation.png` from the final stable runs.
   - [x] `pytest tests/ -v` passing at final state (39/39).
-  - [ ] Commit all of the above with a clear message describing root causes and fixes.
+  - [x] Commit all of the above with a clear message describing root causes and fixes (committed directly on `sprint-7-phase-6` per user instruction, no separate `6.1` branch created).
 - **Success Criteria**:
-  - Notebook 4 Phase A and Phase B produce bit-for-bit identical output across 2 consecutive full re-executions.
-  - Notebook 4 uses a genuine train/val/test participant-level split; DT, RF, BC, and GAIL are all scored/early-stopped on the validation set, not on training data.
-  - README's Results and Human-Likeness tables reflect the final, stable numbers.
+  - [x] Notebook 4 Phase A and Phase B produce bit-for-bit identical output across 2 consecutive full re-executions.
+  - [x] Notebook 4 uses a genuine train/val/test participant-level split; DT, RF, BC, and GAIL are all scored/early-stopped on the validation set, not on training data.
+  - [x] README's Results and Human-Likeness tables reflect the final, stable numbers.
   - [x] `pytest tests/ -v` passes (39/39).
   - [x] Notebook 4 markdown cells re-checked against the new train/val/test split (e.g. the old "80% train / 20% test" and "DT and RF use `train_test_split` internally" wording) — no stale split description remains.
-  - All changes committed on `sprint-7-phase-6.1` and merged back into `sprint-7-phase-6` (or directly into `sprint-7` if Phase 6 is otherwise closed out).
+  - [x] All changes committed directly on `sprint-7-phase-6` (per user instruction, skipping the `6.1` decimal branch) and merged into `sprint-7`.
 
 ---
 
 ### Phase 7: Retrospective and Sprint Merge
 - **Goal**: Document Sprint 7 findings, update living documents, and merge into `dev`.
 - **Tasks**:
-  - [ ] Write `docs/retrospectives/retrospective_sprint_7.md` using `docs/templates/retrospective_template.md`.
-  - [ ] Update `docs/spec.md` `## Deferred Items` to reflect any scope changes from this sprint.
+  - [x] Write `docs/retrospectives/retrospective_sprint_7.md` using `docs/templates/retrospective_template.md`.
+  - [x] Update `docs/spec.md` `## Deferred Items` to reflect any scope changes from this sprint.
   - [ ] Merge `sprint-7` into `dev` with `--no-ff`.
 - **Success Criteria**:
-  - Retrospective exists with all required sections (goal, went well, went wrong, deferred, guidance for next sprint).
-  - `dev` branch contains all Sprint 7 work.
-  - `git log --oneline dev` shows the merge commit.
+  - [x] Retrospective exists with all required sections (goal, went well, went wrong, deferred, guidance for next sprint).
+  - [ ] `dev` branch contains all Sprint 7 work.
+  - [ ] `git log --oneline dev` shows the merge commit.

@@ -70,14 +70,18 @@ The project workflow is strictly hierarchical: **Sprints -> Phases -> Tasks**.
 
 ## Deferred Items
 
-Items carrying forward into Sprint 7 and beyond. Update this section at each sprint start.
+Items carrying forward into Sprint 8 and beyond. Update this section at each sprint start.
 
-- **HBM policy** — requires `pymc`; hierarchical logistic regression; original implementation at https://github.com/SAEG64/fora02. Implemented in Sprint 7 Phase 4 (per-episode groups; genuine per-subject grouping deferred to the Phase 5 subject-ID rebuild below).
-- **README redesign** — replication study framing; researcher/developer split; citation block for https://doi.org/10.31234/osf.io/76qdy_v2 and https://github.com/SAEG64/fora02. Planned for Sprint 7 Phase 6.
-- **Early stopping for long training runs** — BC: `on_epoch_end` loss callback (~10 lines); PPO: SB3 `StopTrainingOnNoModelImprovement`; GAIL: requires chunked training loop (moderate effort, highest payoff — 2×50k steps is the main bottleneck). Moved up into Sprint 7 Phase 4 (scope creep, approved) since it was blocking fast iteration on that phase.
-- **RF variability** — `train_sklearn_rf` survival rate fluctuates noticeably across runs (seen in nb4: 15.6%). Fix: set `random_state` on `RandomForestClassifier` and ensure deterministic train/val split. Consider adding a fixed seed parameter to `train_sklearn_rf`.
-- **GAIL performance** — GAIL Human achieves only 66.2% action agreement and ~17% survival (lower than DT/BC). Investigate: longer training (>50k steps), tuning `demo_batch_size`/`gen_train_timesteps`, or switching to AIRL. Treat as a sprint of its own.
-- **Notebook 4 chart polish** — axis labels and annotation text overlap in both Phase A and Phase B charts. Fix annotation offsets and add `adjustText` or manual xytext tuning.
-- **Notebook 4 train/test split audit & subject-ID rebuild** — current 80/20 split is episode-level random. Each raw CSV is one participant; episodes from the same participant may appear in both splits, inflating agreement and conditional deviation scores. Raw CSVs contain `Subject_ID` and `miniblock.thisRepN` directly, but no script in the repo currently rebuilds `data_preproc.npz` from them (its generation logic is lost) — this must be rebuilt from scratch and validated against current stats. Tracked in Phase 5 task list; also unblocks a genuine per-subject `HierarchicalBayesianPolicy`.
-- **Exploratory experiments** — archive at https://drive.google.com/drive/folders/18GcgCzWF4-cvsjeaObZo6Kid2kLy1uj4 — review deferred.
-- **UI/UX** — deferred indefinitely.
+- **BC/GAIL (synthetic expert) reproducibility in notebook 2** — survival rates are not bit-for-bit stable across reruns (BC: 20.5% → 21.4%; GAIL: 17.8% → 19.3%), unlike their now-fixed human-expert counterparts. Root cause not yet investigated; likely unseeded randomness in synthetic-demonstration generation (the scripted/heuristic expert or its collection env), separate from the BC/GAIL training-seed fixes applied in Sprint 7 Phase 6.1. Do not use these two numbers in any published table until resolved. Good first task for Sprint 8.
+- **`HierarchicalBayesianPolicy`** (`scripts/policies/hierarchical_bayesian.py`) — retained in the codebase but excluded from both notebooks' analysis as of Sprint 7 Phase 5, after the "multi-heuristic" model (a per-participant override-rule + non-pooled logistic regression, per the manuscript's actual best-supported model) was identified as the correct replication target instead. Not deleted in case a future sprint wants a genuine hierarchical-regression comparison point, but should not be presented as replicating any specific published result without further work.
+- **Exploratory experiments** — archive at https://drive.google.com/drive/folders/18GcgCzWF4-cvsjeaObZo6Kid2kLy1uj4 — review still deferred.
+- **UI/UX** — deferred indefinitely; reaffirmed in Sprint 7 (the notebook suite remains the primary research artifact).
+- **Project status** — notebook 4 (delivered in Sprint 7) was the last planned research artifact per the Sprint 6 retrospective. Absent a new research question, Sprint 8 should focus on the deferred synthetic-expert instability above and routine maintenance rather than new features.
+
+### Resolved in Sprint 7 (kept for history; see `docs/retrospectives/retrospective_sprint_7.md` for full detail)
+- HBM policy implemented (Phase 4), then superseded by the multi-heuristic policy (Phase 5) — see above.
+- README redesigned as a replication-study landing page (Phase 6), with follow-up content/reproducibility fixes (Phase 6.1).
+- Early stopping added for BC/PPO/GAIL training (Phase 4).
+- RF variability fixed — `train_sklearn_rf` now regularised (`max_depth=6, min_samples_leaf=5`) with an optional `X_val`/`y_val` param for genuine validation scoring (Phase 6.1).
+- GAIL performance — not improved algorithmically, but its early-stopping and val-based scoring make current numbers (17–21% survival, 64.7% agreement) trustworthy; further tuning (AIRL, longer training) remains open if revisited.
+- Notebook 4 chart polish and train/test split audit & subject-ID rebuild — `data_preproc.npz` rebuilt from all 29 participants with real `subject_ids`; notebook 4 uses a genuine participant-level 60/20/20 train/val/test split (Phase 5, Phase 6.1).
