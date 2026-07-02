@@ -63,17 +63,19 @@ Survival rate alone can't tell you whether a policy *thinks* like a human — a 
 - **Action agreement rate** — how often the policy's action matches the actual human action in a held-out state.
 - **Conditional deviation** — how far the policy's forage-rate is from the empirical human forage-rate, conditioned on `(days_left, life_points_left)`. Lower is more human-like.
 
+<img src="docs/assets/agreement_rate.png" alt="Action agreement rate by policy" width="550">
+
 | Policy | Agreement Rate | Conditional Deviation |
 |---|---|---|
-| RF | 75.3% | 0.041 |
-| BC | 74.5% | 0.115 |
-| Multi-Heuristic | 70.2% | 0.117 |
-| DT | 70.1% | 0.200 |
-| GAIL | 68.9% | 0.148 |
+| BC | 75.8% | 0.120 |
+| RF | 75.3% | 0.053 |
+| Multi-Heuristic | 70.2% | 0.129 |
+| DT | 70.1% | 0.181 |
+| GAIL | 66.5% | 0.163 |
 
 <img src="docs/assets/conditional_deviation.png" alt="Behavioral fidelity vs. survival rate scatter plot" width="550">
 
-Every policy clears the 52% majority-vote baseline, but **Random Forest is the most human-like policy on both metrics** — highest agreement, lowest deviation — despite Value Iteration and RF itself scoring higher on raw survival rate. Decision Tree is a cautionary result: it agrees with human actions about as often as GAIL does, but has the *worst* conditional deviation of the group, meaning its rare disagreements are systematically biased rather than random noise. This is the sharpest evidence in the whole project that "plays well" and "plays like a human" are different objectives.
+Every policy clears the 52% majority-vote baseline. BC and RF are effectively tied on agreement rate (both re-trained runs land within noise of each other — BC and GAIL involve stochastic neural-network training, so exact rankings shift slightly run to run), but **RF is decisively the most human-like on conditional deviation** — 0.053 versus BC's 0.120, more than double the gap to the next-closest policy. Decision Tree is the cautionary result: it agrees with human actions about as often as Multi-Heuristic does, but has among the *worst* conditional deviations, meaning its disagreements are systematically biased rather than random noise. This is the sharpest evidence in the whole project that "plays well," "agrees often," and "matches human behavior patterns" are three different — and only loosely correlated — objectives.
 
 The full notebook suite (`notebooks/1`–`4`) walks through the simple environment, the threat environment, the raw human-data analysis, and the behavioral-fidelity comparison above, in that order.
 
