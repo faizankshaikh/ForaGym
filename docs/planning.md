@@ -144,16 +144,16 @@ Every Phase must rigidly follow this sequence:
 ### Phase 6: README Redesign
 - **Goal**: Reframe the README as the public-facing landing page for a replication study.
 - **Tasks**:
-  - [ ] Rewrite the opening section: lead with the research question ("How do humans make sequential foraging decisions under threat?"), not a product description.
-  - [ ] Frame the project explicitly as a replication study: reimplements Golowin, Duncan, Shaikh & Korn (2025) from scratch in standardised libraries (Gymnasium, Stable-Baselines3, scikit-learn, imitation). Note that the original implementation at https://github.com/SAEG64/fora02 is what the publication relies on.
-  - [ ] Split into two sections: **For Researchers** (environments, algorithms, results table, citation) and **For Developers** (installation, requirements, project structure, contributing).
-  - [ ] Add a citation block: Golowin, Duncan, Shaikh & Korn (2025), DOI https://doi.org/10.31234/osf.io/76qdy_v2, with links to both the preprint and the original implementation.
-  - [ ] Add final results table (all algorithms with survival rates, updated after Phase 4).
+  - [x] Rewrite the opening section: lead with the research question ("How do humans make sequential foraging decisions under threat?"), not a product description.
+  - [x] Frame the project explicitly as a replication study: reimplements Golowin, Duncan, Shaikh & Korn (2025) from scratch in standardised libraries (Gymnasium, Stable-Baselines3, scikit-learn, imitation). Note that the original implementation at https://github.com/SAEG64/fora02 is what the publication relies on.
+  - [x] Split into two sections: **For Researchers** (environments, algorithms, results table, citation) and **For Developers** (installation, requirements, project structure, contributing).
+  - [x] Add a citation block: Golowin, Duncan, Shaikh & Korn (2025), DOI https://doi.org/10.31234/osf.io/76qdy_v2, with links to both the preprint and the original implementation.
+  - [x] Add final results table (all algorithms with survival rates, updated after Phase 4).
 - **Success Criteria**:
   - README opens with the research question within the first 3 lines.
   - "For Researchers" and "For Developers" sections are clearly delineated.
   - Citation block is present with correct DOI and both repository links.
-  - Results table is present with all 13 algorithms and survival rates.
+  - Results table is present with all 14 algorithms and survival rates.
 
 ---
 
