@@ -1,10 +1,14 @@
 # ForaGym
 
+<img src="docs/assets/hero_hunter_gatherers.jpg" alt="Mosaic illustration of hunter-gatherers returning with foraged game" width="600">
+
+*"Mosaic" — a mosaic illustration of hunter-gatherers, from William MacKenzie's National Encyclopaedia (1891), digitally enhanced by [rawpixel](https://www.flickr.com/photos/vintage_illustration/29510262138) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)).*
+
 **How do humans make sequential foraging decisions under threat?** ForaGym is a from-scratch replication of Golowin, Duncan, Shaikh & Korn (2025), reimplementing their foraging-under-threat paradigm and every policy comparison in standardised, open-source libraries (Gymnasium, Stable-Baselines3, scikit-learn, `imitation`).
 
 <img src="docs/assets/decision_tree.png" alt="Decision tree extracted from human foraging data" width="600">
 
-*A depth-3 decision tree fit directly to human gameplay data (73.4% accuracy, ROC AUC 0.779) — one of the human-behaviour models this project builds, trains, and evaluates against real participants. See [Human Decision Data](#human-decision-data-notebook-3) below.*
+*A depth-3 decision tree fit directly to human gameplay data (74.3% accuracy, ROC AUC 0.784) — one of the human-behaviour models this project builds, trains, and evaluates against real participants. See [Human Decision Data](#human-decision-data-notebook-3) below.*
 
 Every day an agent is alive costs one life point. It has two options: wait (safe, no gain) or forage (risky, but the only way to recover health). Get it wrong and it starves; get it right for nine days straight and it survives. The environments are small enough that the exact optimal policy can be solved by dynamic programming, yet rich enough that PPO, imitation learning, and human participants all struggle to match it consistently. This project reimplements the original study's environments, heuristics, and human-behaviour models from scratch to test whether those results replicate — and to measure exactly how "human-like" each learned policy really is.
 
@@ -40,12 +44,12 @@ Headline comparison from [`notebooks/2_threat_environment.ipynb`](notebooks/2_th
 |---|---|
 | Value Iteration (Optimal) | 24.1% |
 | **Human (Actual)** | **22.4%** |
-| RF (Human Expert) | 22.0% |
-| BC (Human Expert) | 21.6% |
+| RF (Human Expert) | 21.7% |
+| BC (Human Expert) | 21.4% |
 | PPO | 21.4% |
 | Multi-Heuristic (Human Expert) | 21.0% |
 | DT (Human Expert) | 18.9% |
-| GAIL (Human Expert) | 18.8% |
+| GAIL (Human Expert) | 17.3% |
 | Heuristic baselines (Hail Mary → Always Wait) | 15.1% → 0.0% |
 
 *Full 14-row table — including synthetic-expert BC/GAIL and all four heuristic baselines individually — is in the notebook.*
@@ -55,10 +59,10 @@ Headline comparison from [`notebooks/2_threat_environment.ipynb`](notebooks/2_th
 
 <img src="docs/assets/correlation_heatmap.png" alt="Feature correlation heatmap" width="500">
 
-`safe_state` is the strongest single correlate of human choice; `probability_success` and `probability_threat` are themselves anti-correlated, so humans can't treat them as independent signals — they have to trade the two off. A depth-3 decision tree fit directly to this data reaches 73.4% validation accuracy (ROC AUC 0.779), and recovers the interpretable rule set shown at the top of this README: split first on `safe_state` (avoid unsafe patches outright), then `life_points_left` (forage once health is critical), then `probability_success` — a sensible, roughly rational hierarchy, extracted straight from human behaviour rather than hand-coded.
+`safe_state` is the strongest single correlate of human choice; `probability_success` and `probability_threat` are themselves anti-correlated, so humans can't treat them as independent signals — they have to trade the two off. A depth-3 decision tree fit directly to this data reaches 74.3% validation accuracy (ROC AUC 0.784), and recovers the interpretable rule set shown at the top of this README: split first on `life_points_left` (forage once health is critical), then `safe_state` (avoid unsafe patches otherwise), then `probability_success` — a sensible, roughly rational hierarchy, extracted straight from human behaviour rather than hand-coded.
 
 ### Human-Likeness (Notebook 4) — the core replication result
-Survival rate alone can't tell you whether a policy *thinks* like a human — a policy could survive well while making completely different decisions. [`notebooks/4_human_likeness.ipynb`](notebooks/4_human_likeness.ipynb) answers that directly, training every policy on 80% of human episodes and scoring it against the held-out 20% (split by participant, so no subject appears in both halves):
+Survival rate alone can't tell you whether a policy *thinks* like a human — a policy could survive well while making completely different decisions. [`notebooks/4_human_likeness.ipynb`](notebooks/4_human_likeness.ipynb) answers that directly, training every policy on a 60% participant-level training split, validating/early-stopping on a 20% held-out validation split, and scoring against a fully held-out 20% test split (split by participant, so no subject appears in more than one of the three):
 
 - **Action agreement rate** — how often the policy's action matches the actual human action in a held-out state.
 - **Conditional deviation** — how far the policy's forage-rate is from the empirical human forage-rate, conditioned on `(days_left, life_points_left)`. Lower is more human-like.
@@ -67,15 +71,15 @@ Survival rate alone can't tell you whether a policy *thinks* like a human — a 
 
 | Policy | Agreement Rate | Conditional Deviation |
 |---|---|---|
-| BC | 75.8% | 0.120 |
-| RF | 75.3% | 0.053 |
-| Multi-Heuristic | 70.2% | 0.129 |
-| DT | 70.1% | 0.181 |
-| GAIL | 66.5% | 0.163 |
+| RF | 73.1% | 0.160 |
+| BC | 72.8% | 0.124 |
+| DT | 69.3% | 0.188 |
+| Multi-Heuristic | 69.3% | 0.144 |
+| GAIL | 64.7% | 0.205 |
 
 <img src="docs/assets/conditional_deviation.png" alt="Behavioral fidelity vs. survival rate scatter plot" width="550">
 
-Every policy clears the 52% majority-vote baseline. BC and RF are effectively tied on agreement rate (both re-trained runs land within noise of each other — BC and GAIL involve stochastic neural-network training, so exact rankings shift slightly run to run), but **RF is decisively the most human-like on conditional deviation** — 0.053 versus BC's 0.120, more than double the gap to the next-closest policy. Decision Tree is the cautionary result: it agrees with human actions about as often as Multi-Heuristic does, but has among the *worst* conditional deviations, meaning its disagreements are systematically biased rather than random noise. This is the sharpest evidence in the whole project that "plays well," "agrees often," and "matches human behavior patterns" are three different — and only loosely correlated — objectives.
+Every policy clears the majority-vote baseline. RF edges out BC on agreement rate (73.1% vs. 72.8%), but **BC has the lower conditional deviation** (0.124 vs. RF's 0.160) — the two trade first place depending on the metric, making them jointly the most human-like policies overall. Decision Tree is the cautionary result: it ties Multi-Heuristic on agreement rate (69.3%), but has a far worse conditional deviation (0.188 vs. 0.144), meaning its disagreements are systematically biased rather than random noise. This is the sharpest evidence in the whole project that "plays well," "agrees often," and "matches human behavior patterns" are three different — and only loosely correlated — objectives.
 
 The full notebook suite (`notebooks/1`–`4`) walks through the simple environment, the threat environment, the raw human-data analysis, and the behavioral-fidelity comparison above, in that order.
 

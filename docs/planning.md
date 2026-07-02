@@ -157,6 +157,46 @@ Every Phase must rigidly follow this sequence:
 
 ---
 
+### Phase 6.1: Post-Review Fixes (scope creep from Phase 6 README feedback)
+- **Goal**: Address user feedback on the Phase 6 README and a set of reproducibility/methodology bugs discovered while investigating it. Branch `sprint-7-phase-6.1` off `sprint-7-phase-6` per the decimal fix-branch convention.
+- **Tasks**:
+  - **README content feedback**
+    - [x] Fix fabricated citation title/authors — use real text from `docs/reference/fora_manu_FIN.txt`.
+    - [x] Trim the 14-row survival results table to 9 rows (collapse heuristic baselines into one range row + footnote to full notebook table).
+    - [x] Add images: `docs/assets/decision_tree.png`, `correlation_heatmap.png`, `agreement_rate.png`, `conditional_deviation.png` (self-generated from notebook outputs, no external licensing risk).
+    - [x] Add a new "Human Decision Data (Notebook 3)" section drawing on the data-analysis notebook.
+    - [x] Expand the "Human-Likeness (Notebook 4)" section with a metrics table and narrative.
+    - [x] CC-licensed intro/hero image — user sourced "Mosaic" (hunter-gatherers illustration, rawpixel, CC BY 2.0) from Flickr; downloaded to `docs/assets/hero_hunter_gatherers.jpg` and added to the README intro with full attribution and license link.
+  - **Real bug found while wiring the above (notebook 4 agreement chart)**
+    - [x] Fix stale hardcoded chart title in notebook 4's Phase A plotting cell (title contradicted actual top-ranked policy); made dynamic. Fixed a title/subtitle spacing overlap in the same cell.
+  - **Reproducibility investigation (triggered by "results are not stable" complaint)**
+    - [x] Root cause 1: `train_bc_model`/`train_gail_model` never seeded PyTorch's global RNG (controls SB3/imitation network init); GAIL's internal `PPO(...)` had no `seed` at all. Fixed via new `_seed_everything()` helper in `scripts/policies/imitation_learning.py` + explicit `seed=` passed to `PPO`. Verified: BC/GAIL `.predict()` bit-for-bit identical across reruns (standalone script + 2 full notebook 4 reruns, Phase A confirmed stable).
+    - [x] Root cause 2: notebook 4's Phase B `collect_rollout_distribution` called `env.reset()` with no seed. Fixed by seeding each episode reset as `seed=seed+episode_index` (mirrors `scripts/evaluation.py`'s `evaluate_policy` convention). Verified: Phase B conditional-deviation numbers bit-for-bit identical across 2 full notebook 4 reruns.
+    - [x] Root cause 3: `scripts/human_data_parser.py` globbed CSVs without `sorted()`; glob order is filesystem-dependent, so the (seeded-shuffle-only) `train_test_split` produced a different actual row split across machines/checkouts — explains the decision-tree structure/threshold difference observed vs. `main` (safe_state depth, 0.274 vs 0.313 threshold). Fixed with `sorted()`, matching the existing convention already used in `scripts/rebuild_human_data.py`. Re-executed `notebooks/3_data_analysis.ipynb` twice post-fix — bit-for-bit stable (74.3% accuracy/0.784 ROC AUC, tree splits on `life_points_left` then `safe_state` then `probability_success <= 0.313`, matching `main`'s structure).
+    - [ ] Not yet committed: the three fixes above are verified working but still uncommitted on disk (`scripts/policies/imitation_learning.py`, `scripts/human_data_parser.py`, `notebooks/3_data_analysis.ipynb`, `notebooks/4_human_likeness.ipynb`).
+  - **Methodology issues found during reproducibility review (not yet applied to any notebook)**
+    - [x] `train_sklearn_tree`/`train_sklearn_rf` reworked to accept optional `X_val`/`y_val` — skips a wasteful/leaky inner 80/20 split when the caller already supplies a held-out validation set; falls back to the old internal split if omitted (backward compatible).
+    - [x] `RandomForestClassifier` regularised (`max_depth=6, min_samples_leaf=5`) — previously unconstrained depth, risking memorisation vs. the depth-limited DT.
+    - [x] `train_bc_model`/`train_gail_model` accept optional `val_demonstrations` for true validation-based early stopping (previously stopped on training-loss/discriminator-loss plateau, not a held-out metric); falls back to old behaviour if omitted.
+    - [x] Built a genuine participant-level 60/20/20 train/val/test split in notebook 4 and wired `X_val`/`y_val`/`val_demonstrations` through to DT, RF, BC, and GAIL training calls; updated the two split-description markdown cells to match.
+    - [x] Re-ran notebook 4 twice post-wiring — Phase A and Phase B outputs are bit-for-bit identical across both runs (RF 73.1%/BC 72.8%/DT 69.3%/MH 69.3%/GAIL 64.7% agreement; BC 0.1240/MH 0.1437/RF 0.1599/DT 0.1880/GAIL 0.2052 deviation).
+  - **Downstream refresh**
+    - [x] Re-executed `notebooks/2_threat_environment.ipynb` twice with all fixes above. Human-expert policies (DT/RF/BC/GAIL/MH) are bit-for-bit stable across both runs (DT 18.9%, RF 21.7%, BC 21.4%, GAIL 17.3%, MH 21.0%; Value Iteration 24.1%, PPO 21.4%, Human actual 22.4% unchanged, as expected — these don't call the fixed BC/GAIL functions or are otherwise deterministic).
+    - [ ] **DEFERRED**: BC (synthetic expert) and GAIL (synthetic expert) survival rates are still NOT stable across the two notebook 2 reruns (BC: 20.5% -> 21.4%; GAIL: 17.8% -> 19.3%), unlike their human-expert counterparts. Root cause not yet investigated — likely a synthetic-demonstration-generation step (e.g. the scripted/heuristic expert used to generate synthetic trajectories, or the env used to collect them) has its own unseeded randomness, separate from the BC/GAIL training fixes already applied. Explicitly deferred to a later session/phase per user request; do not use these two numbers in the README until resolved.
+    - [x] Update README's main Results table and Human-Likeness metrics table/narrative with final stable numbers (human-expert rows only, until the synthetic-expert issue above is resolved).
+    - [x] Re-extract `docs/assets/decision_tree.png`, `correlation_heatmap.png`, `agreement_rate.png`, and `conditional_deviation.png` from the final stable runs.
+  - [x] `pytest tests/ -v` passing at final state (39/39).
+  - [ ] Commit all of the above with a clear message describing root causes and fixes.
+- **Success Criteria**:
+  - Notebook 4 Phase A and Phase B produce bit-for-bit identical output across 2 consecutive full re-executions.
+  - Notebook 4 uses a genuine train/val/test participant-level split; DT, RF, BC, and GAIL are all scored/early-stopped on the validation set, not on training data.
+  - README's Results and Human-Likeness tables reflect the final, stable numbers.
+  - [x] `pytest tests/ -v` passes (39/39).
+  - [x] Notebook 4 markdown cells re-checked against the new train/val/test split (e.g. the old "80% train / 20% test" and "DT and RF use `train_test_split` internally" wording) — no stale split description remains.
+  - All changes committed on `sprint-7-phase-6.1` and merged back into `sprint-7-phase-6` (or directly into `sprint-7` if Phase 6 is otherwise closed out).
+
+---
+
 ### Phase 7: Retrospective and Sprint Merge
 - **Goal**: Document Sprint 7 findings, update living documents, and merge into `dev`.
 - **Tasks**:

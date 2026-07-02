@@ -14,8 +14,12 @@ def load_and_preprocess_human_data(data_dir: str):
         feature_names (list): Feature names
         target_names (list): Target names
     """
-    # Glob for all CSVs inside the directory, ignoring nesting
-    exps = glob(os.path.join(data_dir, "**", "*.csv"), recursive=True)
+    # Glob for all CSVs inside the directory, ignoring nesting.
+    # sorted() is required: glob() order is filesystem-dependent, and since the
+    # downstream train_test_split only seeds the shuffle (not the input row
+    # order), an unsorted listing makes the train/test split -- and anything
+    # fitted on it (e.g. the decision tree) -- non-reproducible across machines/checkouts.
+    exps = sorted(glob(os.path.join(data_dir, "**", "*.csv"), recursive=True))
     exps = [f for f in exps if "single" in f]
     
     X = []
