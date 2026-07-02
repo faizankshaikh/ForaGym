@@ -133,5 +133,6 @@ misc/
 data/DATA.zip
 data/raw_human/
 data/*.npz
+data/archive/
 logs/
 docs/reference/
